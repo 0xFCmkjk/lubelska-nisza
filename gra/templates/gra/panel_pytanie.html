@@ -1,0 +1,85 @@
+{% extends "gra/base.html" %}
+{% load gra_extras %}
+{% block title %}{{ pytanie.etykieta }} · Panel{% endblock %}
+{% block wrapclass %} wide{% endblock %}
+{% block headright %}
+<nav>
+<a href="{% url 'gra:start' %}">Gra</a>
+<a href="{% url 'gra:ankieta' %}">Ankieta</a>
+<a href="{% url 'admin:gra_pytanie_change' pytanie.pk %}">Edytuj w administracji</a>
+</nav>
+{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'gra:panel' %}">Wszystkie pytania</a>
+<p class="sub">{{ pytanie.etykieta }}, {{ liczba_ankiet }} zgłoszeń z ankiety</p>
+<h2>{{ pytanie.tresc }}</h2>
+
+<h3>Status i zestawy</h3>
+<form method="post">
+{% csrf_token %}
+<input type="hidden" name="akcja" value="ustawienia">
+<label class="inl" style="margin-bottom:8px">Status
+<select name="status" class="in">
+{% for wartosc, nazwa in statusy %}<option value="{{ wartosc }}"{% if wartosc == pytanie.status %} selected{% endif %}>{{ nazwa }}</option>{% endfor %}
+</select></label>
+<div class="checks">
+{% for z in zestawy %}<label><input type="checkbox" name="zestawy" value="{{ z.pk }}"{% if z.pk in wybrane_zestawy %} checked{% endif %}> {{ z.nazwa }}</label>
+{% empty %}<span class="empty">Brak zestawów. Dodaj je w administracji.</span>{% endfor %}
+</div>
+<button class="btn s" type="submit">Zapisz</button>
+</form>
+
+<h3>Wyniki</h3>
+{% if wyniki %}
+<table class="tbl">
+<thead><tr><th>Odpowiedź</th><th class="num">Zgłoszeń</th><th class="num">Udział</th><th class="num">Punkty</th><th class="num hide-s">Waga startowa</th></tr></thead>
+<tbody>
+{% for w in wyniki %}
+<tr>
+<td>{{ w.odpowiedz.nazwa }}{% if w.odpowiedz.aliasy %}<br><span class="mute">{{ w.odpowiedz.aliasy_lista|join:", " }}</span>{% endif %}</td>
+<td class="num">{{ w.liczba }}</td>
+<td class="num">{{ w.udzial|procent }}</td>
+<td class="num"><b>{{ w.punkty }}</b></td>
+<td class="num hide-s">{{ w.odpowiedz.waga_startowa }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p class="empty">Pytanie nie ma jeszcze zatwierdzonych odpowiedzi. Zatwierdź je z listy poniżej, gdy pojawią się zgłoszenia.</p>
+{% endif %}
+
+<h3>Do zatwierdzenia ({{ nowych_razem }})</h3>
+{% if nowe %}
+<table class="tbl">
+<thead><tr><th>Wpisano</th><th class="num">Razy</th><th>Dodaj jako nową odpowiedź</th>{% if wyniki %}<th class="hide-s">Albo dołącz jako alias</th>{% endif %}</tr></thead>
+<tbody>
+{% for g in nowe %}
+<tr>
+<td>{{ g.przyklad }}<br><span class="mute">ankieta {{ g.z_ankiety }}, gra {{ g.z_gry }}</span></td>
+<td class="num">{{ g.ile }}</td>
+<td>
+<form method="post" class="inl">{% csrf_token %}
+<input type="hidden" name="akcja" value="nowa"><input type="hidden" name="grupa" value="{{ g.tekst_norm }}">
+<input class="in" type="text" name="nazwa" value="{{ g.przyklad }}" aria-label="Nazwa odpowiedzi" style="font-size:14px;width:100%;border:1px solid var(--line);padding:6px 8px;border-radius:6px">
+<button class="btn s" type="submit">Dodaj</button>
+</form>
+</td>
+{% if wyniki %}<td class="hide-s">
+<form method="post" class="inl">{% csrf_token %}
+<input type="hidden" name="akcja" value="alias"><input type="hidden" name="grupa" value="{{ g.tekst_norm }}">
+<select name="odpowiedz" class="in" aria-label="Odpowiedź, do której dołączyć alias">
+{% for w in wyniki %}<option value="{{ w.odpowiedz.pk }}">{{ w.odpowiedz.nazwa }}</option>{% endfor %}
+</select>
+<button class="btn s o" type="submit">Dołącz</button>
+</form>
+</td>{% endif %}
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% if nowych_razem > nowe|length %}<p class="empty">Pokazano {{ nowe|length }} najczęstszych z {{ nowych_razem }}.</p>{% endif %}
+{% else %}
+<p class="empty">Wszystkie zgłoszenia są dopasowane do zatwierdzonych odpowiedzi.</p>
+{% endif %}
+{% endblock %}

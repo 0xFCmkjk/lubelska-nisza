@@ -1,0 +1,23 @@
+{% extends "gra/base.html" %}
+{% load static %}
+{% block headright %}<span id="score" class="score"></span>{% endblock %}
+{% block content %}
+<div id="bar" aria-hidden="true"></div>
+<section id="view" aria-live="polite"></section>
+
+<template id="start-tpl">
+<h1>Im rzadsza odpowiedź, tym więcej punktów.</h1>
+<p class="mute">Siedem pytań o województwo lubelskie. Odpowiedź, którą podaje każdy, daje prawie zero punktów. Taka, na którą wpadnie garstka graczy, daje niemal sto.</p>
+{% if zestawy %}
+<p class="sub">Wybierz zestaw pytań</p>
+<ul class="sets">
+{% for z in zestawy %}<li><button type="button" data-id="{{ z.pk }}"><b>{{ z.nazwa }}</b><span>{{ z.opis }}</span></button></li>
+{% endfor %}</ul>
+{% else %}
+<p class="empty">Żaden zestaw nie jest jeszcze gotowy do gry. Dodaj pytania i odpowiedzi w panelu moderatora.</p>
+{% endif %}
+<p class="mute">Chcesz pomóc w rozbudowie bazy? <a href="{% url 'gra:ankieta' %}">Wypełnij ankietę</a>.</p>
+</template>
+{% endblock %}
+{% block footer %}<p class="foot">Prototyp: część popularności odpowiedzi to dane startowe, które w miarę zbierania ankiet zastępują prawdziwe odpowiedzi.</p>{% endblock %}
+{% block scripts %}<script src="{% static 'gra/gra.js' %}"></script>{% endblock %}
