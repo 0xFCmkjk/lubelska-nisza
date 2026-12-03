@@ -5,18 +5,27 @@ Ta sama logika działała wcześniej w JavaScripcie, więc wyniki są zgodne z p
 import re
 import unicodedata
 
-# Słowa, które gracze często dopisują na początku ("miasto Kurów") i które pomijamy.
-PREFIKSY = ("miasto", "rzeka", "zwierze", "zabytek", "powiat")
+# Słowa, które gracze często dopisują na początku ("miasto Kurów", "rezerwat Szum") i które pomijamy.
+# Dłuższe warianty muszą stać przed krótszymi ("rezerwat przyrody" przed "rezerwat").
+PREFIKSY = (
+    "miasto", "rzeka", "zwierze", "zabytek", "powiat", "jezioro", "zalew",
+    "rezerwat przyrody", "rezerwat", "dzielnica", "osiedle",
+)
 _PREFIKS = re.compile(r"^(?:%s) " % "|".join(PREFIKSY))
 _NIE_ALFANUM = re.compile(r"[^a-z0-9]+")
 
 
 def normalizuj(tekst):
-    """Małe litery, bez polskich znaków i znaków specjalnych, bez prefiksu typu "miasto"."""
+    """Małe litery, bez polskich znaków i znaków specjalnych, bez prefiksów typu "miasto".
+    Prefiksy zdejmujemy po kolei ("rezerwat jezioro Moszne" -> "moszne"), ale nigdy do pustego tekstu."""
     s = unicodedata.normalize("NFD", str(tekst).lower())
     s = "".join(c for c in s if unicodedata.category(c) != "Mn").replace("ł", "l")
     s = _NIE_ALFANUM.sub(" ", s).strip()
-    return _PREFIKS.sub("", s, count=1)
+    while True:
+        krotszy = _PREFIKS.sub("", s, count=1)
+        if krotszy == s or not krotszy:
+            return s
+        s = krotszy
 
 
 def odleglosc(a, b):

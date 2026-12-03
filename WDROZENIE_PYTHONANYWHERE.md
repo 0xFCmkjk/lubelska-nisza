@@ -113,6 +113,7 @@ cd ~/nisza
 git pull
 pip install -r requirements.txt
 python manage.py migrate
+python manage.py import_baza          # nowa wersja bazy odpowiedzi; zgłoszenia zostają
 python manage.py collectstatic --noinput
 ```
 

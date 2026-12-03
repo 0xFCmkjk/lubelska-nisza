@@ -39,7 +39,9 @@ def przypisz_zgloszenia(pytanie):
     """Ponownie dopasowuje wszystkie zgłoszenia pytania do aktualnej listy odpowiedzi."""
     odpowiedzi = list(pytanie.odpowiedzi.all())
     for norm in list(pytanie.zgloszenia.values_list("tekst_norm", flat=True).distinct()):
-        pytanie.zgloszenia.filter(tekst_norm=norm).update(odpowiedz=dopasuj(norm, odpowiedzi))
+        # Normalizacja mogła się zmienić (np. nowe pomijane prefiksy), więc odświeżamy też tekst_norm.
+        nowa = normalizuj(norm) or norm
+        pytanie.zgloszenia.filter(tekst_norm=norm).update(tekst_norm=nowa, odpowiedz=dopasuj(nowa, odpowiedzi))
 
 
 def przelicz_pytanie(pytanie, snapshot=True):
@@ -67,14 +69,18 @@ def buduj_snapshot():
                 "status": p.status,
                 "zestawy": [z.nazwa for z in p.zestawy.all()],
                 "liczba_zgloszen": p.zgloszenia.filter(zrodlo=Zgloszenie.Zrodlo.ANKIETA).count(),
+                "liczba_zgloszen_z_gry": p.zgloszenia.filter(zrodlo=Zgloszenie.Zrodlo.GRA).count(),
                 "odpowiedzi": [
                     {
                         "nazwa": w.odpowiedz.nazwa,
                         "aliasy": w.odpowiedz.aliasy_lista(),
                         "waga_startowa": w.odpowiedz.waga_startowa,
                         "zgloszenia": w.liczba,
+                        "z_ankiety": w.z_ankiety,
+                        "z_gry": w.z_gry,
                         "udzial": round(w.udzial, 6),
                         "punkty": w.punkty,
+                        "trend": w.trend,
                     }
                     for w in wyniki
                 ],
@@ -128,12 +134,15 @@ def zgloszenia_csv():
 @transaction.atomic
 def importuj(dane):
     """Wczytuje zestawy, pytania i odpowiedzi z formatu zapisanego przez `buduj_snapshot`.
-    Istniejące rekordy są aktualizowane, niczego nie usuwamy. Zwraca liczniki."""
+    Istniejące rekordy są aktualizowane. Usuwamy tylko odpowiedzi wymienione w polu `usun` pytania.
+    Pole `dawniej` (zestaw, pytanie, odpowiedź) zmienia nazwę istniejącego rekordu, zamiast tworzyć nowy,
+    a pytania z `tylko_istniejace` są aktualizowane (np. archiwizowane), ale nie dodawane. Zwraca liczniki."""
     if not isinstance(dane, dict) or "pytania" not in dane:
         raise ValueError("Nieprawidłowy plik: brak listy pytań.")
     licznik = {"zestawy": 0, "pytania": 0, "odpowiedzi": 0}
 
     for z in dane.get("zestawy", []):
+        _przemianuj(Zestaw.objects, "nazwa", z.get("dawniej"), z["nazwa"])
         Zestaw.objects.update_or_create(
             nazwa=z["nazwa"],
             defaults={
@@ -149,11 +158,19 @@ def importuj(dane):
         status = p.get("status", Pytanie.Status.ANKIETA)
         if status not in Pytanie.Status.values:
             raise ValueError(f"Nieznany status pytania: {status!r}")
+        _przemianuj(Pytanie.objects, "tresc", p.get("dawniej"), p["tresc"])
+        # Wycofane pytanie tylko archiwizujemy, jeśli już jest w bazie; do nowej bazy go nie dodajemy.
+        if p.get("tylko_istniejace") and not Pytanie.objects.filter(tresc=p["tresc"]).exists():
+            continue
         pytanie, _ = Pytanie.objects.update_or_create(
             tresc=p["tresc"], defaults={"etykieta": p["etykieta"], "status": status}
         )
         pytanie.zestawy.set([Zestaw.objects.get_or_create(nazwa=n)[0] for n in p.get("zestawy", [])])
+        # Duplikaty i błędy z poprzednich wersji danych. Ich zgłoszenia tracą dopasowanie
+        # i niżej są dopasowywane od nowa (zwykle do odpowiedzi, która przejęła ich alias).
+        pytanie.odpowiedzi.filter(nazwa__in=p.get("usun", [])).delete()
         for o in p.get("odpowiedzi", []):
+            _przemianuj(pytanie.odpowiedzi, "nazwa", o.get("dawniej"), o["nazwa"])
             Odpowiedz.objects.update_or_create(
                 pytanie=pytanie,
                 nazwa=o["nazwa"],
@@ -169,3 +186,10 @@ def importuj(dane):
     for pytanie in ruszone:
         przypisz_zgloszenia(pytanie)
     return licznik
+
+
+def _przemianuj(rekordy, pole, dawniej, teraz):
+    """Zmienia nazwę rekordu z `dawniej` na `teraz`, jeśli jest tylko stary. Dzięki temu nowa
+    wersja danych zachowuje historię (zgłoszenia, przypisania do zestawów) zamiast tworzyć kopię."""
+    if dawniej and dawniej != teraz and not rekordy.filter(**{pole: teraz}).exists():
+        rekordy.filter(**{pole: dawniej}).update(**{pole: teraz})

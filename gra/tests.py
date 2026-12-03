@@ -2,14 +2,16 @@ import csv
 import io
 import json
 import tempfile
+from datetime import timedelta
 from pathlib import Path
 
 from django.contrib.auth import get_user_model
 from django.core.management import call_command
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
+from django.utils import timezone
 
-from . import uslugi
+from . import piksele, uslugi
 from .management.commands.import_baza import DOMYSLNY_PLIK
 from .models import Odpowiedz, Pytanie, Zestaw, Zgloszenie
 from .punktacja import licz_popularnosc
@@ -33,6 +35,19 @@ def punkty(p):
     return {w.odpowiedz.nazwa: w.punkty for w in licz_popularnosc(p)}
 
 
+def z_gry(p, nazwa, sesje, dni_temu=0):
+    """Zapisuje odpowiedzi graczy (po jednej na sesję z listy), opcjonalnie cofnięte w czasie."""
+    odp = p.odpowiedzi.get(nazwa=nazwa)
+    nowe = Zgloszenie.objects.bulk_create(
+        Zgloszenie(pytanie=p, tekst=nazwa, tekst_norm=normalizuj(nazwa), odpowiedz=odp, zrodlo="gra", sesja=s)
+        for s in sesje
+    )
+    if dni_temu:
+        Zgloszenie.objects.filter(pk__in=[z.pk for z in nowe]).update(
+            utworzono=timezone.now() - timedelta(days=dni_temu)
+        )
+
+
 class BazaTestCase(TestCase):
     """Każdy test zapisuje eksporty do osobnego katalogu tymczasowego."""
 
@@ -50,6 +65,9 @@ class TekstTests(TestCase):
         self.assertEqual(normalizuj("  Łuków! "), "lukow")
         self.assertEqual(normalizuj("Miasto Kurów"), "kurow")
         self.assertEqual(normalizuj("Powiat lubelski"), "lubelski")
+        self.assertEqual(normalizuj("Rezerwat przyrody Szum"), "szum")
+        self.assertEqual(normalizuj("rezerwat Jezioro Moszne"), "moszne")  # prefiksy po kolei
+        self.assertEqual(normalizuj("Jezioro"), "jezioro")  # nigdy do pustego tekstu
         self.assertEqual(normalizuj("???"), "")
 
     def test_dopasowanie_bez_polskich_znakow_i_wielkosci_liter(self):
@@ -99,17 +117,81 @@ class PunktacjaTests(BazaTestCase):
         self.assertEqual(po["Kurów"], 5)
         self.assertGreater(po["Lubartów"], po["Kurów"])
 
-    def test_zgloszenia_z_gry_domyslnie_sie_nie_licza(self):
+    def test_odpowiedzi_graczy_zmieniaja_punktacje(self):
         p = pytanie(odp=MIASTA)
         przed = punkty(p)
-        kurow = p.odpowiedzi.get(nazwa="Kurów")
-        Zgloszenie.objects.bulk_create(
-            Zgloszenie(pytanie=p, tekst="Kurów", tekst_norm="kurow", odpowiedz=kurow, zrodlo="gra", sesja=f"g{i}")
-            for i in range(500)
-        )
-        self.assertEqual(punkty(p), przed)
-        with override_settings(POPULARNOSC_ZRODLA=["ankieta", "gra"]):
-            self.assertNotEqual(punkty(p), przed)
+        z_gry(p, "Kurów", [f"g{i}" for i in range(40)])
+        po = punkty(p)
+        self.assertLess(po["Kurów"], przed["Kurów"])  # nisza odkryta przez graczy traci punkty
+        self.assertGreater(po["Lubartów"], po["Kurów"])
+        self.assertGreaterEqual(po["Lublin"], przed["Lublin"])
+
+    def test_gracz_wazy_mniej_niz_ankietowany(self):
+        p1, p2 = pytanie(tresc="A", odp=MIASTA), pytanie(tresc="B", odp=MIASTA)
+        z_gry(p1, "Kurów", [f"g{i}" for i in range(20)])
+        kurow = p2.odpowiedzi.get(nazwa="Kurów")
+        for i in range(20):
+            Zgloszenie.objects.create(pytanie=p2, tekst="Kurów", tekst_norm="kurow", odpowiedz=kurow, zrodlo="ankieta", sesja=f"a{i}")
+        self.assertGreater(punkty(p1)["Kurów"], punkty(p2)["Kurów"])
+
+    def test_gracz_liczy_sie_raz_dziennie(self):
+        p1, p2 = pytanie(tresc="A", odp=MIASTA), pytanie(tresc="B", odp=MIASTA)
+        z_gry(p1, "Kurów", ["ten-sam"] * 30)  # jeden gracz gra w kółko
+        z_gry(p2, "Kurów", ["ten-sam"])
+        self.assertEqual(punkty(p1), punkty(p2))
+        wynik = {w.odpowiedz.nazwa: w for w in licz_popularnosc(p1)}["Kurów"]
+        self.assertEqual(wynik.z_gry, 1)
+
+    def test_ten_sam_gracz_w_inne_dni_liczy_sie_ponownie(self):
+        p1, p2 = pytanie(tresc="A", odp=MIASTA), pytanie(tresc="B", odp=MIASTA)
+        z_gry(p1, "Kurów", ["ten-sam"])
+        z_gry(p1, "Kurów", ["ten-sam"], dni_temu=1)
+        z_gry(p2, "Kurów", ["ten-sam"])
+        self.assertLess(punkty(p1)["Kurów"], punkty(p2)["Kurów"])
+
+    def test_glos_gracza_slabnie_z_czasem(self):
+        swieze, stare, bardzo_stare = (pytanie(tresc=t, odp=MIASTA) for t in "ABC")
+        sesje = [f"g{i}" for i in range(30)]
+        z_gry(swieze, "Kurów", sesje)
+        z_gry(stare, "Kurów", sesje, dni_temu=30)
+        z_gry(bardzo_stare, "Kurów", sesje, dni_temu=365)
+        bazowe = punkty(pytanie(tresc="D", odp=MIASTA))["Kurów"]
+        self.assertLess(punkty(swieze)["Kurów"], punkty(stare)["Kurów"])
+        self.assertLess(punkty(stare)["Kurów"], punkty(bardzo_stare)["Kurów"])
+        self.assertLessEqual(bazowe - punkty(bardzo_stare)["Kurów"], 1)  # po roku nisza prawie wróciła
+
+    def test_bez_poltrwania_glos_nie_slabnie(self):
+        swieze, stare = pytanie(tresc="A", odp=MIASTA), pytanie(tresc="B", odp=MIASTA)
+        z_gry(swieze, "Kurów", ["g1", "g2", "g3"])
+        z_gry(stare, "Kurów", ["g1", "g2", "g3"], dni_temu=200)
+        with override_settings(POLTRWANIE_GRY_DNI=0):
+            self.assertEqual(punkty(swieze), punkty(stare))
+
+    def test_waga_gry_zero_wylacza_wplyw_gry(self):
+        p = pytanie(odp=MIASTA)
+        przed = punkty(p)
+        z_gry(p, "Kurów", [f"g{i}" for i in range(100)])
+        with override_settings(WAGA_GRY=0):
+            self.assertEqual(punkty(p), przed)
+
+    def test_trend_pokazuje_zmiane_w_ostatnich_dniach(self):
+        p = pytanie(odp=MIASTA)
+        przed = punkty(p)["Kurów"]
+        z_gry(p, "Kurów", [f"g{i}" for i in range(10)], dni_temu=2)
+        z_gry(p, "Kurów", [f"h{i}" for i in range(5)], dni_temu=20)
+        w = {w.odpowiedz.nazwa: w for w in licz_popularnosc(p)}["Kurów"]
+        self.assertEqual(w.z_gry, 15)
+        self.assertEqual(w.z_gry_ostatnio, 10)
+        self.assertLess(w.trend, 0)
+        self.assertEqual(w.punkty - w.trend, w.punkty_wczesniej)
+        self.assertLess(w.punkty_wczesniej, przed)  # zgłoszenia sprzed 20 dni liczyły się już tydzień temu
+
+    def test_punktacja_na_wybrany_dzien(self):
+        p = pytanie(odp=MIASTA)
+        przed = punkty(p)
+        z_gry(p, "Kurów", [f"g{i}" for i in range(30)])
+        wczoraj = timezone.localdate() - timedelta(days=1)
+        self.assertEqual({w.odpowiedz.nazwa: w.punkty for w in licz_popularnosc(p, dzien=wczoraj)}, przed)
 
     def test_brak_danych_daje_srodek_skali(self):
         p = pytanie(odp=[("A", 0), ("B", 0), ("C", 0)])
@@ -174,6 +256,44 @@ class GraApiTests(BazaTestCase):
         self.assertNotIn("Kurów", d["rzadkie"])
         z = Zgloszenie.objects.get()
         self.assertEqual((z.zrodlo, z.odpowiedz.nazwa), ("gra", "Kurów"))
+
+    def test_odpowiedz_gracza_zmienia_punkty_kolejnych_graczy(self):
+        p = Pytanie.objects.get(tresc="Pytanie 0")
+        pierwszy = self._odpowiedz(p, "Kurów").json()
+        self.assertTrue(pierwszy["pierwszy"])
+        self.assertEqual(pierwszy["trend"], 0)
+        for _ in range(15):
+            self.c = Client()  # kolejni gracze
+            ostatni = self._odpowiedz(p, "Kurów").json()
+        self.assertFalse(ostatni["pierwszy"])
+        self.assertLess(ostatni["punkty"], pierwszy["punkty"])
+        self.assertEqual(ostatni["graczy_ostatnio"], 15)  # bez tego, który właśnie odpowiada
+        self.assertLess(ostatni["trend"], 0)
+        self.assertEqual(ostatni["trend_dni"], 7)
+
+    def test_ponowna_gra_nie_podbija_popularnosci(self):
+        p = Pytanie.objects.get(tresc="Pytanie 0")
+        pierwszy = self._odpowiedz(p, "Kurów").json()
+        drugi = self._odpowiedz(p, "Kurów").json()
+        trzeci = self._odpowiedz(p, "Kurów").json()
+        self.assertFalse(drugi["pierwszy"])
+        self.assertEqual(drugi["punkty"], trzeci["punkty"])  # ten sam gracz liczy się raz dziennie
+        self.assertLess(drugi["punkty"], pierwszy["punkty"])
+
+    def test_odpowiedz_z_gry_odswieza_plik_z_baza(self):
+        p = Pytanie.objects.get(tresc="Pytanie 0")
+        self._odpowiedz(p, "Kurów")
+        dane = json.loads((self.eksport / "baza.json").read_text(encoding="utf-8"))
+        pyt = next(x for x in dane["pytania"] if x["tresc"] == "Pytanie 0")
+        self.assertEqual(pyt["liczba_zgloszen_z_gry"], 1)
+        self.assertEqual({o["nazwa"]: o["z_gry"] for o in pyt["odpowiedzi"]}["Kurów"], 1)
+
+    def test_strona_startowa_pokazuje_aktywnosc_graczy(self):
+        p = Pytanie.objects.get(tresc="Pytanie 0")
+        self._odpowiedz(p, "Kurów")
+        self._odpowiedz(p, "Lublin")
+        r = self.c.get(reverse("gra:start"))
+        self.assertEqual(r.context["odpowiedzi_graczy"], 2)
 
     def test_popularna_odpowiedz_daje_malo_punktow(self):
         p = Pytanie.objects.get(tresc="Pytanie 0")
@@ -377,13 +497,57 @@ class PanelTests(BazaTestCase):
         self.assertEqual(d["pytania"][0]["tresc"], "Miasto na L")
 
 
+class PikseleTests(TestCase):
+    def test_obrazki_sa_poprawne(self):
+        for nazwa, wiersze in piksele.OBRAZKI.items():
+            self.assertEqual(len({len(w) for w in wiersze}), 1, f"{nazwa}: wiersze różnej długości")
+            znaki = {z for w in wiersze for z in w} - {"."}
+            self.assertLessEqual(znaki, set(piksele.PALETA), f"{nazwa}: znaki spoza palety")
+
+    def test_svg(self):
+        svg = piksele.obrazek("brama")
+        self.assertTrue(svg.startswith('<svg class="px"'))
+        self.assertIn('aria-label="Brama Krakowska w Lublinie"', svg)
+        self.assertIn('shape-rendering="crispEdges"', svg)
+        self.assertIn('aria-hidden="true"', piksele.obrazek("gwiazda", "ik", ""))
+        panorama = piksele.panorama()
+        for nazwa, x, y in piksele.PANORAMA:
+            w, h = piksele.rozmiar(nazwa)
+            self.assertLessEqual(x + w, piksele.PANORAMA_SZER, nazwa)
+            self.assertLessEqual(y + h, piksele.PANORAMA_WYS, nazwa)
+        self.assertIn("Ratusz w Zamościu", panorama)
+        # każdy zabytek ma własną grupę z nazwą do etykietki po najechaniu
+        for podpis in piksele.PODPISY.values():
+            self.assertIn(f'data-nazwa="{podpis}"', panorama)
+        self.assertIn('data-nazwa="Brama Krakowska w Lublinie"', svg)
+        self.assertNotIn("data-nazwa", piksele.obrazek("drzewo"))
+
+    def test_strona_startowa_ma_panorame(self):
+        r = Client().get(reverse("gra:start"))
+        self.assertContains(r, 'class="px pano-svg"')
+        self.assertContains(r, 'id="jak"')  # okno z zasadami
+
+
+def dane_startowe():
+    return json.loads(DOMYSLNY_PLIK.read_text(encoding="utf-8"))
+
+
 class DaneTests(BazaTestCase):
+    def setUp(self):
+        super().setUp()
+        dane = dane_startowe()
+        do_bazy = [p for p in dane["pytania"] if not p.get("tylko_istniejace")]
+        self.liczba_pytan = len(do_bazy)
+        self.liczba_gotowych = sum(p["status"] == "gotowe" for p in do_bazy)
+        self.liczba_odpowiedzi = sum(len(p.get("odpowiedzi", [])) for p in do_bazy)
+        self.liczba_zestawow = len(dane["zestawy"])
+
     def test_import_danych_startowych_i_eksport_okrezny(self):
         call_command("import_baza", stdout=io.StringIO())
-        self.assertEqual(Zestaw.objects.count(), 3)
-        self.assertEqual(Pytanie.objects.filter(status=GOTOWE).count(), 22)
+        self.assertEqual(Zestaw.objects.count(), self.liczba_zestawow)
+        self.assertEqual(Pytanie.objects.filter(status=GOTOWE).count(), self.liczba_gotowych)
         self.assertGreaterEqual(Pytanie.objects.filter(status=ANKIETA).count(), 5)
-        self.assertEqual(Odpowiedz.objects.count(), 322)
+        self.assertEqual(Odpowiedz.objects.count(), self.liczba_odpowiedzi)
         self.assertTrue((self.eksport / "baza.json").exists())
 
         przed = punkty(Pytanie.objects.get(etykieta="Miasto"))
@@ -395,14 +559,56 @@ class DaneTests(BazaTestCase):
         Pytanie.objects.all().delete()
         self.assertEqual(Odpowiedz.objects.count(), 0)
         call_command("import_baza", str(plik), stdout=io.StringIO())
-        self.assertEqual(Odpowiedz.objects.count(), 322)
+        self.assertEqual(Odpowiedz.objects.count(), self.liczba_odpowiedzi)
         self.assertEqual(punkty(Pytanie.objects.get(etykieta="Miasto")), przed)
 
     def test_import_jest_idempotentny(self):
         call_command("import_baza", stdout=io.StringIO())
         call_command("import_baza", stdout=io.StringIO())
-        self.assertEqual(Odpowiedz.objects.count(), 322)
-        self.assertEqual(Pytanie.objects.count(), 31)
+        self.assertEqual(Odpowiedz.objects.count(), self.liczba_odpowiedzi)
+        self.assertEqual(Pytanie.objects.count(), self.liczba_pytan)
+
+    def test_import_przemianowuje_zamiast_kopiowac(self):
+        """Stara wersja danych (zestaw, pytanie i odpowiedź pod dawnymi nazwami) przechodzi w nową
+        razem ze zgłoszeniami graczy."""
+        z = Zestaw.objects.create(nazwa="Stary zestaw")
+        p = pytanie("Stara treść", odp=[("Stara nazwa", 10), ("Bez zmian", 5)], zestaw=z)
+        uslugi.zapisz_zgloszenie(p, "Stara nazwa", "gra", "s1", odpowiedz=p.odpowiedzi.get(nazwa="Stara nazwa"))
+        uslugi.importuj({
+            "zestawy": [{"nazwa": "Nowy zestaw", "dawniej": "Stary zestaw"}],
+            "pytania": [{
+                "etykieta": "Miasto", "tresc": "Nowa treść", "dawniej": "Stara treść", "status": "gotowe",
+                "zestawy": ["Nowy zestaw"],
+                "odpowiedzi": [
+                    {"nazwa": "Nowa nazwa", "dawniej": "Stara nazwa", "aliasy": ["Stara nazwa"], "waga_startowa": 10},
+                    {"nazwa": "Bez zmian", "waga_startowa": 5},
+                ],
+            }],
+        })
+        self.assertEqual(Zestaw.objects.get().nazwa, "Nowy zestaw")
+        p = Pytanie.objects.get()
+        self.assertEqual(p.tresc, "Nowa treść")
+        self.assertEqual(list(p.zestawy.values_list("nazwa", flat=True)), ["Nowy zestaw"])
+        self.assertEqual(sorted(p.odpowiedzi.values_list("nazwa", flat=True)), ["Bez zmian", "Nowa nazwa"])
+        self.assertEqual(Zgloszenie.objects.get().odpowiedz.nazwa, "Nowa nazwa")
+
+    def test_import_usuwa_wskazane_duplikaty_i_dopasowuje_ich_zgloszenia(self):
+        p = pytanie(odp=[("Muzeum Narodowe", 10), ("Muzeum Lubelskie", 5)])
+        uslugi.zapisz_zgloszenie(p, "Muzeum Lubelskie", "gra", "s1", odpowiedz=p.odpowiedzi.get(nazwa="Muzeum Lubelskie"))
+        uslugi.importuj({"pytania": [{
+            "etykieta": "Miasto", "tresc": p.tresc, "status": "gotowe", "usun": ["Muzeum Lubelskie"],
+            "odpowiedzi": [{"nazwa": "Muzeum Narodowe", "aliasy": ["Muzeum Lubelskie"], "waga_startowa": 10}],
+        }]})
+        self.assertEqual(list(p.odpowiedzi.values_list("nazwa", flat=True)), ["Muzeum Narodowe"])
+        self.assertEqual(Zgloszenie.objects.get().odpowiedz.nazwa, "Muzeum Narodowe")
+
+    def test_wycofane_pytania_tylko_archiwizujemy(self):
+        wycofane = {"etykieta": "Osoba", "tresc": "Podaj osobę.", "status": "archiwum", "tylko_istniejace": True}
+        uslugi.importuj({"pytania": [wycofane]})
+        self.assertFalse(Pytanie.objects.exists())  # w nowej bazie go nie ma
+        pytanie("Podaj osobę.", etykieta="Osoba")
+        uslugi.importuj({"pytania": [wycofane]})
+        self.assertEqual(Pytanie.objects.get().status, Pytanie.Status.ARCHIWUM)
 
     def test_import_odrzuca_zle_dane(self):
         with self.assertRaises(ValueError):
@@ -428,7 +634,56 @@ class DaneTests(BazaTestCase):
         call_command("import_baza", stdout=io.StringIO())
         out = io.StringIO()
         call_command("przelicz", stdout=out)
-        self.assertIn("Przeliczono pytań: 31", out.getvalue())
+        self.assertIn(f"Przeliczono pytań: {self.liczba_pytan}", out.getvalue())
 
     def test_plik_startowy_istnieje(self):
         self.assertTrue(DOMYSLNY_PLIK.exists())
+
+
+class JakoscDanychTests(TestCase):
+    """Sprawdza plik z danymi startowymi bez bazy: każde pytanie ma zamkniętą listę odpowiedzi,
+    a każdy zapis prowadzi do dokładnie jednej odpowiedzi."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.dane = dane_startowe()
+        cls.gotowe = [p for p in cls.dane["pytania"] if p["status"] == "gotowe"]
+
+    def test_zestawy_maja_pelna_gre(self):
+        for z in self.dane["zestawy"]:
+            w_zestawie = [p for p in self.gotowe if z["nazwa"] in p["zestawy"]]
+            self.assertGreaterEqual(len(w_zestawie), 7, z["nazwa"])
+
+    def test_pytania_maja_zrodlo_i_odpowiedzi(self):
+        for p in self.gotowe:
+            self.assertTrue(p.get("zrodlo"), p["etykieta"])
+            self.assertGreaterEqual(len(p["odpowiedzi"]), 7, p["etykieta"])
+            self.assertTrue(all(o["waga_startowa"] >= 1 for o in p["odpowiedzi"]), p["etykieta"])
+
+    def test_kazdy_zapis_prowadzi_do_jednej_odpowiedzi(self):
+        class O:
+            def __init__(self, d):
+                self.nazwa, self.aliasy = d["nazwa"], d["aliasy"]
+
+            def nazwy(self):
+                return [self.nazwa, *self.aliasy]
+
+        for p in self.gotowe:
+            odpowiedzi = [O(o) for o in p["odpowiedzi"]]
+            widziane = {}
+            for o in odpowiedzi:
+                for zapis in o.nazwy():
+                    n = normalizuj(zapis)
+                    self.assertEqual(widziane.setdefault(n, o.nazwa), o.nazwa, f"{p['etykieta']}: „{zapis}”")
+                    # Gracz, który wpisze dokładnie nazwę albo alias, trafia w tę odpowiedź.
+                    self.assertIs(dopasuj(zapis, odpowiedzi), o, f"{p['etykieta']}: „{zapis}”")
+
+    def test_miasta_zgodne_z_gus(self):
+        miasta = next(p for p in self.gotowe if p["etykieta"] == "Miasto")
+        nazwy = {o["nazwa"] for o in miasta["odpowiedzi"]}
+        self.assertEqual(len(nazwy), 58)  # stan na 1 stycznia 2026 r.
+        self.assertIn("Janów Podlaski", nazwy)  # prawa miejskie od 2026 r.
+        male = next(p for p in self.gotowe if p["etykieta"] == "Małe miasto")
+        self.assertTrue({o["nazwa"] for o in male["odpowiedzi"]} < nazwy)
+        self.assertNotIn("Lublin", {o["nazwa"] for o in male["odpowiedzi"]})

@@ -119,8 +119,15 @@ MIN_PUNKTOW = 5
 # Waga danych startowych (wpisanych ręcznie) wyrażona w "wirtualnych ankietowanych".
 # Im więcej prawdziwych zgłoszeń, tym mniejszy ich wpływ. Ustaw 0, by liczyć tylko zgłoszenia.
 SILA_DANYCH_STARTOWYCH = 50
-# Zgłoszenia z jakich źródeł liczą się do popularności: "ankieta", "gra".
-POPULARNOSC_ZRODLA = ["ankieta"]
+# Odpowiedzi graczy też zmieniają popularność. Każdy gracz liczy się raz dziennie na daną odpowiedź
+# (ponowne granie tego samego dnia jej nie podbija), a jego głos jest wart tyle ankietowanych.
+# Gracze celowo szukają rzadkich odpowiedzi, dlatego ich głos waży mniej niż ankieta. 0 wyłącza wpływ gry.
+WAGA_GRY = 0.5
+# Głos gracza z czasem słabnie: po tylu dniach jest wart o połowę mniej (0 = nie słabnie).
+# Odkryta nisza traci więc punkty, gdy wielu graczy na nią wpada, i odzyskuje je, gdy o niej zapomną.
+POLTRWANIE_GRY_DNI = 30
+# Z jakim okresem porównujemy punktację, pokazując graczowi i moderatorowi trend (np. "-12 pkt w 7 dni").
+TREND_DNI = 7
 # Maksymalna długość zapisywanej odpowiedzi.
 MAX_DLUGOSC_ODPOWIEDZI = 120
 

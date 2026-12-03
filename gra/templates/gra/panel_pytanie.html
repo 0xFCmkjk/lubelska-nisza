@@ -3,22 +3,20 @@
 {% block title %}{{ pytanie.etykieta }} · Panel{% endblock %}
 {% block wrapclass %} wide{% endblock %}
 {% block headright %}
-<nav>
-<a href="{% url 'gra:start' %}">Gra</a>
-<a href="{% url 'gra:ankieta' %}">Ankieta</a>
-<a href="{% url 'admin:gra_pytanie_change' pytanie.pk %}">Edytuj w administracji</a>
-</nav>
+<a class="key" href="{% url 'gra:start' %}">Gra</a>
+<a class="key" href="{% url 'gra:panel' %}">Panel</a>
+<a class="key hide-s" href="{% url 'admin:gra_pytanie_change' pytanie.pk %}">Edytuj w administracji</a>
 {% endblock %}
 {% block content %}
 <a class="back" href="{% url 'gra:panel' %}">Wszystkie pytania</a>
-<p class="sub">{{ pytanie.etykieta }}, {{ liczba_ankiet }} zgłoszeń z ankiety</p>
+<p class="sub">{{ pytanie.etykieta }}, {{ liczba_ankiet }} zgłoszeń z ankiety, {{ liczba_z_gry }} z gry</p>
 <h2>{{ pytanie.tresc }}</h2>
 
 <h3>Status i zestawy</h3>
-<form method="post">
+<form method="post" class="pudlo">
 {% csrf_token %}
 <input type="hidden" name="akcja" value="ustawienia">
-<label class="inl" style="margin-bottom:8px">Status
+<label class="inl">Status
 <select name="status" class="in">
 {% for wartosc, nazwa in statusy %}<option value="{{ wartosc }}"{% if wartosc == pytanie.status %} selected{% endif %}>{{ nazwa }}</option>{% endfor %}
 </select></label>
@@ -31,26 +29,32 @@
 
 <h3>Wyniki</h3>
 {% if wyniki %}
+<p class="info-box">Popularność łączy wagi startowe, ankietę i odpowiedzi graczy. Gracz liczy się raz dziennie na odpowiedź, jest wart {{ waga_gry }} ankietowanego{% if poltrwanie %}, a jego głos po {{ poltrwanie }} dniach waży o połowę mniej{% endif %}. Kolumna „Trend” pokazuje zmianę punktów w ciągu {{ trend_dni }} dni.</p>
+<div class="tbl-wrap">
 <table class="tbl">
-<thead><tr><th>Odpowiedź</th><th class="num">Zgłoszeń</th><th class="num">Udział</th><th class="num">Punkty</th><th class="num hide-s">Waga startowa</th></tr></thead>
+<thead><tr><th>Odpowiedź</th><th class="num">Ankieta</th><th class="num">Gra</th><th class="num">Udział</th><th class="num">Punkty</th><th class="num">Trend</th><th class="num hide-s">Waga startowa</th></tr></thead>
 <tbody>
 {% for w in wyniki %}
 <tr>
 <td>{{ w.odpowiedz.nazwa }}{% if w.odpowiedz.aliasy %}<br><span class="mute">{{ w.odpowiedz.aliasy_lista|join:", " }}</span>{% endif %}</td>
-<td class="num">{{ w.liczba }}</td>
+<td class="num">{{ w.z_ankiety }}</td>
+<td class="num" title="graczy w ostatnich {{ trend_dni }} dniach: {{ w.z_gry_ostatnio }}">{{ w.z_gry }}</td>
 <td class="num">{{ w.udzial|procent }}</td>
 <td class="num"><b>{{ w.punkty }}</b></td>
+<td class="num tr {% if w.trend < 0 %}down{% elif w.trend > 0 %}up{% else %}zero{% endif %}">{{ w.trend|trend }}</td>
 <td class="num hide-s">{{ w.odpowiedz.waga_startowa }}</td>
 </tr>
 {% endfor %}
 </tbody>
 </table>
+</div>
 {% else %}
 <p class="empty">Pytanie nie ma jeszcze zatwierdzonych odpowiedzi. Zatwierdź je z listy poniżej, gdy pojawią się zgłoszenia.</p>
 {% endif %}
 
 <h3>Do zatwierdzenia ({{ nowych_razem }})</h3>
 {% if nowe %}
+<div class="tbl-wrap">
 <table class="tbl">
 <thead><tr><th>Wpisano</th><th class="num">Razy</th><th>Dodaj jako nową odpowiedź</th>{% if wyniki %}<th class="hide-s">Albo dołącz jako alias</th>{% endif %}</tr></thead>
 <tbody>
@@ -61,7 +65,7 @@
 <td>
 <form method="post" class="inl">{% csrf_token %}
 <input type="hidden" name="akcja" value="nowa"><input type="hidden" name="grupa" value="{{ g.tekst_norm }}">
-<input class="in" type="text" name="nazwa" value="{{ g.przyklad }}" aria-label="Nazwa odpowiedzi" style="font-size:14px;width:100%;border:1px solid var(--line);padding:6px 8px;border-radius:6px">
+<input type="text" name="nazwa" value="{{ g.przyklad }}" aria-label="Nazwa odpowiedzi">
 <button class="btn s" type="submit">Dodaj</button>
 </form>
 </td>
@@ -78,6 +82,7 @@
 {% endfor %}
 </tbody>
 </table>
+</div>
 {% if nowych_razem > nowe|length %}<p class="empty">Pokazano {{ nowe|length }} najczęstszych z {{ nowych_razem }}.</p>{% endif %}
 {% else %}
 <p class="empty">Wszystkie zgłoszenia są dopasowane do zatwierdzonych odpowiedzi.</p>

@@ -2,37 +2,40 @@
 {% block title %}Panel · Lubelska Nisza{% endblock %}
 {% block wrapclass %} wide{% endblock %}
 {% block headright %}
-<nav>
-<a href="{% url 'gra:start' %}">Gra</a>
-<a href="{% url 'gra:ankieta' %}">Ankieta</a>
-<a href="{% url 'admin:index' %}">Administracja</a>
-</nav>
+<a class="key" href="{% url 'gra:start' %}">Gra</a>
+<a class="key" href="{% url 'gra:ankieta' %}">Ankieta</a>
+<a class="key" href="{% url 'gra:panel' %}" aria-current="page">Panel</a>
+<a class="key hide-s" href="{% url 'admin:index' %}">Administracja</a>
 {% endblock %}
 {% block content %}
+<p class="sub">Moderacja</p>
 <h2>Panel moderatora</h2>
 <p class="tools">
-<a href="{% url 'gra:eksport_baza' %}">Pobierz całą bazę (JSON)</a>
-<a href="{% url 'gra:eksport_zgloszenia' %}">Pobierz zgłoszenia (CSV)</a>
-<a href="{% url 'admin:gra_pytanie_add' %}">Dodaj pytanie</a>
-<a href="{% url 'admin:gra_zestaw_changelist' %}">Zestawy</a>
+<a class="key" href="{% url 'gra:eksport_baza' %}">Pobierz całą bazę (JSON)</a>
+<a class="key" href="{% url 'gra:eksport_zgloszenia' %}">Pobierz zgłoszenia (CSV)</a>
+<a class="key" href="{% url 'admin:gra_pytanie_add' %}">Dodaj pytanie</a>
+<a class="key" href="{% url 'admin:gra_zestaw_changelist' %}">Zestawy</a>
 </p>
 
+<div class="tbl-wrap">
 <table class="tbl">
 <thead><tr>
-<th>Pytanie</th><th>Status</th><th class="num hide-s">Odpowiedzi</th><th class="num hide-s">Z ankiety</th><th class="num">Do zatwierdzenia</th>
+<th>Pytanie</th><th>Status</th><th class="num hide-s">Odpowiedzi</th><th class="num hide-s">Z ankiety</th><th class="num hide-s">Z gry</th><th class="num">Do zatwierdzenia</th>
 </tr></thead>
 <tbody>
 {% for p in pytania %}
 <tr>
-<td><a href="{% url 'gra:panel_pytanie' p.pk %}"><b>{{ p.etykieta }}</b></a><br><span class="mute">{{ p.tresc }}</span></td>
+<td><a href="{% url 'gra:panel_pytanie' p.pk %}">{{ p.etykieta }}</a><br><span class="mute">{{ p.tresc }}</span></td>
 <td><span class="tag {{ p.status }}">{{ p.get_status_display }}</span></td>
 <td class="num hide-s">{{ p.liczba_odp }}</td>
 <td class="num hide-s">{{ p.liczba_ankiet }}</td>
-<td class="num">{{ p.liczba_nowych }}</td>
+<td class="num hide-s">{{ p.liczba_z_gry }}</td>
+<td class="num">{% if p.liczba_nowych %}<b>{{ p.liczba_nowych }}</b>{% else %}<span class="mute">0</span>{% endif %}</td>
 </tr>
 {% empty %}
-<tr><td colspan="5" class="empty">Brak pytań. Zaimportuj dane startowe: <code>python manage.py import_baza</code>.</td></tr>
+<tr><td colspan="6" class="empty">Brak pytań. Zaimportuj dane startowe: <code>python manage.py import_baza</code>.</td></tr>
 {% endfor %}
 </tbody>
 </table>
+</div>
 {% endblock %}

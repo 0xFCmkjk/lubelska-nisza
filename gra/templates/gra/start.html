@@ -1,23 +1,35 @@
 {% extends "gra/base.html" %}
-{% load static %}
-{% block headright %}<span id="score" class="score"></span>{% endblock %}
+{% load static gra_extras %}
+{% block headextra %}<span id="score" class="key wynik-top" aria-live="off"></span>{% endblock %}
 {% block content %}
-<div id="bar" aria-hidden="true"></div>
+<div id="board" class="board" aria-hidden="true"></div>
 <section id="view" aria-live="polite"></section>
 
 <template id="start-tpl">
-<h1>Im rzadsza odpowiedź, tym więcej punktów.</h1>
-<p class="mute">Siedem pytań o województwo lubelskie. Odpowiedź, którą podaje każdy, daje prawie zero punktów. Taka, na którą wpadnie garstka graczy, daje niemal sto.</p>
+<div class="pano">{% panorama "pano-svg" %}</div>
+<h1 class="tytul">Im rzadsza odpowiedź,<br>tym więcej punktów</h1>
+<p class="podtytul">{{ liczba_pytan }} {{ liczba_pytan|pytan }} o Lubelszczyznę. Odpowiedź, którą podaje każdy, to prawie zero punktów. Taka, na którą wpada garstka graczy, to niemal sto.</p>
+<p class="live"><i aria-hidden="true"></i>{% if odpowiedzi_graczy %}<span><b>{{ odpowiedzi_graczy|liczba }}</b> odpowiedzi graczy w ostatnich {{ trend_dni }} dniach · punktacja zmienia się na bieżąco</span>{% else %}<span>Punktacja zmienia się z każdą odpowiedzią graczy</span>{% endif %}</p>
+
 {% if zestawy %}
-<p class="sub">Wybierz zestaw pytań</p>
-<ul class="sets">
-{% for z in zestawy %}<li><button type="button" data-id="{{ z.pk }}"><b>{{ z.nazwa }}</b><span>{{ z.opis }}</span></button></li>
+<h2 class="sekcja">Wybierz zestaw</h2>
+<ul class="zestawy">
+{% for z in zestawy %}<li><button type="button" class="zestaw" data-id="{{ z.pk }}">
+<span class="zestaw-img">{% cycle 'brama' 'zamek' 'kosciol' as obrazek silent %}{% piksel obrazek %}</span>
+<span class="zestaw-txt"><b>{{ z.nazwa }}</b>{% if z.opis %}<span>{{ z.opis }}</span>{% endif %}<small>{{ z.liczba_gotowych }} {{ z.liczba_gotowych|pytan }} w puli</small></span>
+</button></li>
 {% endfor %}</ul>
 {% else %}
 <p class="empty">Żaden zestaw nie jest jeszcze gotowy do gry. Dodaj pytania i odpowiedzi w panelu moderatora.</p>
 {% endif %}
-<p class="mute">Chcesz pomóc w rozbudowie bazy? <a href="{% url 'gra:ankieta' %}">Wypełnij ankietę</a>.</p>
+
+<h2 class="sekcja">Skala rzadkości</h2>
+{% include "gra/_skala.html" %}
+<p class="male">Pierwszy raz? <button class="lnk" type="button" data-jak>Przeczytaj zasady</button>. Chcesz pomóc rozbudować bazę? <a href="{% url 'gra:ankieta' %}">Wypełnij ankietę</a>.</p>
 </template>
+<template id="ik-gwiazda">{% piksel "gwiazda" "ik" "" %}</template>
+<template id="ik-spada">{% piksel "spada" "ik" "" %}</template>
+<template id="ik-rosnie">{% piksel "rosnie" "ik" "" %}</template>
+<template id="ik-ludzik">{% piksel "ludzik" "ik" "" %}</template>
 {% endblock %}
-{% block footer %}<p class="foot">Prototyp: część popularności odpowiedzi to dane startowe, które w miarę zbierania ankiet zastępują prawdziwe odpowiedzi.</p>{% endblock %}
 {% block scripts %}<script src="{% static 'gra/gra.js' %}"></script>{% endblock %}
