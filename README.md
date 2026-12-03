@@ -55,6 +55,12 @@ Zasady dla odpowiedzi z gry (ustawienia w `config/settings.py`):
 
 Punkty zależą od tego, ile razy odpowiedź jest rzadsza od najpopularniejszej: skala logarytmiczna, od 5 pkt (najpopularniejsza) do 100 pkt (co najmniej 300 razy rzadsza lub nikt jej jeszcze nie podał). Odpowiedź spoza bazy daje 0 pkt. Wszystkie progi są w `config/settings.py`, w sekcji *Ustawienia gry*.
 
+## Wygląd i pikselowe ilustracje
+
+Strona jest minimalistyczna: biała plansza z kafelkami (jeden kafelek na pytanie, w kolorze rzadkości odpowiedzi), przyciski w stylu klawiszy i pikselowy krój Jersey 10 do liczb i etykiet. Kolory rzadkości są jak rzadkość przedmiotów w grach: szary (oczywista), zielony, niebieski, fioletowy i złoty (perełka). Strona ma tryb ciemny (nocą słońce w panoramie zmienia się w księżyc).
+
+Pikselowe ilustracje (Brama Krakowska, Zamek Lubelski, ratusz w Zamościu, Kozłówka, Kazimierz Dolny, kościół na wodzie w Zwierzyńcu) są w `gra/piksele.py` jako siatki znaków: jeden znak to jeden piksel w kolorze z `PALETA`, a `.` to piksel przezroczysty. Szablony wstawiają je jako SVG tagami `{% piksel "brama" %}` i `{% panorama %}`. Nowy obrazek to nowa lista w `OBRAZKI` (wszystkie wiersze tej samej długości, test to sprawdza).
+
 ## Gdzie zapisują się dane
 
 * `data/db.sqlite3`: cała baza (to wystarczy do kopii zapasowej, najlepiej gdy serwer nie działa).

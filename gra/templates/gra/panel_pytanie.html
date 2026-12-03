@@ -3,12 +3,9 @@
 {% block title %}{{ pytanie.etykieta }} · Panel{% endblock %}
 {% block wrapclass %} wide{% endblock %}
 {% block headright %}
-<nav aria-label="Główna">
-<a href="{% url 'gra:start' %}">Gra</a>
-<a href="{% url 'gra:ankieta' %}">Ankieta</a>
-<a href="{% url 'gra:panel' %}">Panel</a>
-<a href="{% url 'admin:gra_pytanie_change' pytanie.pk %}">Edytuj w administracji</a>
-</nav>
+<a class="key" href="{% url 'gra:start' %}">Gra</a>
+<a class="key" href="{% url 'gra:panel' %}">Panel</a>
+<a class="key hide-s" href="{% url 'admin:gra_pytanie_change' pytanie.pk %}">Edytuj w administracji</a>
 {% endblock %}
 {% block content %}
 <a class="back" href="{% url 'gra:panel' %}">Wszystkie pytania</a>
@@ -16,7 +13,7 @@
 <h2>{{ pytanie.tresc }}</h2>
 
 <h3>Status i zestawy</h3>
-<form method="post" class="card">
+<form method="post" class="pudlo">
 {% csrf_token %}
 <input type="hidden" name="akcja" value="ustawienia">
 <label class="inl">Status

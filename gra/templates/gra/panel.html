@@ -2,21 +2,19 @@
 {% block title %}Panel · Lubelska Nisza{% endblock %}
 {% block wrapclass %} wide{% endblock %}
 {% block headright %}
-<nav aria-label="Główna">
-<a href="{% url 'gra:start' %}">Gra</a>
-<a href="{% url 'gra:ankieta' %}">Ankieta</a>
-<a href="{% url 'gra:panel' %}" aria-current="page">Panel</a>
-<a href="{% url 'admin:index' %}">Administracja</a>
-</nav>
+<a class="key" href="{% url 'gra:start' %}">Gra</a>
+<a class="key" href="{% url 'gra:ankieta' %}">Ankieta</a>
+<a class="key" href="{% url 'gra:panel' %}" aria-current="page">Panel</a>
+<a class="key hide-s" href="{% url 'admin:index' %}">Administracja</a>
 {% endblock %}
 {% block content %}
-<p class="eyebrow">Moderacja</p>
+<p class="sub">Moderacja</p>
 <h2>Panel moderatora</h2>
 <p class="tools">
-<a href="{% url 'gra:eksport_baza' %}">Pobierz całą bazę (JSON)</a>
-<a href="{% url 'gra:eksport_zgloszenia' %}">Pobierz zgłoszenia (CSV)</a>
-<a href="{% url 'admin:gra_pytanie_add' %}">Dodaj pytanie</a>
-<a href="{% url 'admin:gra_zestaw_changelist' %}">Zestawy</a>
+<a class="key" href="{% url 'gra:eksport_baza' %}">Pobierz całą bazę (JSON)</a>
+<a class="key" href="{% url 'gra:eksport_zgloszenia' %}">Pobierz zgłoszenia (CSV)</a>
+<a class="key" href="{% url 'admin:gra_pytanie_add' %}">Dodaj pytanie</a>
+<a class="key" href="{% url 'admin:gra_zestaw_changelist' %}">Zestawy</a>
 </p>
 
 <div class="tbl-wrap">

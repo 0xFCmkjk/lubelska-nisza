@@ -11,7 +11,7 @@ from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
-from . import uslugi
+from . import piksele, uslugi
 from .management.commands.import_baza import DOMYSLNY_PLIK
 from .models import Odpowiedz, Pytanie, Zestaw, Zgloszenie
 from .punktacja import licz_popularnosc
@@ -492,6 +492,32 @@ class PanelTests(BazaTestCase):
         d = json.loads(self.c.get(reverse("gra:eksport_baza")).content)
         self.assertEqual(d["wersja"], 1)
         self.assertEqual(d["pytania"][0]["tresc"], "Miasto na L")
+
+
+class PikseleTests(TestCase):
+    def test_obrazki_sa_poprawne(self):
+        for nazwa, wiersze in piksele.OBRAZKI.items():
+            self.assertEqual(len({len(w) for w in wiersze}), 1, f"{nazwa}: wiersze różnej długości")
+            znaki = {z for w in wiersze for z in w} - {"."}
+            self.assertLessEqual(znaki, set(piksele.PALETA), f"{nazwa}: znaki spoza palety")
+
+    def test_svg(self):
+        svg = piksele.obrazek("brama")
+        self.assertTrue(svg.startswith('<svg class="px"'))
+        self.assertIn('aria-label="Brama Krakowska w Lublinie"', svg)
+        self.assertIn('shape-rendering="crispEdges"', svg)
+        self.assertIn('aria-hidden="true"', piksele.obrazek("gwiazda", "ik", ""))
+        panorama = piksele.panorama()
+        for nazwa, x, y in piksele.PANORAMA:
+            w, h = piksele.rozmiar(nazwa)
+            self.assertLessEqual(x + w, piksele.PANORAMA_SZER, nazwa)
+            self.assertLessEqual(y + h, piksele.PANORAMA_WYS, nazwa)
+        self.assertIn("Ratusz w Zamościu", panorama)
+
+    def test_strona_startowa_ma_panorame(self):
+        r = Client().get(reverse("gra:start"))
+        self.assertContains(r, 'class="px pano-svg"')
+        self.assertContains(r, 'id="jak"')  # okno z zasadami
 
 
 class DaneTests(BazaTestCase):

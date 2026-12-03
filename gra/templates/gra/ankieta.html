@@ -2,37 +2,37 @@
 {% load gra_extras %}
 {% block title %}Ankieta · Lubelska Nisza{% endblock %}
 {% block content %}
-{% if segmenty %}<div id="bar" aria-hidden="true">{% for s in segmenty %}<i class="{{ s }}"></i>{% endfor %}</div>{% endif %}
+{% if segmenty %}<div class="board maly" aria-hidden="true">{% for s in segmenty %}<i class="{{ s }}"></i>{% endfor %}</div>{% endif %}
 
 {% if pytanie %}
-<div class="card">
-<div class="q-top"><span class="chip">Ankieta</span><span class="q-num">zostało {{ zostalo }} {{ zostalo|pytan }}</span></div>
-<p class="sr">Ankieta, zostało {{ zostalo }} {{ zostalo|pytan }}</p>
-<h2 class="q-text">{{ pytanie.tresc }}</h2>
+<div class="ankieta">
+<p class="etykieta"><b>Ankieta</b><span>zostało {{ zostalo }} {{ zostalo|pytan }}</span></p>
+<h2 class="pytanie">{{ pytanie.tresc }}</h2>
+<p class="podtytul">Wpisz pierwsze, co przychodzi Ci do głowy. Z tych odpowiedzi powstają pytania do gry.</p>
 <form method="post" action="{% url 'gra:ankieta' %}">
 {% csrf_token %}
 <input type="hidden" name="pytanie" value="{{ pytanie.pk }}">
 <label class="sr" for="tekst">Twoja odpowiedź</label>
-<input type="text" id="tekst" name="tekst" maxlength="120" autocomplete="off" placeholder="Pierwsze, co przychodzi Ci do głowy…" required autofocus>
+<input type="text" id="tekst" name="tekst" maxlength="120" autocomplete="off" placeholder="Twoja odpowiedź" required autofocus>
 <div class="row">
-<button class="btn" type="submit">Wyślij odpowiedź <svg aria-hidden="true"><use href="#i-strzalka"/></svg></button>
-<button class="lnk" type="submit" name="pomin" value="1" formnovalidate>Pomiń</button>
+<button class="btn" type="submit">Wyślij odpowiedź</button>
+<button class="key duzy" type="submit" name="pomin" value="1" formnovalidate>Pomiń</button>
 </div>
 </form>
 </div>
-<p class="foot">Ankieta jest anonimowa. Na podstawie odpowiedzi ustalamy, które z nich są rzadkie, a które oczywiste. Na każde pytanie możesz odpowiedzieć raz.</p>
+<p class="foot">Ankieta jest anonimowa. Na każde pytanie możesz odpowiedzieć raz.</p>
 
 {% else %}
-<div class="card thanks">
-<svg class="emblem" aria-hidden="true"><use href="#i-rozeta"/></svg>
+<div class="dzieki">
+{% piksel "ratusz" %}
 {% if odpowiedzianych %}
 <h1>Dziękujemy!</h1>
-<p class="mute">Odpowiedziałeś na {{ odpowiedzianych }} {{ odpowiedzianych|pytan }}. Gdy w ankiecie pojawią się nowe pytania, znajdziesz je tutaj.</p>
+<p>Odpowiedziałeś na {{ odpowiedzianych }} {{ odpowiedzianych|pytan }}. Gdy w ankiecie pojawią się nowe pytania, znajdziesz je tutaj.</p>
 {% else %}
 <h1>Na razie brak pytań.</h1>
-<p class="mute">Obecnie żadne pytanie nie czeka na odpowiedzi. Zajrzyj tu później.</p>
+<p>Obecnie żadne pytanie nie czeka na odpowiedzi. Zajrzyj tu później.</p>
 {% endif %}
-<a class="btn" href="{% url 'gra:start' %}">Zagraj w grę <svg aria-hidden="true"><use href="#i-strzalka"/></svg></a>
+<a class="btn" href="{% url 'gra:start' %}">Zagraj w grę</a>
 </div>
 {% endif %}
 {% endblock %}

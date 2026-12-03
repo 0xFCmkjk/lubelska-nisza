@@ -1,46 +1,35 @@
 {% extends "gra/base.html" %}
 {% load static gra_extras %}
-{% block headextra %}<span id="score" class="score" aria-live="off"></span>{% endblock %}
+{% block headextra %}<span id="score" class="key wynik-top" aria-live="off"></span>{% endblock %}
 {% block content %}
-<div id="bar" aria-hidden="true"></div>
+<div id="board" class="board" aria-hidden="true"></div>
 <section id="view" aria-live="polite"></section>
 
 <template id="start-tpl">
-<section class="hero">
-<svg class="hero-rozeta" aria-hidden="true"><use href="#i-rozeta"/></svg>
-<p class="eyebrow">Gra o województwie lubelskim</p>
-<h1>Im rzadsza odpowiedź, <em>tym więcej punktów.</em></h1>
-<p class="lead">{{ liczba_pytan }} {{ liczba_pytan|pytan }} o Lubelszczyznę. Odpowiedź, którą podaje każdy, daje prawie zero punktów. Taka, na którą wpada garstka graczy, daje niemal sto.</p>
-<p class="live"><span class="dot" aria-hidden="true"></span>
-{% if odpowiedzi_graczy %}<span>W ostatnich {{ trend_dni }} dniach gracze udzielili <b>{{ odpowiedzi_graczy|liczba }}</b> odpowiedzi. Punktacja zmienia się na bieżąco.</span>
-{% else %}<span>Punktacja żyje: zmienia się z każdą odpowiedzią graczy.</span>{% endif %}
-</p>
-</section>
-
-<div class="ornament" aria-hidden="true"></div>
+<div class="pano">{% panorama "pano-svg" %}</div>
+<h1 class="tytul">Im rzadsza odpowiedź,<br>tym więcej punktów</h1>
+<p class="podtytul">{{ liczba_pytan }} {{ liczba_pytan|pytan }} o Lubelszczyznę. Odpowiedź, którą podaje każdy, to prawie zero punktów. Taka, na którą wpada garstka graczy, to niemal sto.</p>
+<p class="live"><i aria-hidden="true"></i>{% if odpowiedzi_graczy %}<span><b>{{ odpowiedzi_graczy|liczba }}</b> odpowiedzi graczy w ostatnich {{ trend_dni }} dniach · punktacja zmienia się na bieżąco</span>{% else %}<span>Punktacja zmienia się z każdą odpowiedzią graczy</span>{% endif %}</p>
 
 {% if zestawy %}
-<h2 class="sec">Wybierz zestaw pytań</h2>
-<ul class="sets">
-{% for z in zestawy %}<li><button type="button" class="set c{% cycle '1' '2' '3' %}" data-id="{{ z.pk }}">
-<span class="set-ico" aria-hidden="true"><svg><use href="#i-{% cycle 'mapa' 'zamek' 'klos' %}"/></svg></span>
-<span class="set-txt"><b>{{ z.nazwa }}</b>{% if z.opis %}<span>{{ z.opis }}</span>{% endif %}<small>{{ z.liczba_gotowych }} {{ z.liczba_gotowych|pytan }} w puli</small></span>
-<span class="set-go" aria-hidden="true"><svg><use href="#i-strzalka"/></svg></span>
+<h2 class="sekcja">Wybierz zestaw</h2>
+<ul class="zestawy">
+{% for z in zestawy %}<li><button type="button" class="zestaw" data-id="{{ z.pk }}">
+<span class="zestaw-img">{% cycle 'brama' 'zamek' 'kosciol' as obrazek silent %}{% piksel obrazek %}</span>
+<span class="zestaw-txt"><b>{{ z.nazwa }}</b>{% if z.opis %}<span>{{ z.opis }}</span>{% endif %}<small>{{ z.liczba_gotowych }} {{ z.liczba_gotowych|pytan }} w puli</small></span>
 </button></li>
 {% endfor %}</ul>
 {% else %}
 <p class="empty">Żaden zestaw nie jest jeszcze gotowy do gry. Dodaj pytania i odpowiedzi w panelu moderatora.</p>
 {% endif %}
 
-<div class="ornament" aria-hidden="true"></div>
-
-<h2 class="sec">Jak to działa</h2>
-<ol class="steps">
-<li><b>Wpisz odpowiedź</b><span>Dowolnym tekstem. W dłuższych nazwach wybaczamy literówki.</span></li>
-<li><b>Rzadkość to punkty</b><span>Najpopularniejsza odpowiedź daje 5 pkt, a taka, na którą prawie nikt nie wpada, nawet 100.</span></li>
-<li><b>Punktacja żyje</b><span>Każda odpowiedź graczy zmienia popularność. Odkryta nisza z czasem traci punkty, a zapomniana znów zyskuje.</span></li>
-</ol>
-<p class="cta"><svg aria-hidden="true"><use href="#i-ludzie"/></svg><span>Chcesz pomóc w rozbudowie bazy? <a href="{% url 'gra:ankieta' %}">Wypełnij ankietę</a>, a Twoje odpowiedzi trafią do pytań w grze.</span></p>
+<h2 class="sekcja">Skala rzadkości</h2>
+{% include "gra/_skala.html" %}
+<p class="male">Pierwszy raz? <button class="lnk" type="button" data-jak>Przeczytaj zasady</button>. Chcesz pomóc rozbudować bazę? <a href="{% url 'gra:ankieta' %}">Wypełnij ankietę</a>.</p>
 </template>
+<template id="ik-gwiazda">{% piksel "gwiazda" "ik" "" %}</template>
+<template id="ik-spada">{% piksel "spada" "ik" "" %}</template>
+<template id="ik-rosnie">{% piksel "rosnie" "ik" "" %}</template>
+<template id="ik-ludzik">{% piksel "ludzik" "ik" "" %}</template>
 {% endblock %}
 {% block scripts %}<script src="{% static 'gra/gra.js' %}"></script>{% endblock %}
