@@ -21,3 +21,16 @@ def pytan(n):
     if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14:
         return "pytania"
     return "pytań"
+
+
+@register.filter
+def liczba(n):
+    """12345 -> "12 345" (spacja nierozdzielająca jako separator tysięcy)."""
+    return f"{int(n):,}".replace(",", "\u00a0")
+
+
+@register.filter
+def trend(n):
+    """Zmiana punktów ze znakiem: 12 -> "+12", -3 -> "−3", 0 -> "0"."""
+    n = int(n)
+    return f"+{n}" if n > 0 else f"\u2212{-n}" if n < 0 else "0"

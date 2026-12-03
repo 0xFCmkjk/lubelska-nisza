@@ -67,14 +67,18 @@ def buduj_snapshot():
                 "status": p.status,
                 "zestawy": [z.nazwa for z in p.zestawy.all()],
                 "liczba_zgloszen": p.zgloszenia.filter(zrodlo=Zgloszenie.Zrodlo.ANKIETA).count(),
+                "liczba_zgloszen_z_gry": p.zgloszenia.filter(zrodlo=Zgloszenie.Zrodlo.GRA).count(),
                 "odpowiedzi": [
                     {
                         "nazwa": w.odpowiedz.nazwa,
                         "aliasy": w.odpowiedz.aliasy_lista(),
                         "waga_startowa": w.odpowiedz.waga_startowa,
                         "zgloszenia": w.liczba,
+                        "z_ankiety": w.z_ankiety,
+                        "z_gry": w.z_gry,
                         "udzial": round(w.udzial, 6),
                         "punkty": w.punkty,
+                        "trend": w.trend,
                     }
                     for w in wyniki
                 ],

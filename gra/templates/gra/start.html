@@ -1,23 +1,46 @@
 {% extends "gra/base.html" %}
-{% load static %}
-{% block headright %}<span id="score" class="score"></span>{% endblock %}
+{% load static gra_extras %}
+{% block headextra %}<span id="score" class="score" aria-live="off"></span>{% endblock %}
 {% block content %}
 <div id="bar" aria-hidden="true"></div>
 <section id="view" aria-live="polite"></section>
 
 <template id="start-tpl">
-<h1>Im rzadsza odpowiedź, tym więcej punktów.</h1>
-<p class="mute">Siedem pytań o województwo lubelskie. Odpowiedź, którą podaje każdy, daje prawie zero punktów. Taka, na którą wpadnie garstka graczy, daje niemal sto.</p>
+<section class="hero">
+<svg class="hero-rozeta" aria-hidden="true"><use href="#i-rozeta"/></svg>
+<p class="eyebrow">Gra o województwie lubelskim</p>
+<h1>Im rzadsza odpowiedź, <em>tym więcej punktów.</em></h1>
+<p class="lead">{{ liczba_pytan }} {{ liczba_pytan|pytan }} o Lubelszczyznę. Odpowiedź, którą podaje każdy, daje prawie zero punktów. Taka, na którą wpada garstka graczy, daje niemal sto.</p>
+<p class="live"><span class="dot" aria-hidden="true"></span>
+{% if odpowiedzi_graczy %}<span>W ostatnich {{ trend_dni }} dniach gracze udzielili <b>{{ odpowiedzi_graczy|liczba }}</b> odpowiedzi. Punktacja zmienia się na bieżąco.</span>
+{% else %}<span>Punktacja żyje: zmienia się z każdą odpowiedzią graczy.</span>{% endif %}
+</p>
+</section>
+
+<div class="ornament" aria-hidden="true"></div>
+
 {% if zestawy %}
-<p class="sub">Wybierz zestaw pytań</p>
+<h2 class="sec">Wybierz zestaw pytań</h2>
 <ul class="sets">
-{% for z in zestawy %}<li><button type="button" data-id="{{ z.pk }}"><b>{{ z.nazwa }}</b><span>{{ z.opis }}</span></button></li>
+{% for z in zestawy %}<li><button type="button" class="set c{% cycle '1' '2' '3' %}" data-id="{{ z.pk }}">
+<span class="set-ico" aria-hidden="true"><svg><use href="#i-{% cycle 'mapa' 'zamek' 'klos' %}"/></svg></span>
+<span class="set-txt"><b>{{ z.nazwa }}</b>{% if z.opis %}<span>{{ z.opis }}</span>{% endif %}<small>{{ z.liczba_gotowych }} {{ z.liczba_gotowych|pytan }} w puli</small></span>
+<span class="set-go" aria-hidden="true"><svg><use href="#i-strzalka"/></svg></span>
+</button></li>
 {% endfor %}</ul>
 {% else %}
 <p class="empty">Żaden zestaw nie jest jeszcze gotowy do gry. Dodaj pytania i odpowiedzi w panelu moderatora.</p>
 {% endif %}
-<p class="mute">Chcesz pomóc w rozbudowie bazy? <a href="{% url 'gra:ankieta' %}">Wypełnij ankietę</a>.</p>
+
+<div class="ornament" aria-hidden="true"></div>
+
+<h2 class="sec">Jak to działa</h2>
+<ol class="steps">
+<li><b>Wpisz odpowiedź</b><span>Dowolnym tekstem. W dłuższych nazwach wybaczamy literówki.</span></li>
+<li><b>Rzadkość to punkty</b><span>Najpopularniejsza odpowiedź daje 5 pkt, a taka, na którą prawie nikt nie wpada, nawet 100.</span></li>
+<li><b>Punktacja żyje</b><span>Każda odpowiedź graczy zmienia popularność. Odkryta nisza z czasem traci punkty, a zapomniana znów zyskuje.</span></li>
+</ol>
+<p class="cta"><svg aria-hidden="true"><use href="#i-ludzie"/></svg><span>Chcesz pomóc w rozbudowie bazy? <a href="{% url 'gra:ankieta' %}">Wypełnij ankietę</a>, a Twoje odpowiedzi trafią do pytań w grze.</span></p>
 </template>
 {% endblock %}
-{% block footer %}<p class="foot">Prototyp: część popularności odpowiedzi to dane startowe, które w miarę zbierania ankiet zastępują prawdziwe odpowiedzi.</p>{% endblock %}
 {% block scripts %}<script src="{% static 'gra/gra.js' %}"></script>{% endblock %}

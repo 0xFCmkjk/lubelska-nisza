@@ -1,6 +1,7 @@
 import json
 import random
 from collections import defaultdict
+from datetime import timedelta
 
 from django.conf import settings
 from django.contrib import messages
@@ -8,6 +9,7 @@ from django.contrib.admin.views.decorators import staff_member_required
 from django.db.models import Count, Max, Q
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_GET, require_POST
 
@@ -38,11 +40,22 @@ def pytania_do_gry(zestaw):
 # ---------------------------------------------------------------- gra
 @ensure_csrf_cookie
 def start(request):
-    zestawy = [
-        z for z in Zestaw.objects.filter(aktywny=True)
-        if pytania_do_gry(z).count() >= settings.MIN_PYTAN_W_ZESTAWIE
-    ]
-    return render(request, "gra/start.html", {"zestawy": zestawy, "liczba_pytan": settings.LICZBA_PYTAN_W_GRZE})
+    zestawy = []
+    for z in Zestaw.objects.filter(aktywny=True):
+        z.liczba_gotowych = pytania_do_gry(z).count()
+        if z.liczba_gotowych >= settings.MIN_PYTAN_W_ZESTAWIE:
+            zestawy.append(z)
+    od = timezone.now() - timedelta(days=settings.TREND_DNI)
+    return render(
+        request,
+        "gra/start.html",
+        {
+            "zestawy": zestawy,
+            "liczba_pytan": settings.LICZBA_PYTAN_W_GRZE,
+            "trend_dni": settings.TREND_DNI,
+            "odpowiedzi_graczy": Zgloszenie.objects.filter(zrodlo=Z.GRA, utworzono__gte=od).count(),
+        },
+    )
 
 
 @require_GET
@@ -76,6 +89,12 @@ def api_odpowiedz(request):
     dopasowana = dopasuj(tekst, [w.odpowiedz for w in wyniki])
     uslugi.zapisz_zgloszenie(pytanie, tekst, Z.GRA, klucz_sesji(request), odpowiedz=dopasowana)
 
+    if dopasowana:
+        # Popularność się zmieniła, więc odświeżamy plik z bazą (nie częściej niż co SNAPSHOT_CO_SEKUND).
+        uslugi.zapisz_snapshot()
+
+    # Punkty liczymy według stanu sprzed tej odpowiedzi: gracz nie "psuje" sobie własnej niszy,
+    # ale następni gracze, którzy na nią wpadną, dostaną już mniej.
     trafiony = next((w for w in wyniki if w.odpowiedz == dopasowana), None) if dopasowana else None
     rzadkie = [w.odpowiedz.nazwa for w in sorted(wyniki, key=lambda w: (w.udzial, w.odpowiedz.nazwa)) if w is not trafiony]
     return JsonResponse(
@@ -86,6 +105,11 @@ def api_odpowiedz(request):
             "udzial_proc": round(trafiony.udzial * 100, 2) if trafiony else 0,
             "ocena": ocena(trafiony.punkty) if trafiony else "",
             "rzadkie": rzadkie[:3],
+            # Jak zmieniała się wartość odpowiedzi: punkty TREND_DNI dni temu i liczba graczy w tym czasie.
+            "trend": trafiony.trend if trafiony else 0,
+            "trend_dni": settings.TREND_DNI,
+            "graczy_ostatnio": trafiony.z_gry_ostatnio if trafiony else 0,
+            "pierwszy": bool(trafiony) and trafiony.liczba == 0,
         }
     )
 
@@ -144,6 +168,7 @@ def panel(request):
         Pytanie.objects.annotate(
             liczba_odp=Count("odpowiedzi", distinct=True),
             liczba_ankiet=Count("zgloszenia", filter=Q(zgloszenia__zrodlo=Z.ANKIETA), distinct=True),
+            liczba_z_gry=Count("zgloszenia", filter=Q(zgloszenia__zrodlo=Z.GRA), distinct=True),
             liczba_nowych=Count("zgloszenia", filter=Q(zgloszenia__odpowiedz__isnull=True), distinct=True),
         )
         .prefetch_related("zestawy")
@@ -211,6 +236,10 @@ def panel_pytanie(request, pk):
             "wybrane_zestawy": set(pytanie.zestawy.values_list("pk", flat=True)),
             "statusy": Pytanie.Status.choices,
             "liczba_ankiet": pytanie.zgloszenia.filter(zrodlo=Z.ANKIETA).count(),
+            "liczba_z_gry": pytanie.zgloszenia.filter(zrodlo=Z.GRA).count(),
+            "trend_dni": settings.TREND_DNI,
+            "waga_gry": settings.WAGA_GRY,
+            "poltrwanie": settings.POLTRWANIE_GRY_DNI,
         },
     )
 
