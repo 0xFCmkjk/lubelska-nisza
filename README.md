@@ -71,7 +71,7 @@ Pytania do gry mają **zamknięte, sprawdzalne listy odpowiedzi**: miasta, powia
 
 Źródło każdego pytania jest zapisane w polu `zrodlo` w `gra/dane/baza_startowa.json`.
 
-**Skąd wagi startowe.** Miarą tego, jak znana jest odpowiedź, jest roczna liczba wyświetleń jej artykułu w polskiej Wikipedii (2025, bez botów, po przekierowaniach). Tam, gdzie jest sensowna liczba z GUS (mieszkańcy, udział w zbiorach), wskaźnik to średnia geometryczna obu. Najbardziej znana odpowiedź dostaje wagę 500, a pozostałe proporcjonalnie do wskaźnika podniesionego do potęgi dobranej tak, żeby najmniej znana jedna czwarta odpowiedzi była warta pełne 100 pkt. Kilka odpowiedzi ma ręczną poprawkę (np. artykuł o mieście dla miasta na prawach powiatu w pytaniu o powiat), opisaną w komentarzu przy definicji.
+**Skąd wagi startowe.** Miarą tego, jak znana jest odpowiedź, jest liczba wyświetleń jej artykułu w polskiej Wikipedii w ostatnich 60 dniach przed budową (bez botów, po przekierowaniach; okres jest zapisany w pliku w polu `zrodla`). Tam, gdzie jest sensowna liczba z GUS (mieszkańcy, udział w zbiorach), wskaźnik to średnia geometryczna obu. Najbardziej znana odpowiedź dostaje wagę 500, a pozostałe proporcjonalnie do wskaźnika podniesionego do potęgi dobranej tak, żeby najmniej znana jedna czwarta odpowiedzi była warta pełne 100 pkt. Kilka odpowiedzi ma ręczną poprawkę (np. artykuł o mieście dla miasta na prawach powiatu w pytaniu o powiat), opisaną w komentarzu przy definicji.
 
 **Jak przebudować bazę.** Definicje pytań są w `narzedzia/pytania.py`, a plik buduje:
 
@@ -81,7 +81,7 @@ python narzedzia/buduj_baze.py --raport   # dodatkowo wszystkie odpowiedzi z wag
 python manage.py import_baza              # wczytuje nową wersję do bazy
 ```
 
-Skrypt potrzebuje dostępu do `bdl.stat.gov.pl`, `pl.wikipedia.org` i `wikimedia.org`. Odpowiedzi serwerów zapisuje w `narzedzia/.cache`, więc kolejne uruchomienia są szybkie i dają ten sam wynik. Świeże dane: usuń ten katalog. Skrypt przerywa pracę, gdy jeden zapis (np. alias) pasowałby do dwóch różnych odpowiedzi.
+Skrypt potrzebuje dostępu do `bdl.stat.gov.pl` i `pl.wikipedia.org`. Wyświetlenia pobiera hurtem (50 artykułów w zapytaniu), a gdy Wikipedia prosi o przerwę, czeka tyle, ile każe, i wypisuje to na bieżąco. Odpowiedzi serwerów zapisuje w `narzedzia/.cache`, więc kolejne uruchomienia są szybkie i dają ten sam wynik. Świeże dane: usuń ten katalog. Skrypt przerywa pracę, gdy jeden zapis (np. alias) pasowałby do dwóch różnych odpowiedzi.
 
 ## Wygląd i pikselowe ilustracje
 

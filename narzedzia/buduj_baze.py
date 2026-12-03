@@ -4,13 +4,16 @@
     python narzedzia/buduj_baze.py --raport   # dodatkowo pełna lista odpowiedzi z wagami i punktami
 
 Skąd biorą się wagi startowe (szacunkowa popularność odpowiedzi, zanim zagrają pierwsi gracze):
-1. Dla każdej odpowiedzi liczymy wskaźnik znajomości: roczną liczbę wyświetleń jej artykułu
-   w polskiej Wikipedii (2025). W pytaniach "mieszanych" to średnia geometryczna wyświetleń
-   i liczby ze statystyki (mieszkańcy według GUS, udział w zbiorach albo w lasach według GUS).
+1. Dla każdej odpowiedzi liczymy wskaźnik znajomości: liczbę wyświetleń jej artykułu w polskiej
+   Wikipedii w ostatnich 60 dniach (po przekierowaniach; tyle daje API Wikipedii przy pytaniu hurtem).
+   W pytaniach "mieszanych" to średnia geometryczna wyświetleń i liczby ze statystyki
+   (mieszkańcy według GUS, udział w zbiorach albo w lasach według GUS).
 2. Najbardziej znana odpowiedź dostaje wagę 500, pozostałe proporcjonalnie do wskaźnika
-   podniesionego do potęgi gamma. Gamma (od 1 do 2) jest dobrana dla każdego pytania tak, żeby
+   podniesionego do potęgi gamma. Gamma (od 1 do 3) jest dobrana dla każdego pytania tak, żeby
    najmniej znana jedna czwarta odpowiedzi była warta pełne 100 punktów. Potęga większa od 1
    oddaje to, że w quizie najczęstsze odpowiedzi skupiają się bardziej niż ruch w Wikipedii.
+   W krótkich listach odpowiedzi znanych podobnie (np. powiaty) nawet gamma 3 nie wystarcza
+   i najrzadsze odpowiedzi startują poniżej 100 punktów, co odpowiada rzeczywistości.
 Te wagi to tylko start: potem popularność liczy się z ankiety i z odpowiedzi graczy.
 """
 import json
@@ -35,37 +38,18 @@ LUDNOSC = 72305  # BDL: ludność ogółem (stan na 31 XII)
 WAGA_MAX = 500
 SKALA = 300  # ta sama co SKALA_RZADKOSCI w ustawieniach gry
 KWANTYL_PERELEK = 0.25
+GAMMA_MAX = 3.0
 
 
 def bez_nawiasu(tytul):
     return re.sub(r"\s*\([^)]*\)\s*$", "", tytul).strip()
 
 
-def artykul_docelowy(tytul):
-    """Tytuł artykułu po przekierowaniach (wyświetlenia liczymy dla artykułu docelowego)."""
-    for _ in range(3):
-        tekst = Z.wiki(tytul)
-        if tekst is None:
-            return None
-        m = re.match(r"\s*#(?:PATRZ|PRZEKIERUJ|REDIRECT)\s*\[\[([^\]|#]+)", tekst, re.I)
-        if not m:
-            return tytul
-        tytul = m.group(1).strip()
-    return tytul
-
-
-def wyswietlenia(wiki):
+def tytuly(wiki):
+    """Tytuły artykułów odpowiedzi: None (brak artykułu), jeden tytuł albo krotka tytułów."""
     if not wiki:
-        return 0, []
-    tytuly = wiki if isinstance(wiki, tuple) else (wiki,)
-    razem, brak = 0, []
-    for t in tytuly:
-        cel = artykul_docelowy(t)
-        if cel is None:
-            brak.append(t)
-        else:
-            razem += Z.odslony(cel)
-    return razem, brak
+        return ()
+    return wiki if isinstance(wiki, tuple) else (wiki,)
 
 
 # ---------------------------------------------------------------- pytania liczone z GUS
@@ -116,7 +100,7 @@ def odpowiedzi_powiatow():
                              f"Powiat miejski {miasto}", x=0.02, dane=ludnosc[j["id"]]))
         else:
             przymiotnik = nazwa.removeprefix("Powiat ")
-            lista.append(P.o(nazwa, None, przymiotnik, dane=ludnosc[j["id"]]))
+            lista.append(P.o(nazwa, P.WIKI_POWIATOW.get(nazwa), przymiotnik, dane=ludnosc[j["id"]]))
     return lista
 
 
@@ -150,9 +134,12 @@ def punkty(waga, maks):
     return max(5, min(100, round(100 * math.log(maks / waga) / math.log(SKALA))))
 
 
-def policz_wagi(odpowiedzi, tryb):
+def policz_wagi(odpowiedzi, tryb, wysw):
+    """Wagi startowe odpowiedzi jednego pytania. `wysw`: {tytuł: wyświetlenia albo None}."""
     for a in odpowiedzi:
-        a["wysw"], a["brak_artykulu"] = wyswietlenia(a["wiki"])
+        t = tytuly(a["wiki"])
+        a["wysw"] = sum(wysw[x] or 0 for x in t)
+        a["brak_artykulu"] = [x for x in t if wysw[x] is None]
     znane = [max(a["wysw"] * a["x"], 1.0) for a in odpowiedzi]
     if tryb == "mieszane":
         if any(a["dane"] is None for a in odpowiedzi):
@@ -166,7 +153,7 @@ def policz_wagi(odpowiedzi, tryb):
     prog = malejaco[min(len(malejaco) - 1, int(len(malejaco) * (1 - KWANTYL_PERELEK)))]
     gamma = 1.0
     if 0 < prog < malejaco[0]:
-        gamma = min(2.0, max(1.0, math.log(SKALA) / math.log(malejaco[0] / prog)))
+        gamma = min(GAMMA_MAX, max(1.0, math.log(SKALA) / math.log(malejaco[0] / prog)))
     for a, w in zip(odpowiedzi, wskaznik):
         a["waga"] = max(1, round(WAGA_MAX * (w / malejaco[0]) ** gamma))
     return gamma
@@ -199,7 +186,7 @@ def buduj(raport=False):
     zestawy = [
         {k: v for k, v in z.items() if v is not None} | {"aktywny": True} for z in P.ZESTAWY
     ]
-    pytania = []
+    listy = []
     for p in P.PYTANIA:
         odp = p["odpowiedzi"]
         if p["gus"]:
@@ -208,7 +195,13 @@ def buduj(raport=False):
             odp = GENERATORY[odp]()
         odp = [dict(a) for a in odp]
         sprawdz_kolizje(p["etykieta"], odp)
-        gamma = policz_wagi(odp, p["wagi"])
+        listy.append(odp)
+    wysw, (od, do) = Z.wyswietlenia(t for odp in listy for a in odp for t in tytuly(a["wiki"]))
+    print(f"Wyświetlenia artykułów: {od} – {do}\n")
+
+    pytania = []
+    for p, odp in zip(P.PYTANIA, listy):
+        gamma = policz_wagi(odp, p["wagi"], wysw)
         odp.sort(key=lambda a: (-a["waga"], a["nazwa"]))
         maks = odp[0]["waga"]
 
@@ -216,7 +209,8 @@ def buduj(raport=False):
         print(f"{p['etykieta']:20s} odpowiedzi {len(odp):3d}  gamma {gamma:.2f}  "
               f"najczęstsze: {', '.join(a['nazwa'] for a in odp[:3])}")
         if bez_artykulu:
-            print(f"{'':20s} bez artykułu w Wikipedii: {', '.join(bez_artykulu)}")
+            print(f"{'':20s} bez artykułu w Wikipedii (albo tytuł prowadzi do ujednoznacznienia): "
+                  f"{', '.join(bez_artykulu)}")
         if raport:
             for a in odp:
                 print(f"    {a['waga']:4d}  {punkty(a['waga'], maks):3d} pkt  {a['wysw']:8d} wyśw.  {a['nazwa']}")
@@ -254,7 +248,7 @@ def buduj(raport=False):
         "zrodla": {
             "gus": f"GUS, Bank Danych Lokalnych (bdl.stat.gov.pl), dane za {ROK_GUS} r.",
             "wikipedia": "Polska Wikipedia: listy i kategorie, stan z grudnia 2026 r.",
-            "wyswietlenia": "Wikimedia REST API, wyświetlenia artykułów polskiej Wikipedii w 2025 r. (bez botów)",
+            "wyswietlenia": f"API polskiej Wikipedii: wyświetlenia artykułów (bez botów) od {od} do {do}",
         },
         "zestawy": zestawy,
         "pytania": pytania,

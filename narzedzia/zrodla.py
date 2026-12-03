@@ -1,15 +1,16 @@
 """Pobieranie danych źródłowych do budowy bazy odpowiedzi.
 
 * GUS, Bank Danych Lokalnych (bdl.stat.gov.pl): liczba ludności, zbiory, skład gatunkowy lasów.
-* Wikimedia (wikimedia.org): roczna liczba wyświetleń artykułów polskiej Wikipedii, czyli
-  miara tego, jak znana jest dana odpowiedź.
-* Polska Wikipedia (pl.wikipedia.org): surowy tekst artykułów.
+* API polskiej Wikipedii (pl.wikipedia.org): liczba wyświetleń artykułów w ostatnich 60 dniach,
+  czyli miara tego, jak znana jest dana odpowiedź. Pytamy hurtem, po 50 tytułów naraz:
+  pojedyncze zapytania o wyświetlenia serwis szybko ogranicza.
 
 Każda odpowiedź serwera trafia do narzedzia/.cache, więc ponowne uruchomienie nie obciąża
 serwisów i daje ten sam wynik. Żeby pobrać świeże dane, usuń ten katalog.
 """
 import hashlib
 import json
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -18,6 +19,12 @@ from pathlib import Path
 
 CACHE = Path(__file__).resolve().parent / ".cache"
 UA = "LubelskaNisza/1.0 (quiz o Lubelszczyznie; budowa bazy odpowiedzi)"
+pobrane = 0  # ile odpowiedzi przyszło z sieci (nie z cache) w tym uruchomieniu
+
+
+def komunikat(tekst):
+    """Bieżący postęp na stderr (raport idzie na stdout)."""
+    print(tekst, file=sys.stderr, flush=True)
 
 
 def _pobierz(url, pauza=1.0):
@@ -34,40 +41,59 @@ def _pobierz(url, pauza=1.0):
             if e.code in (429, 502, 503):
                 # Serwisy Wikimedia ograniczają liczbę zapytań i mówią, ile odczekać: słuchamy ich.
                 czekaj = e.headers.get("Retry-After", "")
-                time.sleep(int(czekaj) + 1 if czekaj.isdigit() else 5 * (proba + 1))
+                sekundy = int(czekaj) + 1 if czekaj.isdigit() else 5 * (proba + 1)
+                komunikat(f"    {urllib.parse.urlsplit(url).hostname} prosi o przerwę: czekam {sekundy} s")
+                time.sleep(sekundy)
                 continue
             raise
         plik.write_text(tekst, encoding="utf-8")
+        global pobrane
+        pobrane += 1
         time.sleep(pauza)
         return tekst
     raise RuntimeError(f"Serwer wciąż odmawia: {url}")
 
 
-def wiki(tytul):
-    """Surowy tekst (wikikod) artykułu polskiej Wikipedii albo None, gdy go nie ma."""
-    url = "https://pl.wikipedia.org/w/index.php?" + urllib.parse.urlencode({"title": tytul, "action": "raw"})
-    try:
-        return _pobierz(url)
-    except urllib.error.HTTPError as e:
-        if e.code == 404:
-            return None
-        raise
+API_WIKIPEDII = "https://pl.wikipedia.org/w/api.php?"
+PARTIA = 50  # tyle tytułów API przyjmuje w jednym zapytaniu
 
 
-def odslony(tytul, od="20250101", do="20251231"):
-    """Liczba wyświetleń artykułu przez ludzi (bez botów) w podanym okresie."""
-    t = urllib.parse.quote(tytul.replace(" ", "_"), safe="")
-    url = (
-        "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/"
-        f"pl.wikipedia/all-access/user/{t}/monthly/{od}00/{do}00"
-    )
-    try:
-        dane = json.loads(_pobierz(url))
-    except urllib.error.HTTPError as e:
-        if e.code == 404:  # brak artykułu albo zero wyświetleń
-            return 0
-        raise
-    return sum(m["views"] for m in dane["items"])
+def wyswietlenia(tytuly, dni=60):
+    """Wyświetlenia artykułów przez ludzi w ostatnich `dni` dniach: ({tytuł: liczba albo None}, (od, do)).
+    Przekierowania prowadzą do artykułu docelowego. None oznacza, że artykułu nie ma albo że to
+    strona ujednoznaczniająca (jej wyświetlenia nic nie mówią: trzeba podać właściwy tytuł)."""
+    wynik, daty = {}, set()
+    tytuly = sorted(set(tytuly))
+    for i in range(0, len(tytuly), PARTIA):
+        partia = tytuly[i:i + PARTIA]
+        komunikat(f"  wyświetlenia: {i + len(partia)}/{len(tytuly)} artykułów")
+        parametry = {
+            "action": "query", "format": "json", "formatversion": "2", "redirects": "1",
+            "prop": "pageviews|pageprops", "ppprop": "disambiguation", "pvipdays": str(dni),
+            "titles": "|".join(partia),
+        }
+        strony, cel, dalej = {}, {}, {}
+        while True:
+            odp = json.loads(_pobierz(API_WIKIPEDII + urllib.parse.urlencode(parametry | dalej)))
+            q = odp.get("query", {})
+            for zmiana in q.get("normalized", []) + q.get("redirects", []):
+                cel[zmiana["from"]] = zmiana["to"]
+            for strona in q.get("pages", []):
+                brak = strona.get("missing") or strona.get("invalid") or "disambiguation" in strona.get("pageprops", {})
+                wpis = strony.setdefault(strona["title"], {"brak": bool(brak), "liczba": 0})
+                if "pageviews" in strona:  # przy kontynuacji dane strony przychodzą w jednej z odpowiedzi
+                    wpis["liczba"] = sum(v or 0 for v in strona["pageviews"].values())
+                    daty.update(strona["pageviews"])
+            if "continue" not in odp:
+                break
+            dalej = odp["continue"]
+        for t in partia:
+            docelowy = t
+            for _ in range(3):  # normalizacja, potem przekierowanie
+                docelowy = cel.get(docelowy, docelowy)
+            strona = strony.get(docelowy)
+            wynik[t] = None if strona is None or strona["brak"] else strona["liczba"]
+    return wynik, (min(daty), max(daty)) if daty else (None, None)
 
 
 def bdl(sciezka, **parametry):

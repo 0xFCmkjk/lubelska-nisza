@@ -62,6 +62,13 @@ ALIASY_MIAST = {
     "Stoczek Łukowski": ["Stoczek"],
     "Józefów": ["Józefów Biłgorajski", "Józefów Roztoczański"],
 }
+# Powiaty o nazwach wspólnych z powiatami w innych województwach.
+WIKI_POWIATOW = {
+    "Powiat opolski": "Powiat opolski (województwo lubelskie)",
+    "Powiat świdnicki": "Powiat świdnicki (województwo lubelskie)",
+    "Powiat tomaszowski": "Powiat tomaszowski (województwo lubelskie)",
+}
+
 # Tytuły artykułów, gdy różnią się od nazwy miasta.
 WIKI_MIAST = {
     "Izbica": "Izbica (miasto)",
@@ -99,7 +106,7 @@ pytanie(
     "Miasto", "Podaj miasto w województwie lubelskim.", "Lubelskie na start",
     gus="miasta", wagi="mieszane",
     zrodlo="Lista miast: GUS, Bank Danych Lokalnych, jednostki terytorialne na 2026 r. (58 miast). "
-           "Wagi: liczba mieszkańców (GUS, 2025) i wyświetlenia artykułów w Wikipedii (2025).",
+           "Wagi: liczba mieszkańców (GUS, 2025) i wyświetlenia artykułów w Wikipedii.",
 )
 pytanie(
     "Małe miasto", "Podaj miasto w województwie lubelskim, które ma mniej niż 10 000 mieszkańców.",
