@@ -1,22 +1,28 @@
 {
- "wersja": 1,
- "opis": "Dane startowe: zestawy i pytania z prototypu oraz pytania prototypowe do ankiety.",
+ "wersja": 2,
+ "opis": "Dane startowe: zestawy, pytania i odpowiedzi z wagami zbudowanymi z danych GUS i Wikipedii (narzedzia/buduj_baze.py), pytania do ankiety oraz wycofane pytania do archiwum.",
+ "zrodla": {
+  "gus": "GUS, Bank Danych Lokalnych (bdl.stat.gov.pl), dane za 2025 r.",
+  "wikipedia": "Polska Wikipedia: listy i kategorie, stan z grudnia 2026 r.",
+  "wyswietlenia": "API polskiej Wikipedii: wyświetlenia artykułów (bez botów) od 2026-10-05 do 2026-12-03"
+ },
  "zestawy": [
   {
    "nazwa": "Lubelskie na start",
-   "opis": "Miasta, rzeki, uczelnie i marki. Dobre na rozgrzewkę.",
+   "opis": "Miasta, powiaty, rzeki, jeziora, parki i dzielnice Lublina. Dobre na rozgrzewkę.",
    "kolejnosc": 1,
    "aktywny": true
   },
   {
-   "nazwa": "Historia i ludzie",
-   "opis": "Postacie, wydarzenia, zamki, muzea i powiaty.",
+   "nazwa": "Historia i kultura",
+   "dawniej": "Historia i ludzie",
+   "opis": "Zamki i pałace, muzea, uczelnie, sceny, festiwale i lubelskie firmy.",
    "kolejnosc": 2,
    "aktywny": true
   },
   {
    "nazwa": "Region na co dzień",
-   "opis": "Smaki, przyroda, jeziora, uprawy, sport i festiwale.",
+   "opis": "Smaki, uprawy, sport, przyroda i przejścia graniczne.",
    "kolejnosc": 3,
    "aktywny": true
   }
@@ -29,192 +35,200 @@
    "zestawy": [
     "Lubelskie na start"
    ],
+   "zrodlo": "Lista miast: GUS, Bank Danych Lokalnych, jednostki terytorialne na 2026 r. (58 miast). Wagi: liczba mieszkańców (GUS, 2025) i wyświetlenia artykułów w Wikipedii.",
    "odpowiedzi": [
     {
      "nazwa": "Lublin",
      "aliasy": [],
-     "waga_startowa": 420
-    },
-    {
-     "nazwa": "Zamość",
-     "aliasy": [],
-     "waga_startowa": 210
+     "waga_startowa": 500
     },
     {
      "nazwa": "Chełm",
      "aliasy": [],
-     "waga_startowa": 160
+     "waga_startowa": 104
+    },
+    {
+     "nazwa": "Zamość",
+     "aliasy": [],
+     "waga_startowa": 102
     },
     {
      "nazwa": "Biała Podlaska",
      "aliasy": [
       "Biała"
      ],
-     "waga_startowa": 110
+     "waga_startowa": 76
     },
     {
      "nazwa": "Puławy",
      "aliasy": [],
-     "waga_startowa": 95
-    },
-    {
-     "nazwa": "Świdnik",
-     "aliasy": [],
-     "waga_startowa": 70
-    },
-    {
-     "nazwa": "Kraśnik",
-     "aliasy": [],
-     "waga_startowa": 60
-    },
-    {
-     "nazwa": "Kazimierz Dolny",
-     "aliasy": [
-      "Kazimierz"
-     ],
-     "waga_startowa": 60
+     "waga_startowa": 64
     },
     {
      "nazwa": "Łuków",
      "aliasy": [],
-     "waga_startowa": 45
+     "waga_startowa": 52
+    },
+    {
+     "nazwa": "Świdnik",
+     "aliasy": [],
+     "waga_startowa": 38
     },
     {
      "nazwa": "Biłgoraj",
      "aliasy": [],
-     "waga_startowa": 42
+     "waga_startowa": 36
     },
     {
-     "nazwa": "Lubartów",
+     "nazwa": "Kraśnik",
      "aliasy": [],
-     "waga_startowa": 40
-    },
-    {
-     "nazwa": "Hrubieszów",
-     "aliasy": [],
-     "waga_startowa": 30
-    },
-    {
-     "nazwa": "Nałęczów",
-     "aliasy": [],
-     "waga_startowa": 30
-    },
-    {
-     "nazwa": "Włodawa",
-     "aliasy": [],
-     "waga_startowa": 28
+     "waga_startowa": 34
     },
     {
      "nazwa": "Krasnystaw",
      "aliasy": [],
-     "waga_startowa": 25
+     "waga_startowa": 28
     },
     {
-     "nazwa": "Tomaszów Lubelski",
+     "nazwa": "Hrubieszów",
      "aliasy": [],
-     "waga_startowa": 22
+     "waga_startowa": 27
+    },
+    {
+     "nazwa": "Lubartów",
+     "aliasy": [],
+     "waga_startowa": 21
     },
     {
      "nazwa": "Łęczna",
      "aliasy": [],
-     "waga_startowa": 20
+     "waga_startowa": 19
     },
     {
-     "nazwa": "Dęblin",
-     "aliasy": [],
-     "waga_startowa": 20
-    },
-    {
-     "nazwa": "Radzyń Podlaski",
+     "nazwa": "Tomaszów Lubelski",
      "aliasy": [
-      "Radzyń"
+      "Tomaszów"
      ],
      "waga_startowa": 18
-    },
-    {
-     "nazwa": "Janów Lubelski",
-     "aliasy": [],
-     "waga_startowa": 14
     },
     {
      "nazwa": "Międzyrzec Podlaski",
      "aliasy": [
       "Międzyrzec"
      ],
-     "waga_startowa": 14
+     "waga_startowa": 17
     },
     {
-     "nazwa": "Ryki",
+     "nazwa": "Dęblin",
      "aliasy": [],
-     "waga_startowa": 12
+     "waga_startowa": 16
     },
     {
-     "nazwa": "Szczebrzeszyn",
-     "aliasy": [],
-     "waga_startowa": 12
+     "nazwa": "Radzyń Podlaski",
+     "aliasy": [
+      "Radzyń"
+     ],
+     "waga_startowa": 16
     },
     {
-     "nazwa": "Zwierzyniec",
+     "nazwa": "Włodawa",
      "aliasy": [],
-     "waga_startowa": 11
+     "waga_startowa": 15
     },
     {
-     "nazwa": "Terespol",
-     "aliasy": [],
+     "nazwa": "Kazimierz Dolny",
+     "aliasy": [
+      "Kazimierz"
+     ],
      "waga_startowa": 10
     },
     {
      "nazwa": "Parczew",
      "aliasy": [],
+     "waga_startowa": 10
+    },
+    {
+     "nazwa": "Janów Lubelski",
+     "aliasy": [],
      "waga_startowa": 9
     },
     {
-     "nazwa": "Opole Lubelskie",
+     "nazwa": "Nałęczów",
      "aliasy": [],
      "waga_startowa": 8
     },
     {
-     "nazwa": "Krasnobród",
+     "nazwa": "Ryki",
+     "aliasy": [],
+     "waga_startowa": 8
+    },
+    {
+     "nazwa": "Terespol",
+     "aliasy": [],
+     "waga_startowa": 8
+    },
+    {
+     "nazwa": "Opole Lubelskie",
      "aliasy": [],
      "waga_startowa": 7
     },
     {
      "nazwa": "Poniatowa",
      "aliasy": [],
+     "waga_startowa": 7
+    },
+    {
+     "nazwa": "Szczebrzeszyn",
+     "aliasy": [],
      "waga_startowa": 6
     },
     {
      "nazwa": "Bełżyce",
      "aliasy": [],
-     "waga_startowa": 6
+     "waga_startowa": 4
     },
     {
      "nazwa": "Bychawa",
      "aliasy": [],
-     "waga_startowa": 5
+     "waga_startowa": 4
     },
     {
-     "nazwa": "Kock",
+     "nazwa": "Janów Podlaski",
      "aliasy": [],
      "waga_startowa": 4
     },
     {
-     "nazwa": "Ostrów Lubelski",
+     "nazwa": "Kurów",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Kock",
      "aliasy": [],
      "waga_startowa": 3
     },
     {
-     "nazwa": "Izbica",
+     "nazwa": "Krasnobród",
      "aliasy": [],
      "waga_startowa": 3
     },
     {
-     "nazwa": "Piaski",
+     "nazwa": "Rejowiec Fabryczny",
      "aliasy": [],
      "waga_startowa": 3
     },
     {
      "nazwa": "Tarnogród",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Zwierzyniec",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Annopol",
      "aliasy": [],
      "waga_startowa": 2
     },
@@ -224,18 +238,35 @@
      "waga_startowa": 2
     },
     {
-     "nazwa": "Annopol",
+     "nazwa": "Józefów",
+     "aliasy": [
+      "Józefów Biłgorajski",
+      "Józefów Roztoczański"
+     ],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Końskowola",
      "aliasy": [],
      "waga_startowa": 2
     },
     {
-     "nazwa": "Kurów",
+     "nazwa": "Lubycza Królewska",
+     "aliasy": [
+      "Lubycza"
+     ],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Piaski",
      "aliasy": [],
      "waga_startowa": 2
     },
     {
-     "nazwa": "Tyszowce",
-     "aliasy": [],
+     "nazwa": "Stoczek Łukowski",
+     "aliasy": [
+      "Stoczek"
+     ],
      "waga_startowa": 2
     },
     {
@@ -244,201 +275,431 @@
      "waga_startowa": 2
     },
     {
-     "nazwa": "Stoczek Łukowski",
+     "nazwa": "Czemierniki",
      "aliasy": [],
-     "waga_startowa": 2
+     "waga_startowa": 1
     },
     {
-     "nazwa": "Józefów",
+     "nazwa": "Goraj",
      "aliasy": [],
-     "waga_startowa": 2
+     "waga_startowa": 1
     },
     {
-     "nazwa": "Rejowiec Fabryczny",
+     "nazwa": "Izbica",
      "aliasy": [],
-     "waga_startowa": 2
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Józefów nad Wisłą",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Kamionka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Modliborzyce",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Ostrów Lubelski",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Piszczac",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Rejowiec",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Siedliszcze",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Turobin",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Tyszowce",
+     "aliasy": [],
+     "waga_startowa": 1
     },
     {
      "nazwa": "Urzędów",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Wąwolnica",
      "aliasy": [],
      "waga_startowa": 1
     }
    ]
   },
   {
-   "etykieta": "Miejscowość",
-   "tresc": "Podaj miejscowość w województwie lubelskim (miasto lub wieś).",
+   "etykieta": "Małe miasto",
+   "tresc": "Podaj miasto w województwie lubelskim, które ma mniej niż 10 000 mieszkańców.",
    "status": "gotowe",
    "zestawy": [
     "Lubelskie na start"
    ],
+   "zrodlo": "Miasta poniżej 10 000 mieszkańców według GUS (Bank Danych Lokalnych, stan na koniec 2025 r.). Wagi jak w pytaniu o miasto.",
    "odpowiedzi": [
-    {
-     "nazwa": "Lublin",
-     "aliasy": [],
-     "waga_startowa": 300
-    },
-    {
-     "nazwa": "Zamość",
-     "aliasy": [],
-     "waga_startowa": 150
-    },
-    {
-     "nazwa": "Chełm",
-     "aliasy": [],
-     "waga_startowa": 110
-    },
     {
      "nazwa": "Kazimierz Dolny",
      "aliasy": [
       "Kazimierz"
      ],
-     "waga_startowa": 100
+     "waga_startowa": 500
     },
     {
-     "nazwa": "Zwierzyniec",
+     "nazwa": "Ryki",
      "aliasy": [],
-     "waga_startowa": 60
-    },
-    {
-     "nazwa": "Puławy",
-     "aliasy": [],
-     "waga_startowa": 60
-    },
-    {
-     "nazwa": "Biała Podlaska",
-     "aliasy": [],
-     "waga_startowa": 55
-    },
-    {
-     "nazwa": "Kozłówka",
-     "aliasy": [],
-     "waga_startowa": 50
+     "waga_startowa": 316
     },
     {
      "nazwa": "Nałęczów",
      "aliasy": [],
-     "waga_startowa": 45
+     "waga_startowa": 283
     },
     {
-     "nazwa": "Świdnik",
+     "nazwa": "Terespol",
      "aliasy": [],
-     "waga_startowa": 40
+     "waga_startowa": 266
     },
     {
-     "nazwa": "Janowiec",
+     "nazwa": "Opole Lubelskie",
      "aliasy": [],
-     "waga_startowa": 35
+     "waga_startowa": 244
     },
     {
-     "nazwa": "Krasnobród",
+     "nazwa": "Poniatowa",
      "aliasy": [],
-     "waga_startowa": 25
+     "waga_startowa": 226
     },
     {
      "nazwa": "Szczebrzeszyn",
      "aliasy": [],
-     "waga_startowa": 25
-    },
-    {
-     "nazwa": "Kodeń",
-     "aliasy": [],
-     "waga_startowa": 20
-    },
-    {
-     "nazwa": "Okuninka",
-     "aliasy": [],
-     "waga_startowa": 15
-    },
-    {
-     "nazwa": "Susiec",
-     "aliasy": [],
-     "waga_startowa": 12
-    },
-    {
-     "nazwa": "Dorohusk",
-     "aliasy": [],
-     "waga_startowa": 12
-    },
-    {
-     "nazwa": "Wola Okrzejska",
-     "aliasy": [],
-     "waga_startowa": 12
-    },
-    {
-     "nazwa": "Trawniki",
-     "aliasy": [],
-     "waga_startowa": 12
-    },
-    {
-     "nazwa": "Hrebenne",
-     "aliasy": [],
-     "waga_startowa": 10
-    },
-    {
-     "nazwa": "Sosnowica",
-     "aliasy": [],
-     "waga_startowa": 8
-    },
-    {
-     "nazwa": "Firlej",
-     "aliasy": [],
-     "waga_startowa": 8
-    },
-    {
-     "nazwa": "Kamionka",
-     "aliasy": [],
-     "waga_startowa": 8
-    },
-    {
-     "nazwa": "Urszulin",
-     "aliasy": [],
-     "waga_startowa": 6
-    },
-    {
-     "nazwa": "Zawieprzyce",
-     "aliasy": [],
-     "waga_startowa": 6
-    },
-    {
-     "nazwa": "Horodło",
-     "aliasy": [],
-     "waga_startowa": 6
-    },
-    {
-     "nazwa": "Sławatycze",
-     "aliasy": [],
-     "waga_startowa": 6
-    },
-    {
-     "nazwa": "Hańsk",
-     "aliasy": [],
-     "waga_startowa": 5
-    },
-    {
-     "nazwa": "Piaski",
-     "aliasy": [],
-     "waga_startowa": 5
+     "waga_startowa": 185
     },
     {
      "nazwa": "Bełżyce",
      "aliasy": [],
-     "waga_startowa": 5
+     "waga_startowa": 84
     },
     {
-     "nazwa": "Wola Uhruska",
+     "nazwa": "Janów Podlaski",
      "aliasy": [],
-     "waga_startowa": 4
+     "waga_startowa": 68
     },
     {
      "nazwa": "Kurów",
      "aliasy": [],
+     "waga_startowa": 68
+    },
+    {
+     "nazwa": "Bychawa",
+     "aliasy": [],
+     "waga_startowa": 54
+    },
+    {
+     "nazwa": "Zwierzyniec",
+     "aliasy": [],
+     "waga_startowa": 48
+    },
+    {
+     "nazwa": "Kock",
+     "aliasy": [],
+     "waga_startowa": 43
+    },
+    {
+     "nazwa": "Tarnogród",
+     "aliasy": [],
+     "waga_startowa": 43
+    },
+    {
+     "nazwa": "Krasnobród",
+     "aliasy": [],
+     "waga_startowa": 36
+    },
+    {
+     "nazwa": "Rejowiec Fabryczny",
+     "aliasy": [],
+     "waga_startowa": 31
+    },
+    {
+     "nazwa": "Piaski",
+     "aliasy": [],
+     "waga_startowa": 22
+    },
+    {
+     "nazwa": "Stoczek Łukowski",
+     "aliasy": [
+      "Stoczek"
+     ],
+     "waga_startowa": 22
+    },
+    {
+     "nazwa": "Annopol",
+     "aliasy": [],
+     "waga_startowa": 17
+    },
+    {
+     "nazwa": "Frampol",
+     "aliasy": [],
+     "waga_startowa": 16
+    },
+    {
+     "nazwa": "Łaszczów",
+     "aliasy": [],
+     "waga_startowa": 14
+    },
+    {
+     "nazwa": "Końskowola",
+     "aliasy": [],
+     "waga_startowa": 11
+    },
+    {
+     "nazwa": "Lubycza Królewska",
+     "aliasy": [
+      "Lubycza"
+     ],
+     "waga_startowa": 10
+    },
+    {
+     "nazwa": "Józefów",
+     "aliasy": [
+      "Józefów Biłgorajski",
+      "Józefów Roztoczański"
+     ],
+     "waga_startowa": 9
+    },
+    {
+     "nazwa": "Rejowiec",
+     "aliasy": [],
+     "waga_startowa": 7
+    },
+    {
+     "nazwa": "Izbica",
+     "aliasy": [],
+     "waga_startowa": 6
+    },
+    {
+     "nazwa": "Tyszowce",
+     "aliasy": [],
+     "waga_startowa": 6
+    },
+    {
+     "nazwa": "Czemierniki",
+     "aliasy": [],
+     "waga_startowa": 5
+    },
+    {
+     "nazwa": "Kamionka",
+     "aliasy": [],
+     "waga_startowa": 5
+    },
+    {
+     "nazwa": "Ostrów Lubelski",
+     "aliasy": [],
+     "waga_startowa": 5
+    },
+    {
+     "nazwa": "Piszczac",
+     "aliasy": [],
+     "waga_startowa": 5
+    },
+    {
+     "nazwa": "Modliborzyce",
+     "aliasy": [],
      "waga_startowa": 4
     },
     {
-     "nazwa": "Wytyczno",
+     "nazwa": "Siedliszcze",
      "aliasy": [],
-     "waga_startowa": 3
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Urzędów",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Wąwolnica",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Goraj",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Turobin",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Józefów nad Wisłą",
+     "aliasy": [],
+     "waga_startowa": 1
+    }
+   ]
+  },
+  {
+   "etykieta": "Powiat",
+   "tresc": "Podaj powiat w województwie lubelskim.",
+   "status": "gotowe",
+   "zestawy": [
+    "Lubelskie na start"
+   ],
+   "zrodlo": "20 powiatów i 4 miasta na prawach powiatu według GUS (Bank Danych Lokalnych). Wagi: liczba mieszkańców (GUS, 2025) i wyświetlenia artykułów w Wikipedii.",
+   "odpowiedzi": [
+    {
+     "nazwa": "Powiat lubelski",
+     "aliasy": [],
+     "waga_startowa": 500
+    },
+    {
+     "nazwa": "Lublin (miasto na prawach powiatu)",
+     "aliasy": [
+      "Lublin",
+      "Powiat grodzki Lublin",
+      "Powiat miejski Lublin"
+     ],
+     "waga_startowa": 424
+    },
+    {
+     "nazwa": "Powiat bialski",
+     "aliasy": [],
+     "waga_startowa": 375
+    },
+    {
+     "nazwa": "Powiat biłgorajski",
+     "aliasy": [],
+     "waga_startowa": 189
+    },
+    {
+     "nazwa": "Powiat puławski",
+     "aliasy": [],
+     "waga_startowa": 169
+    },
+    {
+     "nazwa": "Powiat łukowski",
+     "aliasy": [],
+     "waga_startowa": 159
+    },
+    {
+     "nazwa": "Powiat zamojski",
+     "aliasy": [],
+     "waga_startowa": 140
+    },
+    {
+     "nazwa": "Powiat lubartowski",
+     "aliasy": [],
+     "waga_startowa": 93
+    },
+    {
+     "nazwa": "Powiat chełmski",
+     "aliasy": [],
+     "waga_startowa": 80
+    },
+    {
+     "nazwa": "Powiat tomaszowski",
+     "aliasy": [],
+     "waga_startowa": 69
+    },
+    {
+     "nazwa": "Powiat hrubieszowski",
+     "aliasy": [],
+     "waga_startowa": 63
+    },
+    {
+     "nazwa": "Powiat kraśnicki",
+     "aliasy": [],
+     "waga_startowa": 57
+    },
+    {
+     "nazwa": "Powiat świdnicki",
+     "aliasy": [],
+     "waga_startowa": 54
+    },
+    {
+     "nazwa": "Powiat krasnostawski",
+     "aliasy": [],
+     "waga_startowa": 49
+    },
+    {
+     "nazwa": "Powiat opolski",
+     "aliasy": [],
+     "waga_startowa": 37
+    },
+    {
+     "nazwa": "Powiat radzyński",
+     "aliasy": [],
+     "waga_startowa": 37
+    },
+    {
+     "nazwa": "Powiat rycki",
+     "aliasy": [],
+     "waga_startowa": 34
+    },
+    {
+     "nazwa": "Powiat łęczyński",
+     "aliasy": [],
+     "waga_startowa": 34
+    },
+    {
+     "nazwa": "Powiat janowski",
+     "aliasy": [],
+     "waga_startowa": 20
+    },
+    {
+     "nazwa": "Powiat włodawski",
+     "aliasy": [],
+     "waga_startowa": 17
+    },
+    {
+     "nazwa": "Chełm (miasto na prawach powiatu)",
+     "aliasy": [
+      "Chełm",
+      "Powiat grodzki Chełm",
+      "Powiat miejski Chełm"
+     ],
+     "waga_startowa": 13
+    },
+    {
+     "nazwa": "Zamość (miasto na prawach powiatu)",
+     "aliasy": [
+      "Zamość",
+      "Powiat grodzki Zamość",
+      "Powiat miejski Zamość"
+     ],
+     "waga_startowa": 12
+    },
+    {
+     "nazwa": "Powiat parczewski",
+     "aliasy": [],
+     "waga_startowa": 11
+    },
+    {
+     "nazwa": "Biała Podlaska (miasto na prawach powiatu)",
+     "aliasy": [
+      "Biała Podlaska",
+      "Powiat grodzki Biała Podlaska",
+      "Powiat miejski Biała Podlaska"
+     ],
+     "waga_startowa": 6
     }
    ]
   },
@@ -449,142 +710,956 @@
    "zestawy": [
     "Lubelskie na start"
    ],
+   "zrodlo": "Rzeki z kategorii Wikipedii dorzeczy Wisły, Bugu, Wieprza i Sanu, których artykuł podaje województwo lubelskie. Rzeki o tej samej nazwie są jedną odpowiedzią. Wagi: wyświetlenia artykułów.",
    "odpowiedzi": [
     {
      "nazwa": "Wisła",
      "aliasy": [],
-     "waga_startowa": 380
+     "waga_startowa": 500
     },
     {
      "nazwa": "Bug",
      "aliasy": [],
-     "waga_startowa": 340
+     "waga_startowa": 219
     },
     {
      "nazwa": "Wieprz",
      "aliasy": [],
-     "waga_startowa": 300
-    },
-    {
-     "nazwa": "Bystrzyca",
-     "aliasy": [],
-     "waga_startowa": 120
+     "waga_startowa": 83
     },
     {
      "nazwa": "Tanew",
      "aliasy": [],
-     "waga_startowa": 70
+     "waga_startowa": 36
+    },
+    {
+     "nazwa": "Bystrzyca",
+     "aliasy": [],
+     "waga_startowa": 30
+    },
+    {
+     "nazwa": "Świder",
+     "aliasy": [],
+     "waga_startowa": 30
     },
     {
      "nazwa": "Krzna",
      "aliasy": [],
-     "waga_startowa": 55
-    },
-    {
-     "nazwa": "Czechówka",
-     "aliasy": [],
-     "waga_startowa": 20
-    },
-    {
-     "nazwa": "Tyśmienica",
-     "aliasy": [],
-     "waga_startowa": 14
+     "waga_startowa": 26
     },
     {
      "nazwa": "Huczwa",
      "aliasy": [],
-     "waga_startowa": 8
+     "waga_startowa": 14
     },
     {
-     "nazwa": "Chodelka",
+     "nazwa": "Ciemięga",
      "aliasy": [],
-     "waga_startowa": 6
+     "waga_startowa": 10
     },
     {
-     "nazwa": "Łabuńka",
+     "nazwa": "Sanna",
      "aliasy": [],
-     "waga_startowa": 4
+     "waga_startowa": 10
+    },
+    {
+     "nazwa": "Sołokija",
+     "aliasy": [],
+     "waga_startowa": 10
+    },
+    {
+     "nazwa": "Uherka",
+     "aliasy": [],
+     "waga_startowa": 10
+    },
+    {
+     "nazwa": "Wilga",
+     "aliasy": [],
+     "waga_startowa": 10
+    },
+    {
+     "nazwa": "Czechówka",
+     "aliasy": [],
+     "waga_startowa": 9
     },
     {
      "nazwa": "Łada",
      "aliasy": [
       "Biała Łada"
      ],
+     "waga_startowa": 9
+    },
+    {
+     "nazwa": "Tyśmienica",
+     "aliasy": [],
+     "waga_startowa": 8
+    },
+    {
+     "nazwa": "Bukowa",
+     "aliasy": [],
+     "waga_startowa": 6
+    },
+    {
+     "nazwa": "Żółkiewka",
+     "aliasy": [],
+     "waga_startowa": 6
+    },
+    {
+     "nazwa": "Bystra",
+     "aliasy": [],
+     "waga_startowa": 5
+    },
+    {
+     "nazwa": "Czerniejówka",
+     "aliasy": [],
+     "waga_startowa": 5
+    },
+    {
+     "nazwa": "Pór",
+     "aliasy": [],
+     "waga_startowa": 5
+    },
+    {
+     "nazwa": "Krzna Południowa",
+     "aliasy": [
+      "Krzna Płd"
+     ],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Sopot",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Wyżnica",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Świnka",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Bobrówka",
+     "aliasy": [],
      "waga_startowa": 3
+    },
+    {
+     "nazwa": "Chodelka",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Giełczewka",
+     "aliasy": [
+      "Giełczew"
+     ],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Klukówka",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Kurówka",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Minina",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Okrzejka",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Rudka",
+     "aliasy": [
+      "Rutka"
+     ],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Szum",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Włodawka",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Zielawa",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Łabuńka",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Biała",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Białka",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Borowina",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Irenka",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Krzna Północna",
+     "aliasy": [
+      "Krzna Płn"
+     ],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Mała Bystrzyca",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Osa",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Piwonia",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Wojsławka",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Wolica",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Złota",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Złota Nitka",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Bochotniczanka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Borownica",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Branew",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Bylina",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Bzdurka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Chodlik",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Czapelka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Czarna",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Czarna Łada",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Czarny Potok",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Czartosowa",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Czerniawka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Czyżówka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Garka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Gałęzówka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Gdolanka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Gorajka",
+     "aliasy": [
+      "Gorajec"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Grabarka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Hanka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Jacynka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Jamielna",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Janówka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Jeleń",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Karasiówka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Kiełbasówka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Klikawka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Kmiczynka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Konotopa",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Kosarzewka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Krynica",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Kryniczanka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Krzyworzeka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Krzywula",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Lepitucha",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Lubienia",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Lutnia",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Marianka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Milutka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Mogilnica",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Motwica",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Muława",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Niepryszka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Nędznica",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Olszanka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Parysówka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Piszczanka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Plewka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Poniatówka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Potok Witoszyński",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Prutnik",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Przyrwa",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Próchnica",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Rabik",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Radomirka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Rakowa",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Rejka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Rzeczyca",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Samica",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Sieniocha",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Siennica",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Skrzyniczanka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Smuga",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Stanówka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Struga Kurowska",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Sławka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Udal",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Urzędówka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Warężanka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Werbka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Wieprzec",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Wierzbówka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Wilkojadka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Wolanka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Wożuczynka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Zalesianka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Łazowna",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Łazęga",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Łopa",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Łopuszanka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Łosiniecki Potok",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Łukawica",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Łętownia",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Świerszcz",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Żarnica",
+     "aliasy": [],
+     "waga_startowa": 1
     }
    ]
   },
   {
-   "etykieta": "Uczelnia",
-   "tresc": "Podaj uczelnię wyższą z województwa lubelskiego.",
+   "etykieta": "Jezioro",
+   "tresc": "Podaj jezioro lub zalew w województwie lubelskim.",
    "status": "gotowe",
    "zestawy": [
     "Lubelskie na start"
    ],
+   "zrodlo": "Kategorie Wikipedii: jeziora w powiatach lubartowskim, łęczyńskim, parczewskim i włodawskim, sztuczne zbiorniki wodne w województwie lubelskim, uzupełnione o zalewy z artykułami. Wagi: wyświetlenia.",
    "odpowiedzi": [
     {
-     "nazwa": "Uniwersytet Marii Curie-Skłodowskiej",
+     "nazwa": "Zalew Zemborzycki",
      "aliasy": [
-      "UMCS",
-      "Uniwersytet Marii Curie"
+      "Jezioro Zemborzyckie",
+      "Zemborzyce",
+      "Zalew w Lublinie"
      ],
-     "waga_startowa": 460
+     "waga_startowa": 500
     },
     {
-     "nazwa": "Katolicki Uniwersytet Lubelski",
+     "nazwa": "Jezioro Białe",
      "aliasy": [
-      "KUL"
+      "Białe Włodawskie",
+      "Okuninka"
      ],
-     "waga_startowa": 380
+     "waga_startowa": 495
     },
     {
-     "nazwa": "Politechnika Lubelska",
+     "nazwa": "Zbiornik Nielisz",
      "aliasy": [
-      "Politechnika"
+      "Zalew Nielisz",
+      "Zalew Nieliski"
      ],
-     "waga_startowa": 200
+     "waga_startowa": 107
     },
     {
-     "nazwa": "Uniwersytet Medyczny w Lublinie",
-     "aliasy": [
-      "Uniwersytet Medyczny",
-      "UML"
-     ],
-     "waga_startowa": 150
-    },
-    {
-     "nazwa": "Uniwersytet Przyrodniczy w Lublinie",
-     "aliasy": [
-      "Uniwersytet Przyrodniczy",
-      "UPL"
-     ],
-     "waga_startowa": 90
-    },
-    {
-     "nazwa": "Wyższa Szkoła Ekonomii i Innowacji",
-     "aliasy": [
-      "WSEI"
-     ],
-     "waga_startowa": 20
-    },
-    {
-     "nazwa": "Akademia Zamojska",
+     "nazwa": "Jezioro Piaseczno",
      "aliasy": [],
-     "waga_startowa": 12
+     "waga_startowa": 69
     },
     {
-     "nazwa": "Wyższa Szkoła Przedsiębiorczości i Administracji",
+     "nazwa": "Stawy Echo",
      "aliasy": [
-      "WSPA"
+      "Echo",
+      "Stawy Echo w Zwierzyńcu"
      ],
-     "waga_startowa": 12
+     "waga_startowa": 67
     },
     {
-     "nazwa": "Akademia Nauk Stosowanych w Chełmie",
+     "nazwa": "Jezioro Firlej",
+     "aliasy": [],
+     "waga_startowa": 63
+    },
+    {
+     "nazwa": "Zalew w Krasnobrodzie",
      "aliasy": [
-      "PANS Chełm"
+      "Zalew Krasnobrodzki",
+      "Zalew Krasnobród"
      ],
+     "waga_startowa": 60
+    },
+    {
+     "nazwa": "Jezioro Perespa",
+     "aliasy": [],
+     "waga_startowa": 35
+    },
+    {
+     "nazwa": "Jezioro Krasne",
+     "aliasy": [],
+     "waga_startowa": 31
+    },
+    {
+     "nazwa": "Jezioro Wytyckie",
+     "aliasy": [],
+     "waga_startowa": 26
+    },
+    {
+     "nazwa": "Jezioro Uściwierz",
+     "aliasy": [],
+     "waga_startowa": 23
+    },
+    {
+     "nazwa": "Jezioro Zagłębocze",
+     "aliasy": [],
+     "waga_startowa": 15
+    },
+    {
+     "nazwa": "Jezioro Bialskie",
+     "aliasy": [],
+     "waga_startowa": 10
+    },
+    {
+     "nazwa": "Jezioro Tomaszne",
+     "aliasy": [],
+     "waga_startowa": 9
+    },
+    {
+     "nazwa": "Jezioro Moszne",
+     "aliasy": [],
      "waga_startowa": 8
+    },
+    {
+     "nazwa": "Jezioro Łukcze",
+     "aliasy": [],
+     "waga_startowa": 8
+    },
+    {
+     "nazwa": "Jezioro Łukie",
+     "aliasy": [],
+     "waga_startowa": 8
+    },
+    {
+     "nazwa": "Jezioro Dratów",
+     "aliasy": [],
+     "waga_startowa": 6
+    },
+    {
+     "nazwa": "Jezioro Kunów",
+     "aliasy": [],
+     "waga_startowa": 6
+    },
+    {
+     "nazwa": "Zalew Zimna Woda",
+     "aliasy": [],
+     "waga_startowa": 6
+    },
+    {
+     "nazwa": "Jezioro Czarne",
+     "aliasy": [
+      "Czarne Sosnowickie"
+     ],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Jezioro Glinki",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Jezioro Mytycze",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Jezioro Orchowe",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Jezioro Rogóźno",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Zalew Janowski",
+     "aliasy": [
+      "Zalew w Janowie Lubelskim"
+     ],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Zalew na Piaskach",
+     "aliasy": [
+      "Zalew w Kraśniku",
+      "Zalew Kraśnicki"
+     ],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Jezioro Kleszczów",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Jezioro Białe Sosnowickie",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Jezioro Długie",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Jezioro Kacapka",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Jezioro Spólne",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Jezioro Święte",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Zalew Bojary",
+     "aliasy": [
+      "Zbiornik Bojary"
+     ],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Zalew Buksa",
+     "aliasy": [
+      "Zbiornik Buksa"
+     ],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Jezioro Brudno",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Jezioro Bąbelek",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Jezioro Cycowe",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Jezioro Gumienko",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Jezioro Karaśne",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Jezioro Koseniec",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Jezioro Lipiec",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Jezioro Sumin",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Jezioro Uścimowskie",
+     "aliasy": [
+      "Uścimowiec"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Jezioro Zienkowskie",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Zalew Siennica",
+     "aliasy": [
+      "Zbiornik Siennica"
+     ],
+     "waga_startowa": 1
     }
    ]
   },
@@ -595,6 +1670,7 @@
    "zestawy": [
     "Lubelskie na start"
    ],
+   "zrodlo": "2 parki narodowe i 17 parków krajobrazowych (kategoria Wikipedii i Zespół Lubelskich Parków Krajobrazowych). Wagi: wyświetlenia artykułów.",
    "odpowiedzi": [
     {
      "nazwa": "Roztoczański Park Narodowy",
@@ -602,7 +1678,7 @@
       "Roztoczański",
       "RPN"
      ],
-     "waga_startowa": 340
+     "waga_startowa": 500
     },
     {
      "nazwa": "Poleski Park Narodowy",
@@ -610,608 +1686,416 @@
       "Poleski",
       "PPN"
      ],
-     "waga_startowa": 260
-    },
-    {
-     "nazwa": "Kazimierski Park Krajobrazowy",
-     "aliasy": [
-      "Kazimierski"
-     ],
-     "waga_startowa": 70
-    },
-    {
-     "nazwa": "Krasnobrodzki Park Krajobrazowy",
-     "aliasy": [
-      "Krasnobrodzki"
-     ],
-     "waga_startowa": 22
+     "waga_startowa": 395
     },
     {
      "nazwa": "Szczebrzeszyński Park Krajobrazowy",
      "aliasy": [
       "Szczebrzeszyński"
      ],
-     "waga_startowa": 18
+     "waga_startowa": 22
+    },
+    {
+     "nazwa": "Kazimierski Park Krajobrazowy",
+     "aliasy": [
+      "Kazimierski"
+     ],
+     "waga_startowa": 6
+    },
+    {
+     "nazwa": "Sobiborski Park Krajobrazowy",
+     "aliasy": [
+      "Sobiborski"
+     ],
+     "waga_startowa": 6
     },
     {
      "nazwa": "Park Krajobrazowy Lasy Janowskie",
      "aliasy": [
       "Lasy Janowskie"
      ],
-     "waga_startowa": 14
+     "waga_startowa": 4
     },
     {
-     "nazwa": "Nadwieprzański Park Krajobrazowy",
+     "nazwa": "Park Krajobrazowy Podlaski Przełom Bugu",
      "aliasy": [
-      "Nadwieprzański"
+      "Podlaski Przełom Bugu"
      ],
-     "waga_startowa": 8
+     "waga_startowa": 4
     },
     {
      "nazwa": "Skierbieszowski Park Krajobrazowy",
      "aliasy": [
       "Skierbieszowski"
      ],
-     "waga_startowa": 6
+     "waga_startowa": 4
     },
     {
      "nazwa": "Chełmski Park Krajobrazowy",
      "aliasy": [
       "Chełmski"
      ],
-     "waga_startowa": 5
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Krasnobrodzki Park Krajobrazowy",
+     "aliasy": [
+      "Krasnobrodzki"
+     ],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Park Krajobrazowy Puszczy Solskiej",
+     "aliasy": [
+      "Puszcza Solska",
+      "Puszczy Solskiej"
+     ],
+     "waga_startowa": 3
     },
     {
      "nazwa": "Kozłowiecki Park Krajobrazowy",
      "aliasy": [
       "Kozłowiecki"
      ],
-     "waga_startowa": 4
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Krzczonowski Park Krajobrazowy",
+     "aliasy": [
+      "Krzczonowski"
+     ],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Nadwieprzański Park Krajobrazowy",
+     "aliasy": [
+      "Nadwieprzański"
+     ],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Poleski Park Krajobrazowy",
+     "aliasy": [
+      "Poleski Krajobrazowy"
+     ],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Południoworoztoczański Park Krajobrazowy",
+     "aliasy": [
+      "Południoworoztoczański"
+     ],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Strzelecki Park Krajobrazowy",
+     "aliasy": [
+      "Strzelecki"
+     ],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Wrzelowiecki Park Krajobrazowy",
+     "aliasy": [
+      "Wrzelowiecki"
+     ],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Park Krajobrazowy Pojezierze Łęczyńskie",
+     "aliasy": [
+      "Pojezierze Łęczyńskie"
+     ],
+     "waga_startowa": 1
     }
    ]
   },
   {
-   "etykieta": "Marka",
-   "tresc": "Podaj firmę lub markę związaną z województwem lubelskim.",
+   "etykieta": "Dzielnica",
+   "tresc": "Podaj dzielnicę Lublina.",
    "status": "gotowe",
    "zestawy": [
     "Lubelskie na start"
    ],
+   "zrodlo": "27 dzielnic Lublina (Wikipedia: Podział administracyjny Lublina; liczba mieszkańców według Urzędu Miasta Lublin). Wagi: liczba mieszkańców i wyświetlenia artykułów.",
    "odpowiedzi": [
     {
-     "nazwa": "Perła",
+     "nazwa": "Rury",
      "aliasy": [
-      "Browary Lubelskie",
-      "Piwo Perła"
+      "LSM"
      ],
-     "waga_startowa": 300
+     "waga_startowa": 500
     },
     {
-     "nazwa": "Lubella",
-     "aliasy": [],
-     "waga_startowa": 180
-    },
-    {
-     "nazwa": "PZL Świdnik",
+     "nazwa": "Czechów",
      "aliasy": [
-      "Leonardo Świdnik"
+      "Czechów Południowy",
+      "Czechów Północny"
      ],
      "waga_startowa": 100
     },
     {
-     "nazwa": "Żuk",
+     "nazwa": "Czuby",
      "aliasy": [
-      "FSC Żuk"
+      "Czuby Południowe",
+      "Czuby Północne"
      ],
-     "waga_startowa": 90
+     "waga_startowa": 66
     },
     {
-     "nazwa": "Drukarnia Dako",
+     "nazwa": "Kalinowszczyzna",
      "aliasy": [
-      "Dako",
-      "Dako Lubartów"
+      "Kalina"
      ],
-     "waga_startowa": 80
-    },
-    {
-     "nazwa": "Żołądkowa Gorzka",
-     "aliasy": [
-      "Żołądkowa",
-      "Polmos Lublin"
-     ],
-     "waga_startowa": 70
-    },
-    {
-     "nazwa": "Fabryka Samochodów Ciężarowych",
-     "aliasy": [
-      "FSC Lublin",
-      "FSC"
-     ],
-     "waga_startowa": 40
-    },
-    {
-     "nazwa": "Grupa Azoty Puławy",
-     "aliasy": [
-      "Azoty Puławy",
-      "Zakłady Azotowe Puławy"
-     ],
-     "waga_startowa": 35
-    },
-    {
-     "nazwa": "Lubelski Węgiel Bogdanka",
-     "aliasy": [
-      "Bogdanka"
-     ],
-     "waga_startowa": 25
-    },
-    {
-     "nazwa": "Spomlek",
-     "aliasy": [],
-     "waga_startowa": 12
-    },
-    {
-     "nazwa": "Fabryka Łożysk Tocznych w Kraśniku",
-     "aliasy": [
-      "FŁT Kraśnik",
-      "FŁT"
-     ],
-     "waga_startowa": 6
-    }
-   ]
-  },
-  {
-   "etykieta": "Zwierzę",
-   "tresc": "Podaj zwierzę żyjące w Poleskim lub Roztoczańskim Parku Narodowym.",
-   "status": "gotowe",
-   "zestawy": [
-    "Lubelskie na start"
-   ],
-   "odpowiedzi": [
-    {
-     "nazwa": "Jeleń",
-     "aliasy": [],
-     "waga_startowa": 200
-    },
-    {
-     "nazwa": "Sarna",
-     "aliasy": [],
-     "waga_startowa": 180
-    },
-    {
-     "nazwa": "Dzik",
-     "aliasy": [],
-     "waga_startowa": 170
-    },
-    {
-     "nazwa": "Wilk",
-     "aliasy": [],
-     "waga_startowa": 150
-    },
-    {
-     "nazwa": "Łoś",
-     "aliasy": [],
-     "waga_startowa": 140
-    },
-    {
-     "nazwa": "Bóbr",
-     "aliasy": [],
-     "waga_startowa": 120
-    },
-    {
-     "nazwa": "Ryś",
-     "aliasy": [],
-     "waga_startowa": 90
-    },
-    {
-     "nazwa": "Lis",
-     "aliasy": [],
-     "waga_startowa": 80
-    },
-    {
-     "nazwa": "Konik polski",
-     "aliasy": [
-      "Konik"
-     ],
-     "waga_startowa": 70
-    },
-    {
-     "nazwa": "Zając",
-     "aliasy": [],
-     "waga_startowa": 55
-    },
-    {
-     "nazwa": "Żuraw",
-     "aliasy": [],
      "waga_startowa": 45
     },
     {
-     "nazwa": "Wydra",
+     "nazwa": "Dziesiąta",
      "aliasy": [],
-     "waga_startowa": 40
+     "waga_startowa": 34
     },
     {
-     "nazwa": "Borsuk",
+     "nazwa": "Bronowice",
      "aliasy": [],
-     "waga_startowa": 40
+     "waga_startowa": 19
     },
     {
-     "nazwa": "Bocian czarny",
+     "nazwa": "Wieniawa",
      "aliasy": [],
-     "waga_startowa": 35
+     "waga_startowa": 17
     },
     {
-     "nazwa": "Żółw błotny",
+     "nazwa": "Ponikwoda",
      "aliasy": [],
-     "waga_startowa": 30
+     "waga_startowa": 16
     },
     {
-     "nazwa": "Kuna",
+     "nazwa": "Wrotków",
      "aliasy": [],
-     "waga_startowa": 25
+     "waga_startowa": 14
     },
     {
-     "nazwa": "Orzeł bielik",
-     "aliasy": [
-      "Bielik"
-     ],
-     "waga_startowa": 25
-    },
-    {
-     "nazwa": "Zaskroniec",
-     "aliasy": [],
-     "waga_startowa": 15
-    },
-    {
-     "nazwa": "Żbik",
-     "aliasy": [],
-     "waga_startowa": 12
-    },
-    {
-     "nazwa": "Jenot",
+     "nazwa": "Tatary",
      "aliasy": [],
      "waga_startowa": 10
     },
     {
-     "nazwa": "Rzekotka drzewna",
+     "nazwa": "Śródmieście",
+     "aliasy": [
+      "Centrum"
+     ],
+     "waga_startowa": 9
+    },
+    {
+     "nazwa": "Kośminek",
+     "aliasy": [],
+     "waga_startowa": 7
+    },
+    {
+     "nazwa": "Węglin",
+     "aliasy": [
+      "Węglin Południowy",
+      "Węglin Północny"
+     ],
+     "waga_startowa": 7
+    },
+    {
+     "nazwa": "Sławin",
      "aliasy": [],
      "waga_startowa": 6
-    }
-   ]
-  },
-  {
-   "etykieta": "Atrakcja",
-   "tresc": "Podaj zabytek, muzeum lub miejsce warte odwiedzenia w Lublinie.",
-   "status": "gotowe",
-   "zestawy": [
-    "Lubelskie na start"
-   ],
-   "odpowiedzi": [
+    },
+    {
+     "nazwa": "Felin",
+     "aliasy": [],
+     "waga_startowa": 5
+    },
+    {
+     "nazwa": "Konstantynów",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
     {
      "nazwa": "Stare Miasto",
      "aliasy": [
-      "Stare Miasto w Lublinie"
+      "Starówka"
      ],
-     "waga_startowa": 360
+     "waga_startowa": 2
     },
     {
-     "nazwa": "Zamek Lubelski",
-     "aliasy": [
-      "Zamek w Lublinie",
-      "Zamek"
-     ],
-     "waga_startowa": 330
-    },
-    {
-     "nazwa": "Brama Krakowska",
+     "nazwa": "Sławinek",
      "aliasy": [],
-     "waga_startowa": 210
+     "waga_startowa": 2
     },
     {
-     "nazwa": "Państwowe Muzeum na Majdanku",
-     "aliasy": [
-      "Muzeum na Majdanku",
-      "Majdanek",
-      "Majdanku"
-     ],
-     "waga_startowa": 180
-    },
-    {
-     "nazwa": "Muzeum Wsi Lubelskiej",
-     "aliasy": [
-      "Skansen"
-     ],
-     "waga_startowa": 140
-    },
-    {
-     "nazwa": "Krakowskie Przedmieście",
+     "nazwa": "Zemborzyce",
      "aliasy": [],
-     "waga_startowa": 120
+     "waga_startowa": 2
     },
     {
-     "nazwa": "Rynek Starego Miasta",
-     "aliasy": [
-      "Rynek"
-     ],
-     "waga_startowa": 100
-    },
-    {
-     "nazwa": "Ogród Saski",
+     "nazwa": "Abramowice",
      "aliasy": [],
-     "waga_startowa": 90
+     "waga_startowa": 1
     },
     {
-     "nazwa": "Archikatedra Lubelska",
-     "aliasy": [
-      "Katedra"
-     ],
-     "waga_startowa": 80
-    },
-    {
-     "nazwa": "Wieża Trynitarska",
+     "nazwa": "Głusk",
      "aliasy": [],
-     "waga_startowa": 70
+     "waga_startowa": 1
     },
     {
-     "nazwa": "Lubelska Trasa Podziemna",
+     "nazwa": "Hajdów-Zadębie",
      "aliasy": [
-      "Trasa Podziemna",
-      "Podziemia"
+      "Hajdów",
+      "Zadębie"
      ],
-     "waga_startowa": 60
+     "waga_startowa": 1
     },
     {
-     "nazwa": "Zalew Zemborzycki",
-     "aliasy": [
-      "Zemborzycki"
-     ],
-     "waga_startowa": 60
-    },
-    {
-     "nazwa": "Brama Grodzka",
+     "nazwa": "Szerokie",
      "aliasy": [],
-     "waga_startowa": 50
+     "waga_startowa": 1
     },
     {
-     "nazwa": "Ulica Grodzka",
-     "aliasy": [
-      "Grodzka"
-     ],
-     "waga_startowa": 50
-    },
-    {
-     "nazwa": "Stary Ratusz",
-     "aliasy": [
-      "Trybunał Koronny",
-      "Ratusz"
-     ],
-     "waga_startowa": 40
-    },
-    {
-     "nazwa": "Plac Litewski",
+     "nazwa": "Za Cukrownią",
      "aliasy": [],
-     "waga_startowa": 40
-    },
-    {
-     "nazwa": "Centrum Spotkania Kultur",
-     "aliasy": [
-      "CSK"
-     ],
-     "waga_startowa": 35
-    },
-    {
-     "nazwa": "Kaplica Trójcy Świętej",
-     "aliasy": [
-      "Kaplica Zamkowa"
-     ],
-     "waga_startowa": 35
-    },
-    {
-     "nazwa": "Muzeum Narodowe w Lublinie",
-     "aliasy": [],
-     "waga_startowa": 25
-    },
-    {
-     "nazwa": "Plac Zamkowy",
-     "aliasy": [],
-     "waga_startowa": 25
-    },
-    {
-     "nazwa": "Bazylika Dominikanów",
-     "aliasy": [
-      "Dominikanie"
-     ],
-     "waga_startowa": 15
-    },
-    {
-     "nazwa": "Ogród Botaniczny UMCS",
-     "aliasy": [
-      "Ogród Botaniczny"
-     ],
-     "waga_startowa": 10
-    },
-    {
-     "nazwa": "Cmentarz przy ulicy Lipowej",
-     "aliasy": [
-      "Cmentarz Lipowa",
-      "Stary Cmentarz"
-     ],
-     "waga_startowa": 4
+     "waga_startowa": 1
     }
    ]
   },
   {
-   "etykieta": "Osoba",
-   "tresc": "Podaj osobę związaną z Lubelszczyzną (urodzoną tu, mieszkającą lub tworzącą).",
+   "etykieta": "Uczelnia",
+   "tresc": "Podaj uczelnię wyższą z województwa lubelskiego.",
    "status": "gotowe",
    "zestawy": [
-    "Historia i ludzie"
+    "Historia i kultura"
    ],
+   "zrodlo": "Kategorie Wikipedii: uczelnie w Lublinie i w województwie lubelskim, uzupełnione o Lotniczą Akademię Wojskową w Dęblinie. Wagi: liczba studentów (GUS, Szkolnictwo wyższe, za infoboksami Wikipedii) i wyświetlenia artykułów.",
    "odpowiedzi": [
     {
-     "nazwa": "Jan Zamoyski",
+     "nazwa": "Uniwersytet Marii Curie-Skłodowskiej",
      "aliasy": [
-      "Zamoyski"
+      "UMCS",
+      "Uniwersytet Marii Curie"
      ],
-     "waga_startowa": 260
+     "waga_startowa": 500
     },
     {
-     "nazwa": "Henryk Sienkiewicz",
+     "nazwa": "Katolicki Uniwersytet Lubelski",
      "aliasy": [
-      "Sienkiewicz"
+      "KUL",
+      "Katolicki Uniwersytet Lubelski Jana Pawła II"
      ],
-     "waga_startowa": 240
+     "waga_startowa": 181
     },
     {
-     "nazwa": "Bolesław Prus",
+     "nazwa": "Uniwersytet WSEI",
      "aliasy": [
-      "Prus"
+      "WSEI",
+      "Wyższa Szkoła Ekonomii i Innowacji",
+      "Uniwersytet WSEI w Lublinie"
      ],
-     "waga_startowa": 220
+     "waga_startowa": 35,
+     "dawniej": "Wyższa Szkoła Ekonomii i Innowacji"
     },
     {
-     "nazwa": "Jan Paweł II",
+     "nazwa": "Uniwersytet Medyczny w Lublinie",
      "aliasy": [
-      "Karol Wojtyła"
+      "Uniwersytet Medyczny",
+      "UML",
+      "Akademia Medyczna w Lublinie"
      ],
-     "waga_startowa": 150
+     "waga_startowa": 33
     },
     {
-     "nazwa": "Stanisław Staszic",
+     "nazwa": "Politechnika Lubelska",
      "aliasy": [
-      "Staszic"
+      "Politechnika"
      ],
-     "waga_startowa": 60
+     "waga_startowa": 22
     },
     {
-     "nazwa": "Józef Czechowicz",
+     "nazwa": "Lotnicza Akademia Wojskowa",
      "aliasy": [
-      "Czechowicz"
+      "LAW",
+      "Szkoła Orląt",
+      "Wyższa Szkoła Oficerska Sił Powietrznych",
+      "WSOSP",
+      "Szkoła Orląt w Dęblinie"
      ],
-     "waga_startowa": 45
+     "waga_startowa": 19
     },
     {
-     "nazwa": "Stefan Wyszyński",
+     "nazwa": "Uniwersytet Przyrodniczy w Lublinie",
      "aliasy": [
-      "Kardynał Wyszyński"
+      "Uniwersytet Przyrodniczy",
+      "UPL",
+      "Akademia Rolnicza w Lublinie"
      ],
-     "waga_startowa": 40
+     "waga_startowa": 19
     },
     {
-     "nazwa": "Wincenty Pol",
+     "nazwa": "Państwowa Akademia Nauk Stosowanych w Chełmie",
      "aliasy": [
-      "Pol"
+      "PANS Chełm",
+      "Akademia Nauk Stosowanych w Chełmie",
+      "PWSZ Chełm"
      ],
-     "waga_startowa": 35
+     "waga_startowa": 4,
+     "dawniej": "Akademia Nauk Stosowanych w Chełmie"
     },
     {
-     "nazwa": "Ignacy Daszyński",
+     "nazwa": "Akademia Bialska im. Jana Pawła II",
      "aliasy": [
-      "Daszyński"
+      "Akademia Bialska",
+      "PSW Biała Podlaska",
+      "Państwowa Szkoła Wyższa w Białej Podlaskiej"
      ],
-     "waga_startowa": 25
+     "waga_startowa": 3
     },
     {
-     "nazwa": "Sebastian Klonowic",
+     "nazwa": "Akademia Nauk Stosowanych Wincentego Pola",
      "aliasy": [
-      "Klonowic"
+      "Wyższa Szkoła Społeczno-Przyrodnicza",
+      "WSSP"
      ],
-     "waga_startowa": 12
-    }
-   ]
-  },
-  {
-   "etykieta": "Wydarzenie",
-   "tresc": "Podaj wydarzenie z historii Lubelszczyzny.",
-   "status": "gotowe",
-   "zestawy": [
-    "Historia i ludzie"
-   ],
-   "odpowiedzi": [
-    {
-     "nazwa": "Unia lubelska",
-     "aliasy": [
-      "Unia Lubelska 1569"
-     ],
-     "waga_startowa": 420
+     "waga_startowa": 2
     },
     {
-     "nazwa": "Obóz koncentracyjny na Majdanku",
+     "nazwa": "Akademia Zamojska",
      "aliasy": [
-      "Majdanek",
-      "Obóz na Majdanku"
+      "PWSZ Zamość",
+      "Państwowa Wyższa Szkoła Zawodowa w Zamościu"
      ],
-     "waga_startowa": 110
+     "waga_startowa": 2
     },
     {
-     "nazwa": "Manifest PKWN",
+     "nazwa": "Wyższa Szkoła Przedsiębiorczości i Administracji",
      "aliasy": [
-      "PKWN",
-      "Manifest Lipcowy"
+      "WSPA"
      ],
-     "waga_startowa": 90
+     "waga_startowa": 2
     },
     {
-     "nazwa": "Powstanie Zamojskie",
+     "nazwa": "AWF w Białej Podlaskiej",
      "aliasy": [
-      "Wysiedlenia Zamojszczyzny",
-      "Akcja Zamojska"
+      "AWF Biała Podlaska",
+      "Akademia Wychowania Fizycznego w Białej Podlaskiej"
      ],
-     "waga_startowa": 80
+     "waga_startowa": 1
     },
     {
-     "nazwa": "Lubelski Lipiec 1980",
+     "nazwa": "Akademia Nauk Społecznych i Medycznych w Lublinie",
      "aliasy": [
-      "Lipiec 1980",
-      "Strajki w Lublinie"
+      "ANSiM",
+      "Wyższa Szkoła Nauk Społecznych w Lublinie"
      ],
-     "waga_startowa": 70
+     "waga_startowa": 1
     },
     {
-     "nazwa": "Bitwa pod Komarowem",
+     "nazwa": "Wyższa Szkoła Zarządzania i Administracji w Zamościu",
      "aliasy": [
-      "Komarów"
+      "WSZiA"
      ],
-     "waga_startowa": 50
-    },
-    {
-     "nazwa": "Unia horodelska",
-     "aliasy": [
-      "Unia w Horodle"
-     ],
-     "waga_startowa": 30
-    },
-    {
-     "nazwa": "Trybunał Koronny w Lublinie",
-     "aliasy": [
-      "Trybunał Koronny"
-     ],
-     "waga_startowa": 25
-    },
-    {
-     "nazwa": "Bitwa pod Kockiem",
-     "aliasy": [
-      "Kock 1939"
-     ],
-     "waga_startowa": 20
-    },
-    {
-     "nazwa": "Rząd Daszyńskiego",
-     "aliasy": [
-      "Rząd Lubelski"
-     ],
-     "waga_startowa": 20
-    },
-    {
-     "nazwa": "Bitwa pod Tomaszowem Lubelskim",
-     "aliasy": [
-      "Tomaszów Lubelski 1939"
-     ],
-     "waga_startowa": 15
-    },
-    {
-     "nazwa": "Bitwa pod Wytycznem",
-     "aliasy": [],
-     "waga_startowa": 4
+     "waga_startowa": 1
     }
    ]
   },
@@ -1220,15 +2104,17 @@
    "tresc": "Podaj zamek lub pałac w województwie lubelskim.",
    "status": "gotowe",
    "zestawy": [
-    "Historia i ludzie"
+    "Historia i kultura"
    ],
+   "zrodlo": "Kategorie Wikipedii: zamki oraz pałace w województwie lubelskim (z pałacami i dworami w Lublinie). Wagi: wyświetlenia artykułów.",
    "odpowiedzi": [
     {
      "nazwa": "Zamek Lubelski",
      "aliasy": [
-      "Zamek w Lublinie"
+      "Zamek w Lublinie",
+      "Zamek Królewski w Lublinie"
      ],
-     "waga_startowa": 330
+     "waga_startowa": 500
     },
     {
      "nazwa": "Pałac Zamoyskich w Kozłówce",
@@ -1236,70 +2122,443 @@
       "Kozłówka",
       "Pałac w Kozłówce"
      ],
-     "waga_startowa": 200
-    },
-    {
-     "nazwa": "Zamek w Janowcu",
-     "aliasy": [
-      "Janowiec"
-     ],
-     "waga_startowa": 180
+     "waga_startowa": 335
     },
     {
      "nazwa": "Pałac Czartoryskich w Puławach",
      "aliasy": [
       "Pałac w Puławach"
      ],
-     "waga_startowa": 130
+     "waga_startowa": 204
+    },
+    {
+     "nazwa": "Zamek w Janowcu",
+     "aliasy": [
+      "Janowiec",
+      "Zamek Janowiec"
+     ],
+     "waga_startowa": 117
     },
     {
      "nazwa": "Pałac w Radzyniu Podlaskim",
      "aliasy": [
-      "Pałac Potockich"
+      "Pałac Potockich w Radzyniu",
+      "Radzyń Podlaski"
      ],
-     "waga_startowa": 55
-    },
-    {
-     "nazwa": "Pałac Małachowskich w Nałęczowie",
-     "aliasy": [
-      "Pałac w Nałęczowie"
-     ],
-     "waga_startowa": 40
-    },
-    {
-     "nazwa": "Pałac Sanguszków w Lubartowie",
-     "aliasy": [
-      "Pałac w Lubartowie"
-     ],
-     "waga_startowa": 35
-    },
-    {
-     "nazwa": "Zamek w Kazimierzu Dolnym",
-     "aliasy": [
-      "Zamek Kazimierski"
-     ],
-     "waga_startowa": 30
-    },
-    {
-     "nazwa": "Pałac Zamoyskich w Zamościu",
-     "aliasy": [
-      "Pałac Zamoyskich"
-     ],
-     "waga_startowa": 25
-    },
-    {
-     "nazwa": "Pałac Radziwiłłów w Białej Podlaskiej",
-     "aliasy": [
-      "Pałac w Białej Podlaskiej"
-     ],
-     "waga_startowa": 22
+     "waga_startowa": 104
     },
     {
      "nazwa": "Zamek w Krupem",
      "aliasy": [
       "Krupe"
      ],
+     "waga_startowa": 75
+    },
+    {
+     "nazwa": "Zamek w Kazimierzu Dolnym",
+     "aliasy": [
+      "Zamek Kazimierski",
+      "Kazimierz Dolny"
+     ],
+     "waga_startowa": 74
+    },
+    {
+     "nazwa": "Pałac Zamoyskich w Zamościu",
+     "aliasy": [
+      "Pałac w Zamościu",
+      "Zamość"
+     ],
+     "waga_startowa": 66
+    },
+    {
+     "nazwa": "Pałac Radziwiłłów w Białej Podlaskiej",
+     "aliasy": [
+      "Zamek Radziwiłłów w Białej Podlaskiej",
+      "Zamek w Białej Podlaskiej",
+      "Pałac w Białej Podlaskiej",
+      "Biała Podlaska"
+     ],
+     "waga_startowa": 64
+    },
+    {
+     "nazwa": "Pałac w Klemensowie",
+     "aliasy": [
+      "Klemensów"
+     ],
+     "waga_startowa": 57
+    },
+    {
+     "nazwa": "Pałac Czartoryskich w Lublinie",
+     "aliasy": [],
+     "waga_startowa": 54
+    },
+    {
+     "nazwa": "Pałac Lubomirskich w Lublinie",
+     "aliasy": [],
+     "waga_startowa": 39
+    },
+    {
+     "nazwa": "Pałac Małachowskich w Nałęczowie",
+     "aliasy": [
+      "Pałac w Nałęczowie",
+      "Nałęczów"
+     ],
+     "waga_startowa": 33
+    },
+    {
+     "nazwa": "Donżon w Lublinie",
+     "aliasy": [
+      "Donżon",
+      "Wieża Zamkowa w Lublinie"
+     ],
+     "waga_startowa": 29
+    },
+    {
+     "nazwa": "Wieża w Stołpiu",
+     "aliasy": [
+      "Stołpie"
+     ],
+     "waga_startowa": 27
+    },
+    {
+     "nazwa": "Pałac Marynki w Puławach",
+     "aliasy": [
+      "Pałac Marynki"
+     ],
+     "waga_startowa": 16
+    },
+    {
+     "nazwa": "Pałac Sanguszków w Lubartowie",
+     "aliasy": [
+      "Pałac w Lubartowie",
+      "Lubartów"
+     ],
+     "waga_startowa": 16
+    },
+    {
+     "nazwa": "Pałac Potockich w Międzyrzecu Podlaskim",
+     "aliasy": [
+      "Międzyrzec Podlaski"
+     ],
+     "waga_startowa": 15
+    },
+    {
+     "nazwa": "Pałac w Dęblinie",
+     "aliasy": [
+      "Dęblin"
+     ],
+     "waga_startowa": 15
+    },
+    {
+     "nazwa": "Zamek w Kryłowie",
+     "aliasy": [
+      "Kryłów"
+     ],
+     "waga_startowa": 11
+    },
+    {
+     "nazwa": "Pałac Sobieskich w Lublinie",
+     "aliasy": [],
+     "waga_startowa": 10
+    },
+    {
+     "nazwa": "Pałac w Kocku",
+     "aliasy": [
+      "Pałac Jabłonowskiej",
+      "Kock"
+     ],
+     "waga_startowa": 10
+    },
+    {
+     "nazwa": "Pałac w Opolu Lubelskim",
+     "aliasy": [
+      "Opole Lubelskie"
+     ],
+     "waga_startowa": 10
+    },
+    {
+     "nazwa": "Wysoka Górka w Chełmie",
+     "aliasy": [
+      "Wysoka Górka"
+     ],
+     "waga_startowa": 10
+    },
+    {
+     "nazwa": "Zamek w Bochotnicy",
+     "aliasy": [
+      "Bochotnica"
+     ],
+     "waga_startowa": 10
+    },
+    {
+     "nazwa": "Zamek w Czemiernikach",
+     "aliasy": [
+      "Czemierniki"
+     ],
+     "waga_startowa": 9
+    },
+    {
+     "nazwa": "Pałac Plenipotenta w Zwierzyńcu",
+     "aliasy": [
+      "Pałac Plenipotenta"
+     ],
+     "waga_startowa": 8
+    },
+    {
+     "nazwa": "Zamek w Hrubieszowie",
+     "aliasy": [
+      "Hrubieszów"
+     ],
+     "waga_startowa": 8
+    },
+    {
+     "nazwa": "Pałac w Jabłoniu",
+     "aliasy": [
+      "Jabłoń"
+     ],
+     "waga_startowa": 7
+    },
+    {
+     "nazwa": "Zamek w Krasnymstawie",
+     "aliasy": [],
+     "waga_startowa": 7
+    },
+    {
+     "nazwa": "Wieża Ariańska w Wojciechowie",
+     "aliasy": [
+      "Wieża Ariańska",
+      "Wojciechów"
+     ],
      "waga_startowa": 6
+    },
+    {
+     "nazwa": "Dworek Wincentego Pola w Lublinie",
+     "aliasy": [
+      "Dworek Wincentego Pola"
+     ],
+     "waga_startowa": 5
+    },
+    {
+     "nazwa": "Pałac Potockich w Lublinie",
+     "aliasy": [],
+     "waga_startowa": 5
+    },
+    {
+     "nazwa": "Wieża w Bieławinie",
+     "aliasy": [
+      "Bieławin"
+     ],
+     "waga_startowa": 5
+    },
+    {
+     "nazwa": "Pałac w Niezdowie",
+     "aliasy": [
+      "Niezdów"
+     ],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Zamek w Szczebrzeszynie",
+     "aliasy": [
+      "Szczebrzeszyn"
+     ],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Pałac Biskupi w Krasnymstawie",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Pałac Parysów w Lublinie",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Pałac Zamoyskich w Adampolu",
+     "aliasy": [
+      "Adampol"
+     ],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Pałac w Kluczkowicach",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Pałac w Różance",
+     "aliasy": [
+      "Różanka"
+     ],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Zamek w Bełżycach",
+     "aliasy": [
+      "Bełżyce"
+     ],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Zarząd Ordynacji Zamojskiej w Zwierzyńcu",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Pałac Biskupi w Lublinie",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Pałac Kretzschmarów w Chełmie",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Pałac Szeptyckich w Łaszczowie",
+     "aliasy": [
+      "Łaszczów"
+     ],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Pałac biskupów unickich w Chełmie",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Pałac w Celejowie",
+     "aliasy": [
+      "Celejów"
+     ],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Zamek w Wilczyskach",
+     "aliasy": [
+      "Wilczyska"
+     ],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Zamek w Wąwolnicy",
+     "aliasy": [
+      "Wąwolnica"
+     ],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Zamek w Łukowie",
+     "aliasy": [
+      "Łuków"
+     ],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Zamek w Łęcznej",
+     "aliasy": [
+      "Łęczna"
+     ],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Dwór Gorajskich w Lublinie",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Dwór Popławskich w Łysołajach",
+     "aliasy": [
+      "Łysołaje"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Dwór obronny w Skokówce",
+     "aliasy": [
+      "Skokówka"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Pałac Morskich w Lublinie",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Pałac Pawęczkowskiego w Lublinie",
+     "aliasy": [
+      "Pałac Pawęczkowskiego"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Pałac Tarłów w Lublinie",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Pałac w Czumowie",
+     "aliasy": [
+      "Czumów"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Pałac w Podzamczu",
+     "aliasy": [
+      "Podzamcze"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Pałac w Ruskich Piaskach",
+     "aliasy": [
+      "Ruskie Piaski"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Pałac w Strzyżowie",
+     "aliasy": [
+      "Strzyżów"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Pałac w Werbkowicach",
+     "aliasy": [
+      "Werbkowice"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Zamek Strzyżewicki",
+     "aliasy": [
+      "Zamek w Strzyżewicach",
+      "Strzyżewice"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Zamek w Kluczkowicach",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Zamek w Sielcu",
+     "aliasy": [
+      "Sielec"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Zamek w Skierbieszowie",
+     "aliasy": [
+      "Skierbieszów"
+     ],
+     "waga_startowa": 1
     }
    ]
   },
@@ -1308,9 +2567,22 @@
    "tresc": "Podaj muzeum z województwa lubelskiego.",
    "status": "gotowe",
    "zestawy": [
-    "Historia i ludzie"
+    "Historia i kultura"
+   ],
+   "zrodlo": "Kategoria Wikipedii: muzea w województwie lubelskim (z podkategoriami). Wagi: wyświetlenia artykułów.",
+   "usun": [
+    "Muzeum Lubelskie"
    ],
    "odpowiedzi": [
+    {
+     "nazwa": "Muzeum Narodowe w Lublinie",
+     "aliasy": [
+      "Muzeum Lubelskie",
+      "Muzeum na Zamku",
+      "Muzeum Lubelskie w Lublinie"
+     ],
+     "waga_startowa": 500
+    },
     {
      "nazwa": "Państwowe Muzeum na Majdanku",
      "aliasy": [
@@ -1318,14 +2590,59 @@
       "Majdanek",
       "Majdanku"
      ],
-     "waga_startowa": 260
+     "waga_startowa": 447
+    },
+    {
+     "nazwa": "Rotunda Zamojska",
+     "aliasy": [
+      "Rotunda",
+      "Rotunda w Zamościu"
+     ],
+     "waga_startowa": 349
+    },
+    {
+     "nazwa": "Muzeum Bolesława Prusa w Nałęczowie",
+     "aliasy": [
+      "Muzeum Prusa"
+     ],
+     "waga_startowa": 295
+    },
+    {
+     "nazwa": "Muzeum i Miejsce Pamięci w Sobiborze",
+     "aliasy": [
+      "Sobibór",
+      "Muzeum w Sobiborze"
+     ],
+     "waga_startowa": 268
+    },
+    {
+     "nazwa": "Muzeum Ziem Wschodnich Dawnej Rzeczypospolitej",
+     "aliasy": [],
+     "waga_startowa": 214
+    },
+    {
+     "nazwa": "Muzeum Stefana Żeromskiego w Nałęczowie",
+     "aliasy": [
+      "Muzeum Żeromskiego"
+     ],
+     "waga_startowa": 188
     },
     {
      "nazwa": "Muzeum Wsi Lubelskiej",
      "aliasy": [
-      "Skansen"
+      "Skansen",
+      "Skansen w Lublinie",
+      "Skansen lubelski"
      ],
-     "waga_startowa": 200
+     "waga_startowa": 188
+    },
+    {
+     "nazwa": "Muzeum Sił Powietrznych w Dęblinie",
+     "aliasy": [
+      "Muzeum Sił Powietrznych",
+      "Dęblin"
+     ],
+     "waga_startowa": 179
     },
     {
      "nazwa": "Muzeum Zamoyskich w Kozłówce",
@@ -1333,357 +2650,1071 @@
       "Muzeum w Kozłówce",
       "Kozłówka"
      ],
-     "waga_startowa": 140
+     "waga_startowa": 115
     },
     {
-     "nazwa": "Muzeum Lubelskie",
+     "nazwa": "Muzeum Henryka Sienkiewicza w Woli Okrzejskiej",
      "aliasy": [
-      "Muzeum na Zamku"
+      "Muzeum Sienkiewicza",
+      "Wola Okrzejska"
      ],
-     "waga_startowa": 120
+     "waga_startowa": 114
     },
     {
-     "nazwa": "Muzeum Narodowe w Lublinie",
-     "aliasy": [],
-     "waga_startowa": 90
-    },
-    {
-     "nazwa": "Muzeum Zamojskie w Zamościu",
+     "nazwa": "Muzeum Józefa Ignacego Kraszewskiego w Romanowie",
      "aliasy": [
-      "Muzeum Zamojskie"
+      "Muzeum Kraszewskiego",
+      "Romanów"
      ],
-     "waga_startowa": 60
+     "waga_startowa": 76
+    },
+    {
+     "nazwa": "Synagoga Chewra Nosim w Lublinie",
+     "aliasy": [
+      "Synagoga Chewra Nosim",
+      "Izba Pamięci Żydów Lublina"
+     ],
+     "waga_startowa": 61
+    },
+    {
+     "nazwa": "Muzeum Wincentego Pola w Lublinie",
+     "aliasy": [
+      "Muzeum Wincentego Pola",
+      "Dworek Wincentego Pola"
+     ],
+     "waga_startowa": 54
+    },
+    {
+     "nazwa": "Muzeum Martyrologii „Pod Zegarem” w Lublinie",
+     "aliasy": [
+      "Pod Zegarem",
+      "Muzeum Pod Zegarem"
+     ],
+     "waga_startowa": 53
+    },
+    {
+     "nazwa": "Muzeum Czartoryskich w Puławach",
+     "aliasy": [
+      "Muzeum Czartoryskich",
+      "Świątynia Sybilli"
+     ],
+     "waga_startowa": 42
     },
     {
      "nazwa": "Muzeum Nadwiślańskie w Kazimierzu Dolnym",
      "aliasy": [
       "Muzeum Nadwiślańskie"
      ],
-     "waga_startowa": 40
+     "waga_startowa": 25
     },
     {
-     "nazwa": "Muzeum Czartoryskich w Puławach",
+     "nazwa": "Muzeum Józefa Czechowicza w Lublinie",
      "aliasy": [
-      "Muzeum Czartoryskich"
+      "Muzeum Czechowicza",
+      "Muzeum Literackie im. Józefa Czechowicza"
      ],
-     "waga_startowa": 25
+     "waga_startowa": 20
+    },
+    {
+     "nazwa": "Muzeum Motocykli WSK w Świdniku",
+     "aliasy": [
+      "Moto Strefa WueSKi",
+      "Muzeum WSK",
+      "Świdnik"
+     ],
+     "waga_startowa": 18
+    },
+    {
+     "nazwa": "Muzeum Południowego Podlasia w Białej Podlaskiej",
+     "aliasy": [
+      "Muzeum Południowego Podlasia",
+      "Biała Podlaska"
+     ],
+     "waga_startowa": 17
     },
     {
      "nazwa": "Muzeum Historii Miasta Lublina",
      "aliasy": [
-      "Muzeum Historii Lublina"
+      "Muzeum Historii Lublina",
+      "Muzeum w Bramie Krakowskiej"
+     ],
+     "waga_startowa": 16
+    },
+    {
+     "nazwa": "Muzeum – Zespół Synagogalny we Włodawie",
+     "aliasy": [
+      "Zespół Synagogalny we Włodawie",
+      "Muzeum we Włodawie",
+      "Włodawa"
      ],
      "waga_startowa": 15
     },
     {
-     "nazwa": "Muzeum Ziemi Chełmskiej",
+     "nazwa": "Muzeum Czynu Bojowego Kleeberczyków w Woli Gułowskiej",
+     "aliasy": [
+      "Wola Gułowska"
+     ],
+     "waga_startowa": 13
+    },
+    {
+     "nazwa": "Piwnica pod Fortuną",
+     "aliasy": [
+      "Piwnica pod Fortuną w Lublinie"
+     ],
+     "waga_startowa": 13
+    },
+    {
+     "nazwa": "Muzeum im. ks. Stanisława Staszica w Hrubieszowie",
+     "aliasy": [
+      "Muzeum Staszica",
+      "Hrubieszów"
+     ],
+     "waga_startowa": 11
+    },
+    {
+     "nazwa": "Skansen Kolei Leśnej w Janowie Lubelskim",
+     "aliasy": [
+      "Skansen Kolei Leśnej"
+     ],
+     "waga_startowa": 11
+    },
+    {
+     "nazwa": "Zagroda Sitarska w Biłgoraju",
+     "aliasy": [
+      "Zagroda Sitarska"
+     ],
+     "waga_startowa": 11
+    },
+    {
+     "nazwa": "Dom Słów",
+     "aliasy": [
+      "Dom Słów w Lublinie"
+     ],
+     "waga_startowa": 10
+    },
+    {
+     "nazwa": "Muzeum Zamojskie w Zamościu",
+     "aliasy": [
+      "Muzeum Zamojskie",
+      "Arsenał w Zamościu"
+     ],
+     "waga_startowa": 10
+    },
+    {
+     "nazwa": "Muzeum Nietypowych Rowerów w Gołębiu",
+     "aliasy": [
+      "Muzeum Nietypowych Rowerów"
+     ],
+     "waga_startowa": 9
+    },
+    {
+     "nazwa": "Muzeum Pijaństwa",
      "aliasy": [],
      "waga_startowa": 8
-    }
-   ]
-  },
-  {
-   "etykieta": "Kościół",
-   "tresc": "Podaj kościół lub sanktuarium z województwa lubelskiego.",
-   "status": "gotowe",
-   "zestawy": [
-    "Historia i ludzie"
-   ],
-   "odpowiedzi": [
+    },
     {
-     "nazwa": "Sanktuarium w Kodniu",
+     "nazwa": "Muzeum Ziemi Łukowskiej",
      "aliasy": [
-      "Bazylika w Kodniu",
+      "Łuków"
+     ],
+     "waga_startowa": 8
+    },
+    {
+     "nazwa": "Ośrodek Muzealny Roztoczańskiego Parku Narodowego",
+     "aliasy": [],
+     "waga_startowa": 7
+    },
+    {
+     "nazwa": "Izba Pamięci Terroru Komunistycznego w Tomaszowie Lubelskim",
+     "aliasy": [],
+     "waga_startowa": 6
+    },
+    {
+     "nazwa": "Muzeum Kowalstwa w Wojciechowie",
+     "aliasy": [
+      "Muzeum Kowalstwa"
+     ],
+     "waga_startowa": 6
+    },
+    {
+     "nazwa": "Muzeum Nożyczek w Tarnogrodzie",
+     "aliasy": [
+      "Muzeum Nożyczek",
+      "Tarnogród"
+     ],
+     "waga_startowa": 6
+    },
+    {
+     "nazwa": "Muzeum Ziemi Chełmskiej",
+     "aliasy": [],
+     "waga_startowa": 6
+    },
+    {
+     "nazwa": "Muzeum Regionalne w Krasnymstawie",
+     "aliasy": [
+      "Krasnystaw"
+     ],
+     "waga_startowa": 5
+    },
+    {
+     "nazwa": "Muzeum Regionalne w Kraśniku",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Muzeum Sakralne Katedry Zamojskiej",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Muzeum Ziemi Biłgorajskiej",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Muzeum Historyczne Inspektoratu Zamojskiego AK w Bondyrzu",
+     "aliasy": [
+      "Bondyrz"
+     ],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Muzeum Pożarnictwa w Oseredku",
+     "aliasy": [
+      "Oseredek"
+     ],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Muzeum Regionalne w Tomaszowie Lubelskim",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Krasnobrodzkie Muzeum Parafialne",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Muzeum Historii Farmacji w Lublinie",
+     "aliasy": [
+      "Muzeum Farmacji"
+     ],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Muzeum Regionalne w Janowie Lubelskim",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Muzeum Regionalne w Wojciechowie",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Ośrodek Muzealny Poleskiego Parku Narodowego",
+     "aliasy": [
+      "Stare Załucze"
+     ],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Krasnobrodzkie Muzeum Sakralne",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Muzeum 24 Pułku Ułanów w Kraśniku",
+     "aliasy": [
+      "Muzeum 24 Pułku Ułanów"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Muzeum Fotografii w Zamościu",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Muzeum Gminne w Biszczy",
+     "aliasy": [
+      "Biszcza"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Muzeum Misyjno-Ornitologiczne w Kodniu",
+     "aliasy": [
       "Kodeń"
      ],
-     "waga_startowa": 130
+     "waga_startowa": 1
     },
     {
-     "nazwa": "Archikatedra Lubelska",
-     "aliasy": [
-      "Katedra w Lublinie"
-     ],
-     "waga_startowa": 120
-    },
-    {
-     "nazwa": "Katedra w Zamościu",
-     "aliasy": [
-      "Katedra Zmartwychwstania Pańskiego"
-     ],
-     "waga_startowa": 90
-    },
-    {
-     "nazwa": "Sanktuarium w Krasnobrodzie",
-     "aliasy": [
-      "Krasnobród"
-     ],
-     "waga_startowa": 80
-    },
-    {
-     "nazwa": "Bazylika Dominikanów w Lublinie",
-     "aliasy": [
-      "Bazylika Dominikanów",
-      "Dominikanie"
-     ],
-     "waga_startowa": 60
-    },
-    {
-     "nazwa": "Fara w Kazimierzu Dolnym",
-     "aliasy": [
-      "Kościół Farny w Kazimierzu"
-     ],
-     "waga_startowa": 50
-    },
-    {
-     "nazwa": "Bazylika Narodzenia Najświętszej Maryi Panny w Chełmie",
-     "aliasy": [
-      "Bazylika w Chełmie"
-     ],
-     "waga_startowa": 40
-    },
-    {
-     "nazwa": "Sanktuarium w Radecznicy",
-     "aliasy": [
-      "Radecznica"
-     ],
-     "waga_startowa": 35
-    },
-    {
-     "nazwa": "Sanktuarium w Leśnej Podlaskiej",
-     "aliasy": [
-      "Leśna Podlaska"
-     ],
-     "waga_startowa": 30
-    },
-    {
-     "nazwa": "Kościół na Wodzie",
-     "aliasy": [
-      "Kościół św. Jana Nepomucena"
-     ],
-     "waga_startowa": 30
-    },
-    {
-     "nazwa": "Kaplica Trójcy Świętej",
+     "nazwa": "Muzeum Młynarstwa i Rzemiosł Wiejskich",
      "aliasy": [],
-     "waga_startowa": 25
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Muzeum Parafialne w Kraczewicach",
+     "aliasy": [
+      "Kraczewice"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Muzeum Parafialne w Lubartowie",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Muzeum Pożarnictwa w Kraśniku",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Muzeum Skarbów Ziemi i Morza",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Muzeum Uniwersyteckie Historii KUL w Lublinie",
+     "aliasy": [
+      "Muzeum KUL"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Muzeum Uniwersytetu Marii Curie-Skłodowskiej w Lublinie",
+     "aliasy": [
+      "Muzeum UMCS"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Muzeum Ziemi Lubartowskiej",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Muzeum klasztoru Ojców Dominikanów w Janowie Lubelskim",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Skansen Maszyn i Urządzeń Rolniczych w Niedrzwicy Kościelnej",
+     "aliasy": [
+      "Niedrzwica Kościelna"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Skansen Pszczelarski w Pszczelej Woli",
+     "aliasy": [
+      "Pszczela Wola"
+     ],
+     "waga_startowa": 1
     }
    ]
   },
   {
-   "etykieta": "Kultura",
-   "tresc": "Podaj teatr lub instytucję kultury z Lublina.",
+   "etykieta": "Scena",
+   "tresc": "Podaj teatr, operę, filharmonię lub inną scenę w Lublinie.",
    "status": "gotowe",
    "zestawy": [
-    "Historia i ludzie"
+    "Historia i kultura"
    ],
+   "zrodlo": "Kategoria Wikipedii: teatry w Lublinie, uzupełniona o filharmonię i duże centra kultury z własną sceną. Wagi: wyświetlenia artykułów.",
    "odpowiedzi": [
     {
      "nazwa": "Teatr im. Juliusza Osterwy",
      "aliasy": [
-      "Teatr Osterwy"
+      "Teatr Osterwy",
+      "Teatr im. Osterwy"
      ],
-     "waga_startowa": 300
+     "waga_startowa": 500
     },
     {
      "nazwa": "Centrum Spotkania Kultur",
      "aliasy": [
       "CSK"
      ],
-     "waga_startowa": 240
+     "waga_startowa": 341
     },
     {
-     "nazwa": "Filharmonia Lubelska",
+     "nazwa": "Teatr Stary w Lublinie",
      "aliasy": [
-      "Filharmonia im. Henryka Wieniawskiego"
+      "Teatr Stary"
      ],
-     "waga_startowa": 150
+     "waga_startowa": 86
     },
     {
-     "nazwa": "Teatr Stary",
+     "nazwa": "Ośrodek Brama Grodzka – Teatr NN",
      "aliasy": [
-      "Teatr Stary w Lublinie"
-     ],
-     "waga_startowa": 110
-    },
-    {
-     "nazwa": "Ośrodek Brama Grodzka Teatr NN",
-     "aliasy": [
-      "Brama Grodzka Teatr NN",
-      "Teatr NN"
-     ],
-     "waga_startowa": 80
-    },
-    {
-     "nazwa": "Lubelski Teatr Muzyczny",
-     "aliasy": [
-      "Teatr Muzyczny w Lublinie",
-      "Teatr Muzyczny"
-     ],
-     "waga_startowa": 55
-    },
-    {
-     "nazwa": "Chatka Żaka",
-     "aliasy": [
-      "Centrum Kultury Chatka Żaka"
-     ],
-     "waga_startowa": 50
-    },
-    {
-     "nazwa": "Wojewódzka Biblioteka Publiczna im. Hieronima Łopacińskiego",
-     "aliasy": [
-      "Biblioteka Łopacińskiego"
-     ],
-     "waga_startowa": 25
-    }
-   ]
-  },
-  {
-   "etykieta": "Powiat",
-   "tresc": "Podaj powiat w województwie lubelskim.",
-   "status": "gotowe",
-   "zestawy": [
-    "Historia i ludzie"
-   ],
-   "odpowiedzi": [
-    {
-     "nazwa": "Powiat lubelski",
-     "aliasy": [
-      "lubelski"
-     ],
-     "waga_startowa": 150
-    },
-    {
-     "nazwa": "Powiat zamojski",
-     "aliasy": [
-      "zamojski"
-     ],
-     "waga_startowa": 90
-    },
-    {
-     "nazwa": "Powiat puławski",
-     "aliasy": [
-      "puławski"
+      "Teatr NN",
+      "Brama Grodzka",
+      "Brama Grodzka Teatr NN"
      ],
      "waga_startowa": 70
     },
     {
-     "nazwa": "Powiat bialski",
+     "nazwa": "Filharmonia Lubelska",
      "aliasy": [
-      "bialski"
+      "Filharmonia im. Henryka Wieniawskiego",
+      "Filharmonia"
      ],
-     "waga_startowa": 60
+     "waga_startowa": 68
     },
     {
-     "nazwa": "Powiat chełmski",
+     "nazwa": "Opera Lubelska",
      "aliasy": [
-      "chełmski"
+      "Teatr Muzyczny w Lublinie",
+      "Lubelski Teatr Muzyczny",
+      "Teatr Muzyczny"
      ],
-     "waga_startowa": 50
+     "waga_startowa": 41
     },
     {
-     "nazwa": "Powiat biłgorajski",
+     "nazwa": "Centrum Kultury w Lublinie",
      "aliasy": [
-      "biłgorajski"
+      "Centrum Kultury"
      ],
-     "waga_startowa": 45
+     "waga_startowa": 28
     },
     {
-     "nazwa": "Powiat kraśnicki",
+     "nazwa": "Teatr Andersena",
      "aliasy": [
-      "kraśnicki"
+      "Teatr im. Hansa Christiana Andersena",
+      "Teatr Lalki i Aktora"
+     ],
+     "waga_startowa": 11
+    },
+    {
+     "nazwa": "Akademickie Centrum Kultury Chatka Żaka",
+     "aliasy": [
+      "Chatka Żaka",
+      "ACK UMCS"
+     ],
+     "waga_startowa": 10
+    },
+    {
+     "nazwa": "Scena Plastyczna KUL",
+     "aliasy": [
+      "Scena Plastyczna"
+     ],
+     "waga_startowa": 6
+    },
+    {
+     "nazwa": "Teatr Gong 2",
+     "aliasy": [
+      "Gong 2"
+     ],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Teatr Provisorium",
+     "aliasy": [
+      "Provisorium"
+     ],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Teatr ITP",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Teatr Panopticum",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Teatr Enigmatic KUL",
+     "aliasy": [
+      "Teatr Enigmatic"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Teatr Grupa Chwilowa",
+     "aliasy": [
+      "Grupa Chwilowa"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Teatr Pantomimy w Lublinie",
+     "aliasy": [
+      "Teatr Pantomimy"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Teatr Scena 6",
+     "aliasy": [
+      "Scena 6"
+     ],
+     "waga_startowa": 1
+    }
+   ]
+  },
+  {
+   "etykieta": "Festiwal",
+   "tresc": "Podaj festiwal lub wydarzenie kulturalne z Lubelszczyzny.",
+   "status": "gotowe",
+   "zestawy": [
+    "Historia i kultura"
+   ],
+   "zrodlo": "Kategoria Wikipedii: festiwale w Lublinie, uzupełniona o festiwale regionu z własnymi artykułami (Kazimierz Dolny, Krasnystaw). Wagi: wyświetlenia artykułów.",
+   "odpowiedzi": [
+    {
+     "nazwa": "Chmielaki Krasnostawskie",
+     "aliasy": [
+      "Chmielaki"
+     ],
+     "waga_startowa": 500
+    },
+    {
+     "nazwa": "Festiwal Filmu i Sztuki Dwa Brzegi",
+     "aliasy": [
+      "Dwa Brzegi"
+     ],
+     "waga_startowa": 231
+    },
+    {
+     "nazwa": "Jarmark Jagielloński",
+     "aliasy": [],
+     "waga_startowa": 104
+    },
+    {
+     "nazwa": "Carnaval Sztukmistrzów",
+     "aliasy": [
+      "Carnaval",
+      "Karnawał Sztukmistrzów"
+     ],
+     "waga_startowa": 69
+    },
+    {
+     "nazwa": "Festiwal Kapel i Śpiewaków Ludowych",
+     "aliasy": [
+      "Festiwal Kapel"
+     ],
+     "waga_startowa": 63
+    },
+    {
+     "nazwa": "Mikołajki Folkowe",
+     "aliasy": [],
+     "waga_startowa": 51
+    },
+    {
+     "nazwa": "Noc Kultury",
+     "aliasy": [],
+     "waga_startowa": 37
+    },
+    {
+     "nazwa": "Wschód Kultury Inne Brzmienia",
+     "aliasy": [
+      "Inne Brzmienia",
+      "Inne Brzmienia Art'n'Music Festival"
+     ],
+     "waga_startowa": 26
+    },
+    {
+     "nazwa": "Konfrontacje Teatralne",
+     "aliasy": [
+      "Konfrontacje"
+     ],
+     "waga_startowa": 12
+    },
+    {
+     "nazwa": "Lubelski Festiwal Nauki",
+     "aliasy": [
+      "Festiwal Nauki"
+     ],
+     "waga_startowa": 11
+    },
+    {
+     "nazwa": "Open City",
+     "aliasy": [
+      "Festiwal Open City"
+     ],
+     "waga_startowa": 11
+    },
+    {
+     "nazwa": "Miasto Poezji",
+     "aliasy": [],
+     "waga_startowa": 9
+    },
+    {
+     "nazwa": "Zwierciadła",
+     "aliasy": [
+      "Festiwal Zwierciadła"
+     ],
+     "waga_startowa": 7
+    },
+    {
+     "nazwa": "Dni Lublina",
+     "aliasy": [],
+     "waga_startowa": 5
+    },
+    {
+     "nazwa": "Kontestacje",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Lubelskie Spotkania Teatrów Tańca",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Festiwal Kultury Alternatywnej ZdaErzenia",
+     "aliasy": [
+      "ZdaErzenia"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Rozstaje Europy",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Spotkania Folklorystyczne im. Ignacego Wachowiaka",
+     "aliasy": [
+      "Spotkania Folklorystyczne"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Urban Highline Festival",
+     "aliasy": [
+      "Highline"
+     ],
+     "waga_startowa": 1
+    }
+   ]
+  },
+  {
+   "etykieta": "Pomnik historii",
+   "tresc": "Podaj miejsce z Lubelszczyzny wpisane na listę Pomników Historii.",
+   "status": "gotowe",
+   "zestawy": [
+    "Historia i kultura"
+   ],
+   "zrodlo": "Lista Pomników Historii (rozporządzenia Prezydenta RP, Narodowy Instytut Dziedzictwa, za Wikipedią): 7 pozycji w województwie lubelskim. Wagi: wyświetlenia artykułów.",
+   "odpowiedzi": [
+    {
+     "nazwa": "Stare Miasto w Lublinie",
+     "aliasy": [
+      "Lublin",
+      "Stare Miasto",
+      "Lubelskie Stare Miasto"
+     ],
+     "waga_startowa": 500
+    },
+    {
+     "nazwa": "Pałac w Kozłówce",
+     "aliasy": [
+      "Kozłówka",
+      "Zespół pałacowo-parkowy w Kozłówce"
+     ],
+     "waga_startowa": 114
+    },
+    {
+     "nazwa": "Zamość",
+     "aliasy": [
+      "Stare Miasto w Zamościu",
+      "Zespół staromiejski Zamościa"
+     ],
+     "waga_startowa": 81
+    },
+    {
+     "nazwa": "Pałac Czartoryskich w Puławach",
+     "aliasy": [
+      "Puławy",
+      "Zespół pałacowo-parkowy w Puławach"
+     ],
+     "waga_startowa": 48
+    },
+    {
+     "nazwa": "Stadnina Koni Janów Podlaski",
+     "aliasy": [
+      "Janów Podlaski",
+      "Stadnina w Janowie Podlaskim",
+      "Wygoda"
+     ],
+     "waga_startowa": 19
+    },
+    {
+     "nazwa": "Kazimierz Dolny",
+     "aliasy": [
+      "Kazimierz"
+     ],
+     "waga_startowa": 16
+    },
+    {
+     "nazwa": "Monaster w Jabłecznej",
+     "aliasy": [
+      "Jabłeczna",
+      "Monaster św. Onufrego"
+     ],
+     "waga_startowa": 2
+    }
+   ]
+  },
+  {
+   "etykieta": "Firma",
+   "tresc": "Podaj firmę lub markę związaną z województwem lubelskim.",
+   "status": "gotowe",
+   "zestawy": [
+    "Historia i kultura"
+   ],
+   "zrodlo": "Kategoria Wikipedii: przedsiębiorstwa w województwie lubelskim (z podkategoriami miast i browarów), bez hoteli, elektrociepłowni i przewoźników miejskich, z najbardziej znanymi markami. Wagi: wyświetlenia artykułów.",
+   "odpowiedzi": [
+    {
+     "nazwa": "Żuk",
+     "aliasy": [
+      "FSC Żuk"
+     ],
+     "waga_startowa": 500
+    },
+    {
+     "nazwa": "Honker",
+     "aliasy": [
+      "Tarpan Honker"
+     ],
+     "waga_startowa": 355
+    },
+    {
+     "nazwa": "Fabryka Samochodów Ciężarowych",
+     "aliasy": [
+      "FSC Lublin",
+      "FSC"
+     ],
+     "waga_startowa": 145
+    },
+    {
+     "nazwa": "Lubelski Węgiel Bogdanka",
+     "aliasy": [
+      "Bogdanka",
+      "LW Bogdanka"
+     ],
+     "waga_startowa": 120
+    },
+    {
+     "nazwa": "Żołądkowa Gorzka",
+     "aliasy": [
+      "Żołądkowa",
+      "Polmos Lublin"
+     ],
+     "waga_startowa": 108
+    },
+    {
+     "nazwa": "Perła",
+     "aliasy": [
+      "Browary Lubelskie",
+      "Piwo Perła"
+     ],
+     "waga_startowa": 86
+    },
+    {
+     "nazwa": "Port Lotniczy Lublin",
+     "aliasy": [
+      "Lotnisko Lublin"
+     ],
+     "waga_startowa": 70
+    },
+    {
+     "nazwa": "PKP Linia Hutnicza Szerokotorowa",
+     "aliasy": [
+      "LHS",
+      "PKP LHS",
+      "Linia Hutnicza Szerokotorowa"
+     ],
+     "waga_startowa": 69
+    },
+    {
+     "nazwa": "Ursus",
+     "aliasy": [
+      "Ursus Lublin"
+     ],
+     "waga_startowa": 62
+    },
+    {
+     "nazwa": "Lubella",
+     "aliasy": [],
+     "waga_startowa": 47
+    },
+    {
+     "nazwa": "Herbapol Lublin",
+     "aliasy": [
+      "Herbapol"
      ],
      "waga_startowa": 40
     },
     {
-     "nazwa": "Powiat łukowski",
+     "nazwa": "Nałęczów Zdrój",
      "aliasy": [
-      "łukowski"
+      "Nałęczowianka"
      ],
-     "waga_startowa": 35
+     "waga_startowa": 38
     },
     {
-     "nazwa": "Powiat lubartowski",
+     "nazwa": "Black Red White",
      "aliasy": [
-      "lubartowski"
+      "BRW"
      ],
-     "waga_startowa": 30
+     "waga_startowa": 37
     },
     {
-     "nazwa": "Powiat świdnicki",
+     "nazwa": "Grupa Azoty Puławy",
      "aliasy": [
-      "świdnicki"
+      "Azoty Puławy",
+      "Zakłady Azotowe Puławy"
      ],
-     "waga_startowa": 30
+     "waga_startowa": 36
     },
     {
-     "nazwa": "Powiat hrubieszowski",
+     "nazwa": "PZL Świdnik",
      "aliasy": [
-      "hrubieszowski"
+      "Leonardo Świdnik",
+      "WSK Świdnik"
      ],
-     "waga_startowa": 25
+     "waga_startowa": 34
     },
     {
-     "nazwa": "Powiat krasnostawski",
-     "aliasy": [
-      "krasnostawski"
-     ],
-     "waga_startowa": 25
+     "nazwa": "DZT Tymińscy",
+     "aliasy": [],
+     "waga_startowa": 29
     },
     {
-     "nazwa": "Powiat łęczyński",
+     "nazwa": "Solidarność",
      "aliasy": [
-      "łęczyński"
+      "Cukiernia Solidarność",
+      "Śliwka Nałęczowska"
      ],
-     "waga_startowa": 25
+     "waga_startowa": 24
     },
     {
-     "nazwa": "Powiat tomaszowski",
-     "aliasy": [
-      "tomaszowski"
-     ],
-     "waga_startowa": 25
+     "nazwa": "Malma",
+     "aliasy": [],
+     "waga_startowa": 18
     },
     {
-     "nazwa": "Powiat radzyński",
+     "nazwa": "OSM Krasnystaw",
      "aliasy": [
-      "radzyński"
+      "Mleczarnia Krasnystaw"
      ],
-     "waga_startowa": 22
+     "waga_startowa": 16
     },
     {
-     "nazwa": "Powiat janowski",
+     "nazwa": "Podlaska Wytwórnia Samolotów",
      "aliasy": [
-      "janowski"
-     ],
-     "waga_startowa": 20
-    },
-    {
-     "nazwa": "Powiat włodawski",
-     "aliasy": [
-      "włodawski"
-     ],
-     "waga_startowa": 20
-    },
-    {
-     "nazwa": "Powiat opolski",
-     "aliasy": [
-      "opolski"
+      "PWS"
      ],
      "waga_startowa": 15
     },
     {
-     "nazwa": "Powiat rycki",
+     "nazwa": "Fabryka Łożysk Tocznych w Kraśniku",
      "aliasy": [
-      "rycki"
+      "FŁT Kraśnik",
+      "FŁT"
      ],
      "waga_startowa": 14
     },
     {
-     "nazwa": "Powiat parczewski",
+     "nazwa": "Ursus Bus",
+     "aliasy": [],
+     "waga_startowa": 14
+    },
+    {
+     "nazwa": "Getin Noble Bank",
      "aliasy": [
-      "parczewski"
+      "Getin"
      ],
-     "waga_startowa": 12
+     "waga_startowa": 11
+    },
+    {
+     "nazwa": "Aldik Nova",
+     "aliasy": [],
+     "waga_startowa": 10
+    },
+    {
+     "nazwa": "Browar Zwierzyniec",
+     "aliasy": [
+      "Browar w Zwierzyńcu"
+     ],
+     "waga_startowa": 10
+    },
+    {
+     "nazwa": "Unitra-Lubartów",
+     "aliasy": [],
+     "waga_startowa": 9
+    },
+    {
+     "nazwa": "Plage i Laśkiewicz",
+     "aliasy": [],
+     "waga_startowa": 8
+    },
+    {
+     "nazwa": "Cukrownia Lublin",
+     "aliasy": [],
+     "waga_startowa": 7
+    },
+    {
+     "nazwa": "Lubelska Wytwórnia Samolotów",
+     "aliasy": [
+      "LWS"
+     ],
+     "waga_startowa": 6
+    },
+    {
+     "nazwa": "Spomlek",
+     "aliasy": [],
+     "waga_startowa": 6
+    },
+    {
+     "nazwa": "Cukrownia Krasnystaw",
+     "aliasy": [],
+     "waga_startowa": 5
+    },
+    {
+     "nazwa": "Lubelskie Fabryki Wag",
+     "aliasy": [],
+     "waga_startowa": 5
+    },
+    {
+     "nazwa": "Predom EDA",
+     "aliasy": [
+      "EDA"
+     ],
+     "waga_startowa": 5
+    },
+    {
+     "nazwa": "Sipma",
+     "aliasy": [],
+     "waga_startowa": 5
+    },
+    {
+     "nazwa": "Zakłady Futrzarskie Kurów",
+     "aliasy": [],
+     "waga_startowa": 5
+    },
+    {
+     "nazwa": "Browar Jagiełło",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Lubelska Fabryka Maszyn Rolniczych",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Młyn Krauzego",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Żagiel",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Asseco Business Solutions",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "BP Tour",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Lubelskie Zakłady Tytoniowe",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Synthaverse",
+     "aliasy": [
+      "Biomed Lublin",
+      "Biomed"
+     ],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Biawena",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Browar Janów Lubelski",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Drukarnia Dako",
+     "aliasy": [
+      "Dako",
+      "Dako Lubartów"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Egen",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Mostostal Puławy",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "OSM Bychawa",
+     "aliasy": [
+      "Mleczarnia Bychawa"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "PROZAP",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Polymetal",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Protektor",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Spółdzielnia Pszczelarska APIS",
+     "aliasy": [
+      "APIS"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Targi Lublin",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Vitagenum",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Wikana",
+     "aliasy": [],
+     "waga_startowa": 1
     }
    ]
   },
@@ -1694,22 +3725,64 @@
    "zestawy": [
     "Region na co dzień"
    ],
+   "zrodlo": "Kategoria Wikipedii: kuchnia lubelska, uzupełniona o produkty z unijną ochroną nazwy (wiśnia nadwiślanka) i z Listy Produktów Tradycyjnych. Wagi: wyświetlenia artykułów.",
+   "usun": [
+    "Chmiel",
+    "Chmielak krasnostawski"
+   ],
    "odpowiedzi": [
+    {
+     "nazwa": "Szczypka",
+     "aliasy": [],
+     "waga_startowa": 500
+    },
+    {
+     "nazwa": "Forszmak",
+     "aliasy": [
+      "Forszmak lubelski"
+     ],
+     "waga_startowa": 483
+    },
     {
      "nazwa": "Cebularz",
      "aliasy": [
       "Cebularz lubelski",
       "Cebularze"
      ],
-     "waga_startowa": 440
+     "waga_startowa": 346
+    },
+    {
+     "nazwa": "Prażucha",
+     "aliasy": [
+      "Prażucha lubelska",
+      "Prażoki"
+     ],
+     "waga_startowa": 235
     },
     {
      "nazwa": "Pierogi biłgorajskie",
      "aliasy": [
-      "Pierogi z Biłgoraja",
-      "Pierogi z kaszą gryczaną"
+      "Pieróg biłgorajski",
+      "Pierogi z Biłgoraja"
      ],
-     "waga_startowa": 110
+     "waga_startowa": 173
+    },
+    {
+     "nazwa": "Pierogi ruskie",
+     "aliasy": [],
+     "waga_startowa": 92
+    },
+    {
+     "nazwa": "Kasza gryczana",
+     "aliasy": [
+      "Gryka"
+     ],
+     "waga_startowa": 61
+    },
+    {
+     "nazwa": "Radamer",
+     "aliasy": [],
+     "waga_startowa": 25
     },
     {
      "nazwa": "Kogutki kazimierskie",
@@ -1717,350 +3790,134 @@
       "Kogut kazimierski",
       "Koguty kazimierskie"
      ],
-     "waga_startowa": 90
+     "waga_startowa": 21
     },
     {
-     "nazwa": "Kasza gryczana",
-     "aliasy": [
-      "Gryka"
-     ],
-     "waga_startowa": 70
-    },
-    {
-     "nazwa": "Chmiel",
+     "nazwa": "Golasy",
      "aliasy": [],
-     "waga_startowa": 60
+     "waga_startowa": 6
     },
     {
-     "nazwa": "Chmielak krasnostawski",
+     "nazwa": "Gryczak janowski",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Szczodraki",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Kaszak",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Marchwiak z makiem",
      "aliasy": [
-      "Chmielak"
+      "Marchwiak"
      ],
-     "waga_startowa": 30
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Ser zamojski",
+     "aliasy": [],
+     "waga_startowa": 2
     },
     {
      "nazwa": "Wiśnia nadwiślanka",
      "aliasy": [
       "Nadwiślanka"
      ],
-     "waga_startowa": 12
-    }
-   ]
-  },
-  {
-   "etykieta": "Roślina",
-   "tresc": "Podaj roślinę lub drzewo typowe dla Roztocza albo Polesia.",
-   "status": "gotowe",
-   "zestawy": [
-    "Region na co dzień"
-   ],
-   "odpowiedzi": [
-    {
-     "nazwa": "Jodła",
-     "aliasy": [
-      "Jodła pospolita"
-     ],
-     "waga_startowa": 200
+     "waga_startowa": 2
     },
     {
-     "nazwa": "Buk",
-     "aliasy": [
-      "Buk zwyczajny"
-     ],
-     "waga_startowa": 190
-    },
-    {
-     "nazwa": "Sosna",
-     "aliasy": [
-      "Sosna zwyczajna"
-     ],
-     "waga_startowa": 150
-    },
-    {
-     "nazwa": "Dąb",
-     "aliasy": [
-      "Dąb szypułkowy"
-     ],
-     "waga_startowa": 90
-    },
-    {
-     "nazwa": "Olcha",
-     "aliasy": [
-      "Olsza",
-      "Olcha czarna"
-     ],
-     "waga_startowa": 80
-    },
-    {
-     "nazwa": "Żurawina błotna",
-     "aliasy": [
-      "Żurawina"
-     ],
-     "waga_startowa": 70
-    },
-    {
-     "nazwa": "Rosiczka okrągłolistna",
-     "aliasy": [
-      "Rosiczka"
-     ],
-     "waga_startowa": 60
-    },
-    {
-     "nazwa": "Trzcina",
-     "aliasy": [
-      "Trzcina pospolita"
-     ],
-     "waga_startowa": 55
-    },
-    {
-     "nazwa": "Torfowiec",
-     "aliasy": [
-      "Torfowce",
-      "Mech torfowiec"
-     ],
-     "waga_startowa": 50
-    },
-    {
-     "nazwa": "Storczyk",
-     "aliasy": [
-      "Storczyki"
-     ],
-     "waga_startowa": 40
-    },
-    {
-     "nazwa": "Wełnianka",
-     "aliasy": [
-      "Wełnianka pochwowata"
-     ],
-     "waga_startowa": 25
-    },
-    {
-     "nazwa": "Turzyca",
-     "aliasy": [
-      "Turzyce"
-     ],
-     "waga_startowa": 20
-    },
-    {
-     "nazwa": "Bagno zwyczajne",
-     "aliasy": [
-      "Bagno"
-     ],
-     "waga_startowa": 10
-    },
-    {
-     "nazwa": "Brzoza niska",
+     "nazwa": "Fajerczak",
      "aliasy": [],
-     "waga_startowa": 8
-    }
-   ]
-  },
-  {
-   "etykieta": "Jezioro",
-   "tresc": "Podaj jezioro lub zalew w województwie lubelskim.",
-   "status": "gotowe",
-   "zestawy": [
-    "Region na co dzień"
-   ],
-   "odpowiedzi": [
-    {
-     "nazwa": "Zalew Zemborzycki",
-     "aliasy": [
-      "Zemborzycki"
-     ],
-     "waga_startowa": 300
+     "waga_startowa": 1
     },
     {
-     "nazwa": "Jezioro Białe",
+     "nazwa": "Gryczaki",
      "aliasy": [
-      "Białe",
-      "Jezioro Białe Włodawskie"
+      "Gryczak"
      ],
-     "waga_startowa": 140
+     "waga_startowa": 1
     },
     {
-     "nazwa": "Jezioro Piaseczno",
+     "nazwa": "Pierogi z kaszy gryczanej i sera",
      "aliasy": [
-      "Piaseczno"
+      "Pierogi z kaszą",
+      "Pierogi z kaszą gryczaną",
+      "Pierogi z kaszą i serem"
      ],
-     "waga_startowa": 110
+     "waga_startowa": 1
     },
     {
-     "nazwa": "Jezioro Łukcze",
-     "aliasy": [
-      "Łukcze"
-     ],
-     "waga_startowa": 50
-    },
-    {
-     "nazwa": "Zbiornik Nielisz",
-     "aliasy": [
-      "Zalew Nielisz",
-      "Nielisz"
-     ],
-     "waga_startowa": 35
-    },
-    {
-     "nazwa": "Jezioro Czarne",
-     "aliasy": [
-      "Czarne Sosnowickie",
-      "Czarne"
-     ],
-     "waga_startowa": 20
-    },
-    {
-     "nazwa": "Jezioro Uściwierz",
-     "aliasy": [
-      "Uściwierz"
-     ],
-     "waga_startowa": 12
-    },
-    {
-     "nazwa": "Jezioro Rogóźno",
-     "aliasy": [
-      "Rogóźno"
-     ],
-     "waga_startowa": 10
-    },
-    {
-     "nazwa": "Jezioro Sumin",
-     "aliasy": [
-      "Sumin"
-     ],
-     "waga_startowa": 8
-    },
-    {
-     "nazwa": "Jezioro Wytyckie",
-     "aliasy": [
-      "Wytyckie"
-     ],
-     "waga_startowa": 6
-    },
-    {
-     "nazwa": "Jezioro Moszne",
-     "aliasy": [
-      "Moszne"
-     ],
-     "waga_startowa": 4
-    }
-   ]
-  },
-  {
-   "etykieta": "Roztocze",
-   "tresc": "Podaj miejscowość lub miejsce na Roztoczu.",
-   "status": "gotowe",
-   "zestawy": [
-    "Region na co dzień"
-   ],
-   "odpowiedzi": [
-    {
-     "nazwa": "Zwierzyniec",
+     "nazwa": "Szulaki",
      "aliasy": [],
-     "waga_startowa": 200
-    },
-    {
-     "nazwa": "Krasnobród",
-     "aliasy": [],
-     "waga_startowa": 150
-    },
-    {
-     "nazwa": "Szczebrzeszyn",
-     "aliasy": [],
-     "waga_startowa": 120
-    },
-    {
-     "nazwa": "Susiec",
-     "aliasy": [],
-     "waga_startowa": 40
-    },
-    {
-     "nazwa": "Tomaszów Lubelski",
-     "aliasy": [],
-     "waga_startowa": 30
-    },
-    {
-     "nazwa": "Florianka",
-     "aliasy": [],
-     "waga_startowa": 25
-    },
-    {
-     "nazwa": "Józefów",
-     "aliasy": [],
-     "waga_startowa": 25
-    },
-    {
-     "nazwa": "Biłgoraj",
-     "aliasy": [],
-     "waga_startowa": 20
-    },
-    {
-     "nazwa": "Szumy na Tanwi",
-     "aliasy": [
-      "Szumy"
-     ],
-     "waga_startowa": 18
-    },
-    {
-     "nazwa": "Obrocz",
-     "aliasy": [],
-     "waga_startowa": 8
+     "waga_startowa": 1
     }
    ]
   },
   {
    "etykieta": "Uprawa",
-   "tresc": "Podaj uprawę, z której słynie Lubelszczyzna.",
+   "tresc": "Podaj uprawę, której Lubelszczyzna daje co najmniej 10% krajowych zbiorów.",
    "status": "gotowe",
    "zestawy": [
     "Region na co dzień"
    ],
+   "zrodlo": "GUS, Bank Danych Lokalnych: udział województwa w krajowych zbiorach w 2025 r. (owoce, warzywa, zboża, rzepak, buraki, soja, len, tytoń) i w skupie chmielu. Wagi: udział i wyświetlenia artykułów.",
+   "dawniej": "Podaj uprawę, z której słynie Lubelszczyzna.",
    "odpowiedzi": [
-    {
-     "nazwa": "Jabłka",
-     "aliasy": [
-      "Jabłko",
-      "Jabłonie"
-     ],
-     "waga_startowa": 240
-    },
-    {
-     "nazwa": "Truskawki",
-     "aliasy": [
-      "Truskawka"
-     ],
-     "waga_startowa": 220
-    },
     {
      "nazwa": "Maliny",
      "aliasy": [
       "Malina"
      ],
-     "waga_startowa": 180
+     "waga_startowa": 500
     },
     {
      "nazwa": "Chmiel",
-     "aliasy": [],
-     "waga_startowa": 150
-    },
-    {
-     "nazwa": "Wiśnie",
      "aliasy": [
-      "Wiśnia"
+      "Chmiel zwyczajny"
      ],
-     "waga_startowa": 120
-    },
-    {
-     "nazwa": "Pszenica",
-     "aliasy": [],
-     "waga_startowa": 110
+     "waga_startowa": 340
     },
     {
      "nazwa": "Porzeczki",
      "aliasy": [
       "Porzeczka",
-      "Czarna porzeczka"
+      "Czarna porzeczka",
+      "Czerwona porzeczka"
      ],
-     "waga_startowa": 100
+     "waga_startowa": 213
+    },
+    {
+     "nazwa": "Tytoń",
+     "aliasy": [],
+     "waga_startowa": 125
+    },
+    {
+     "nazwa": "Warzywa gruntowe",
+     "aliasy": [
+      "Warzywa"
+     ],
+     "waga_startowa": 115
+    },
+    {
+     "nazwa": "Agrest",
+     "aliasy": [],
+     "waga_startowa": 103
+    },
+    {
+     "nazwa": "Len",
+     "aliasy": [],
+     "waga_startowa": 61
+    },
+    {
+     "nazwa": "Soja",
+     "aliasy": [],
+     "waga_startowa": 58
     },
     {
      "nazwa": "Buraki cukrowe",
@@ -2068,58 +3925,314 @@
       "Burak cukrowy",
       "Buraki"
      ],
-     "waga_startowa": 60
+     "waga_startowa": 49
     },
     {
-     "nazwa": "Tytoń",
+     "nazwa": "Truskawki",
+     "aliasy": [
+      "Truskawka"
+     ],
+     "waga_startowa": 46
+    },
+    {
+     "nazwa": "Rośliny strączkowe",
+     "aliasy": [
+      "Strączkowe",
+      "Fasola",
+      "Groch",
+      "Bób",
+      "Łubin"
+     ],
+     "waga_startowa": 27
+    },
+    {
+     "nazwa": "Aronia",
+     "aliasy": [
+      "Aronia czarnoowocowa"
+     ],
+     "waga_startowa": 26
+    },
+    {
+     "nazwa": "Borówki",
+     "aliasy": [
+      "Borówka",
+      "Borówka amerykańska"
+     ],
+     "waga_startowa": 16
+    },
+    {
+     "nazwa": "Śliwki",
+     "aliasy": [
+      "Śliwka"
+     ],
+     "waga_startowa": 15
+    },
+    {
+     "nazwa": "Jabłka",
+     "aliasy": [
+      "Jabłko",
+      "Jabłonie",
+      "Jabłoń"
+     ],
+     "waga_startowa": 14
+    },
+    {
+     "nazwa": "Rzepak",
      "aliasy": [],
-     "waga_startowa": 40
+     "waga_startowa": 14
+    },
+    {
+     "nazwa": "Wiśnie",
+     "aliasy": [
+      "Wiśnia"
+     ],
+     "waga_startowa": 12
+    },
+    {
+     "nazwa": "Pszenica",
+     "aliasy": [],
+     "waga_startowa": 10
+    },
+    {
+     "nazwa": "Owies",
+     "aliasy": [],
+     "waga_startowa": 9
+    },
+    {
+     "nazwa": "Czereśnie",
+     "aliasy": [
+      "Czereśnia"
+     ],
+     "waga_startowa": 7
     }
    ]
   },
   {
-   "etykieta": "Sport",
+   "etykieta": "Klub sportowy",
    "tresc": "Podaj klub sportowy z województwa lubelskiego.",
    "status": "gotowe",
    "zestawy": [
     "Region na co dzień"
    ],
+   "zrodlo": "Kategorie Wikipedii: kluby piłkarskie, siatkarskie, żużlowe i inne kluby sportowe w województwie lubelskim (także dawne). Wagi: wyświetlenia artykułów (dla klubów wielosekcyjnych zsumowane).",
    "odpowiedzi": [
+    {
+     "nazwa": "Bogdanka LUK Lublin",
+     "aliasy": [
+      "LUK Lublin",
+      "Bogdanka LUK",
+      "Luk"
+     ],
+     "waga_startowa": 500
+    },
     {
      "nazwa": "Motor Lublin",
      "aliasy": [
       "Motor"
      ],
-     "waga_startowa": 300
+     "waga_startowa": 311
     },
     {
      "nazwa": "Górnik Łęczna",
      "aliasy": [
       "Górnik"
      ],
-     "waga_startowa": 220
-    },
-    {
-     "nazwa": "Bogdanka LUK Lublin",
-     "aliasy": [
-      "LUK Lublin",
-      "Bogdanka LUK"
-     ],
-     "waga_startowa": 100
-    },
-    {
-     "nazwa": "Azoty Puławy",
-     "aliasy": [
-      "Azoty-Puławy"
-     ],
-     "waga_startowa": 90
+     "waga_startowa": 141
     },
     {
      "nazwa": "Avia Świdnik",
      "aliasy": [
       "Avia"
      ],
-     "waga_startowa": 80
+     "waga_startowa": 131
+    },
+    {
+     "nazwa": "ChKS Chełm",
+     "aliasy": [
+      "Podziemia Kredowe ChKS Chełm"
+     ],
+     "waga_startowa": 99
+    },
+    {
+     "nazwa": "Speedway Lublin",
+     "aliasy": [],
+     "waga_startowa": 84
+    },
+    {
+     "nazwa": "Hetman Zamość",
+     "aliasy": [
+      "Hetman"
+     ],
+     "waga_startowa": 56
+    },
+    {
+     "nazwa": "Lublinianka",
+     "aliasy": [
+      "KS Lublinianka"
+     ],
+     "waga_startowa": 49
+    },
+    {
+     "nazwa": "Chełmianka Chełm",
+     "aliasy": [
+      "Chełmianka"
+     ],
+     "waga_startowa": 46
+    },
+    {
+     "nazwa": "MKS Lublin",
+     "aliasy": [
+      "MKS FunFloor Lublin",
+      "MKS Perła Lublin"
+     ],
+     "waga_startowa": 34
+    },
+    {
+     "nazwa": "Wisła Puławy",
+     "aliasy": [],
+     "waga_startowa": 25
+    },
+    {
+     "nazwa": "Stal Kraśnik",
+     "aliasy": [],
+     "waga_startowa": 24
+    },
+    {
+     "nazwa": "Azoty Puławy",
+     "aliasy": [],
+     "waga_startowa": 20
+    },
+    {
+     "nazwa": "Podlasie Biała Podlaska",
+     "aliasy": [],
+     "waga_startowa": 16
+    },
+    {
+     "nazwa": "Łada Biłgoraj",
+     "aliasy": [
+      "Łada 1945 Biłgoraj"
+     ],
+     "waga_startowa": 16
+    },
+    {
+     "nazwa": "Orlęta Łuków",
+     "aliasy": [],
+     "waga_startowa": 14
+    },
+    {
+     "nazwa": "AZS UMCS Lublin",
+     "aliasy": [
+      "AZS UMCS",
+      "Polski Cukier AZS UMCS"
+     ],
+     "waga_startowa": 9
+    },
+    {
+     "nazwa": "Lewart Lubartów",
+     "aliasy": [
+      "Lewart"
+     ],
+     "waga_startowa": 9
+    },
+    {
+     "nazwa": "Tomasovia Tomaszów Lubelski",
+     "aliasy": [
+      "Tomasovia"
+     ],
+     "waga_startowa": 9
+    },
+    {
+     "nazwa": "KMŻ Lublin",
+     "aliasy": [],
+     "waga_startowa": 8
+    },
+    {
+     "nazwa": "Orlęta Radzyń Podlaski",
+     "aliasy": [
+      "Orlęta Radzyń"
+     ],
+     "waga_startowa": 7
+    },
+    {
+     "nazwa": "TŻ Lublin",
+     "aliasy": [],
+     "waga_startowa": 7
+    },
+    {
+     "nazwa": "Unia Hrubieszów",
+     "aliasy": [],
+     "waga_startowa": 7
+    },
+    {
+     "nazwa": "Start Krasnystaw",
+     "aliasy": [],
+     "waga_startowa": 6
+    },
+    {
+     "nazwa": "WKS Lublin",
+     "aliasy": [],
+     "waga_startowa": 6
+    },
+    {
+     "nazwa": "Sygnał Lublin",
+     "aliasy": [],
+     "waga_startowa": 5
+    },
+    {
+     "nazwa": "Świdniczanka Świdnik",
+     "aliasy": [
+      "Świdniczanka"
+     ],
+     "waga_startowa": 5
+    },
+    {
+     "nazwa": "Czarni Dęblin",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "LKŻ Lublin",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Orlęta Dęblin",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Stal Poniatowa",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Włodawianka Włodawa",
+     "aliasy": [
+      "Włodawianka"
+     ],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Budowlani Lublin",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Gwardia Lublin",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Huragan Międzyrzec Podlaski",
+     "aliasy": [
+      "Huragan Międzyrzec"
+     ],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "LPŻ Lublin",
+     "aliasy": [],
+     "waga_startowa": 3
     },
     {
      "nazwa": "Start Lublin",
@@ -2127,202 +4240,1386 @@
       "Pszczółka Start Lublin",
       "Pszczółka Start"
      ],
-     "waga_startowa": 60
+     "waga_startowa": 3
     },
     {
-     "nazwa": "Lublinianka",
+     "nazwa": "Wieniawa Lublin",
      "aliasy": [],
-     "waga_startowa": 50
+     "waga_startowa": 3
     },
     {
-     "nazwa": "Hetman Zamość",
-     "aliasy": [
-      "Hetman"
-     ],
-     "waga_startowa": 40
-    },
-    {
-     "nazwa": "Chełmianka Chełm",
-     "aliasy": [
-      "Chełmianka"
-     ],
-     "waga_startowa": 35
-    },
-    {
-     "nazwa": "Wisła Puławy",
+     "nazwa": "AZS Lublin",
      "aliasy": [],
-     "waga_startowa": 30
+     "waga_startowa": 2
     },
     {
-     "nazwa": "Stal Kraśnik",
+     "nazwa": "Cisy Nałęczów",
      "aliasy": [],
-     "waga_startowa": 15
+     "waga_startowa": 2
     },
     {
-     "nazwa": "AZS UMCS Lublin",
-     "aliasy": [
-      "AZS UMCS"
-     ],
-     "waga_startowa": 15
-    },
-    {
-     "nazwa": "Lewart Lubartów",
-     "aliasy": [
-      "Lewart"
-     ],
-     "waga_startowa": 12
-    },
-    {
-     "nazwa": "Orlęta Radzyń Podlaski",
-     "aliasy": [
-      "Orlęta Radzyń",
-      "Orlęta"
-     ],
-     "waga_startowa": 10
-    },
-    {
-     "nazwa": "Unia Hrubieszów",
+     "nazwa": "HKS Lublin",
      "aliasy": [],
-     "waga_startowa": 6
+     "waga_startowa": 2
     },
     {
-     "nazwa": "Tomasovia Tomaszów Lubelski",
+     "nazwa": "Hakoah Lublin",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Hapoel Lublin",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "LWS Lublin",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Makkabi Lublin",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Ogniwo Lublin",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Ruch Izbica",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Szóstka Biłgoraj",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Jardenia Lublin",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Jutrznia Lublin",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Lot Biała Podlaska",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Rapid Lublin",
      "aliasy": [
-      "Tomasovia"
+      "KP Rapid Lublin"
      ],
-     "waga_startowa": 5
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Sokół Lublin",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Strzelec Lublin",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Strzelec Łuków",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Sztern Lublin",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "WKS 34 pp Biała Podlaska",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "WKS 47 pp Biała Podlaska",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "ŻAKS Lublin",
+     "aliasy": [],
+     "waga_startowa": 1
     }
    ]
   },
   {
-   "etykieta": "Festiwal",
-   "tresc": "Podaj festiwal lub wydarzenie kulturalne z Lubelszczyzny.",
+   "etykieta": "Rezerwat",
+   "tresc": "Podaj rezerwat przyrody w województwie lubelskim.",
    "status": "gotowe",
    "zestawy": [
     "Region na co dzień"
    ],
+   "zrodlo": "Kategoria Wikipedii: rezerwaty przyrody w województwie lubelskim (bez obszarów ochrony ścisłej parków narodowych). Wagi: wyświetlenia artykułów.",
    "odpowiedzi": [
     {
-     "nazwa": "Noc Kultury",
+     "nazwa": "Rezerwat Nad Tanwią",
      "aliasy": [],
-     "waga_startowa": 230
+     "waga_startowa": 500
     },
     {
-     "nazwa": "Jarmark Jagielloński",
+     "nazwa": "Rezerwat Jata",
      "aliasy": [],
-     "waga_startowa": 230
+     "waga_startowa": 155
     },
     {
-     "nazwa": "Carnaval Sztukmistrzów",
-     "aliasy": [
-      "Carnaval"
-     ],
-     "waga_startowa": 160
-    },
-    {
-     "nazwa": "Festiwal Filmu i Sztuki Dwa Brzegi",
-     "aliasy": [
-      "Dwa Brzegi"
-     ],
-     "waga_startowa": 70
-    },
-    {
-     "nazwa": "Festiwal Kapel i Śpiewaków Ludowych",
-     "aliasy": [
-      "Festiwal Kapel"
-     ],
-     "waga_startowa": 60
-    },
-    {
-     "nazwa": "Mikołajki Folkowe",
+     "nazwa": "Rezerwat Wisła pod Zawichostem",
      "aliasy": [],
-     "waga_startowa": 55
+     "waga_startowa": 43
     },
     {
-     "nazwa": "Konfrontacje Teatralne",
-     "aliasy": [
-      "Konfrontacje"
-     ],
-     "waga_startowa": 50
+     "nazwa": "Rezerwat Czartowe Pole",
+     "aliasy": [],
+     "waga_startowa": 42
     },
     {
-     "nazwa": "Wschód Kultury Inne Brzmienia",
-     "aliasy": [
-      "Inne Brzmienia"
-     ],
-     "waga_startowa": 40
+     "nazwa": "Rezerwat Stasin",
+     "aliasy": [],
+     "waga_startowa": 41
     },
     {
-     "nazwa": "Lubelski Festiwal Nauki",
-     "aliasy": [
-      "Festiwal Nauki"
-     ],
+     "nazwa": "Rezerwat Żółwiowe Błota",
+     "aliasy": [],
+     "waga_startowa": 33
+    },
+    {
+     "nazwa": "Rezerwat Szwajcaria Podlaska",
+     "aliasy": [],
      "waga_startowa": 20
+    },
+    {
+     "nazwa": "Rezerwat Imielty Ług",
+     "aliasy": [],
+     "waga_startowa": 19
+    },
+    {
+     "nazwa": "Rezerwat Krowia Wyspa",
+     "aliasy": [],
+     "waga_startowa": 19
+    },
+    {
+     "nazwa": "Rezerwat Piskory",
+     "aliasy": [],
+     "waga_startowa": 14
+    },
+    {
+     "nazwa": "Rezerwat Piekiełko koło Tomaszowa Lubelskiego",
+     "aliasy": [],
+     "waga_startowa": 13
+    },
+    {
+     "nazwa": "Rezerwat Jezioro Obradowskie",
+     "aliasy": [],
+     "waga_startowa": 11
+    },
+    {
+     "nazwa": "Rezerwat Kozie Góry",
+     "aliasy": [],
+     "waga_startowa": 11
+    },
+    {
+     "nazwa": "Rezerwat Kra Jurajska",
+     "aliasy": [],
+     "waga_startowa": 11
+    },
+    {
+     "nazwa": "Rezerwat Liski",
+     "aliasy": [],
+     "waga_startowa": 11
+    },
+    {
+     "nazwa": "Rezerwat Skarpa Dobrska",
+     "aliasy": [],
+     "waga_startowa": 11
+    },
+    {
+     "nazwa": "Rezerwat Stawska Góra",
+     "aliasy": [],
+     "waga_startowa": 10
+    },
+    {
+     "nazwa": "Rezerwat Czarny Las",
+     "aliasy": [],
+     "waga_startowa": 9
+    },
+    {
+     "nazwa": "Rezerwat Broczówka",
+     "aliasy": [],
+     "waga_startowa": 8
+    },
+    {
+     "nazwa": "Rezerwat Głęboka Dolina",
+     "aliasy": [],
+     "waga_startowa": 8
+    },
+    {
+     "nazwa": "Rezerwat Hubale",
+     "aliasy": [],
+     "waga_startowa": 8
+    },
+    {
+     "nazwa": "Rezerwat Jezioro Orchowe",
+     "aliasy": [],
+     "waga_startowa": 8
+    },
+    {
+     "nazwa": "Rezerwat Obary",
+     "aliasy": [],
+     "waga_startowa": 8
+    },
+    {
+     "nazwa": "Rezerwat Podzamcze",
+     "aliasy": [],
+     "waga_startowa": 8
+    },
+    {
+     "nazwa": "Rezerwat Bagno Serebryskie",
+     "aliasy": [],
+     "waga_startowa": 7
+    },
+    {
+     "nazwa": "Rezerwat Las Królewski",
+     "aliasy": [],
+     "waga_startowa": 7
+    },
+    {
+     "nazwa": "Rezerwat Lasy Janowskie",
+     "aliasy": [],
+     "waga_startowa": 7
+    },
+    {
+     "nazwa": "Rezerwat Święty Roch",
+     "aliasy": [],
+     "waga_startowa": 7
+    },
+    {
+     "nazwa": "Rezerwat Kacze Błota",
+     "aliasy": [],
+     "waga_startowa": 6
+    },
+    {
+     "nazwa": "Rezerwat Suśle Wzgórza",
+     "aliasy": [],
+     "waga_startowa": 6
+    },
+    {
+     "nazwa": "Rezerwat Topór",
+     "aliasy": [],
+     "waga_startowa": 6
+    },
+    {
+     "nazwa": "Rezerwat Wodny Dół",
+     "aliasy": [],
+     "waga_startowa": 6
+    },
+    {
+     "nazwa": "Rezerwat Bachus",
+     "aliasy": [],
+     "waga_startowa": 5
+    },
+    {
+     "nazwa": "Rezerwat Kurhany-Namule",
+     "aliasy": [],
+     "waga_startowa": 5
+    },
+    {
+     "nazwa": "Rezerwat Las Ochoża",
+     "aliasy": [],
+     "waga_startowa": 5
+    },
+    {
+     "nazwa": "Rezerwat Mięćmierz",
+     "aliasy": [],
+     "waga_startowa": 5
+    },
+    {
+     "nazwa": "Rezerwat Szum",
+     "aliasy": [],
+     "waga_startowa": 5
+    },
+    {
+     "nazwa": "Rezerwat Brzeźno",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Rezerwat Chmiel",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Rezerwat Doły Szczeckie",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Rezerwat Jezioro Brzeziczno",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Rezerwat Kulak",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Rezerwat Skarpa Dobużańska",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Rezerwat Stary Las",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Rezerwat Warzewo",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Rezerwat Wielkie Bagno",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Rezerwat Łęg na Kępie w Puławach",
+     "aliasy": [],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Rezerwat Brudzieniec",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Rezerwat Chmielinne",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Rezerwat Czapliniec koło Gołębia",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Rezerwat Kania",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Rezerwat Roskosz",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Rezerwat Sugry",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Rezerwat Torfowisko Sobowice",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Rezerwat Torfowisko przy Jeziorze Czarnym",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Rezerwat Trzy Jeziora",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Rezerwat Wolwinów",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Rezerwat Wygon Grabowiecki",
+     "aliasy": [],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Rezerwat Czapliniec w Uroczysku Feliksówka",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Rezerwat Debry",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Rezerwat Dobryń",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Rezerwat Gliniska",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Rezerwat Jalinka",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Rezerwat Jezioro Łukietek",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Rezerwat Jezioro Świerszczów",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Rezerwat Królowa Droga",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Rezerwat Las Lipowy w Uroczysku Bukowiec",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Rezerwat Lasy Parczewskie",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Rezerwat Machnowska Góra",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Rezerwat Marynopole",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Rezerwat Natalin",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Rezerwat Omelno",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Rezerwat Sosnowiec",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Rezerwat Szklarnia",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Rezerwat Zakrzów",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Rezerwat Zarośle",
+     "aliasy": [],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Rezerwat Czapli Stóg",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Rezerwat Kahiża",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Rezerwat Księżostany",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Rezerwat Kąty",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Rezerwat Las Wagramski",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Rezerwat Magazyn",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Rezerwat Małoziemce",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Rezerwat Nowiny",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Rezerwat Olszanka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Rezerwat Popówka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Rezerwat Przecinka",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Rezerwat Rogów",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Rezerwat Serniawy",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Rezerwat Siedliszcze",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Rezerwat Skrzypny Ostrów",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Rezerwat Starodrzew Sosnowy",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Rezerwat Wieprzec",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Rezerwat Wierzchowiska",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Rezerwat Łabunie",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Rezerwat Łęg Dębowy koło Janowa Podlaskiego",
+     "aliasy": [],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Rezerwat Żmudź",
+     "aliasy": [],
+     "waga_startowa": 1
     }
    ]
   },
   {
-   "etykieta": "Małe miasto",
-   "tresc": "Podaj miasto w województwie lubelskim, które ma mniej niż 10 000 mieszkańców.",
-   "status": "ankieta",
-   "zestawy": [],
-   "odpowiedzi": []
+   "etykieta": "Dziki ssak",
+   "tresc": "Podaj dzikiego ssaka żyjącego na Lubelszczyźnie.",
+   "status": "gotowe",
+   "zestawy": [
+    "Region na co dzień"
+   ],
+   "zrodlo": "Wikipedia: Ssaki Polski (lista gatunków dziko żyjących), bez gatunków morskich, wysokogórskich i niewystępujących w regionie; gatunki bliskie połączone w odpowiedzi takie, jakie wpisują gracze. Wagi: wyświetlenia artykułów.",
+   "odpowiedzi": [
+    {
+     "nazwa": "Wilk",
+     "aliasy": [
+      "Wilk szary"
+     ],
+     "waga_startowa": 500
+    },
+    {
+     "nazwa": "Wiewiórka",
+     "aliasy": [
+      "Wiewiórka pospolita",
+      "Wiewiórka ruda"
+     ],
+     "waga_startowa": 350
+    },
+    {
+     "nazwa": "Dzik",
+     "aliasy": [
+      "Dzik euroazjatycki"
+     ],
+     "waga_startowa": 324
+    },
+    {
+     "nazwa": "Łoś",
+     "aliasy": [
+      "Łoś euroazjatycki"
+     ],
+     "waga_startowa": 211
+    },
+    {
+     "nazwa": "Kuna",
+     "aliasy": [
+      "Kuna leśna",
+      "Kuna domowa",
+      "Kuna kamionka"
+     ],
+     "waga_startowa": 149
+    },
+    {
+     "nazwa": "Daniel",
+     "aliasy": [
+      "Daniel zwyczajny"
+     ],
+     "waga_startowa": 126
+    },
+    {
+     "nazwa": "Mysz",
+     "aliasy": [
+      "Mysz domowa",
+      "Mysz polna",
+      "Mysz leśna",
+      "Mysz zaroślowa",
+      "Mysz wschodnia"
+     ],
+     "waga_startowa": 119
+    },
+    {
+     "nazwa": "Jeleń",
+     "aliasy": [
+      "Jeleń szlachetny",
+      "Jeleń europejski"
+     ],
+     "waga_startowa": 101
+    },
+    {
+     "nazwa": "Chomik europejski",
+     "aliasy": [
+      "Chomik"
+     ],
+     "waga_startowa": 97
+    },
+    {
+     "nazwa": "Lis",
+     "aliasy": [
+      "Lis rudy"
+     ],
+     "waga_startowa": 92
+    },
+    {
+     "nazwa": "Nietoperz",
+     "aliasy": [
+      "Nietoperze"
+     ],
+     "waga_startowa": 88
+    },
+    {
+     "nazwa": "Ryś",
+     "aliasy": [
+      "Ryś euroazjatycki"
+     ],
+     "waga_startowa": 86
+    },
+    {
+     "nazwa": "Łasica",
+     "aliasy": [
+      "Łasica pospolita"
+     ],
+     "waga_startowa": 73
+    },
+    {
+     "nazwa": "Borsuk",
+     "aliasy": [
+      "Borsuk europejski"
+     ],
+     "waga_startowa": 69
+    },
+    {
+     "nazwa": "Szczur",
+     "aliasy": [
+      "Szczur wędrowny",
+      "Szczur śniady"
+     ],
+     "waga_startowa": 66
+    },
+    {
+     "nazwa": "Popielica",
+     "aliasy": [
+      "Popielica szara"
+     ],
+     "waga_startowa": 60
+    },
+    {
+     "nazwa": "Bóbr",
+     "aliasy": [
+      "Bóbr europejski"
+     ],
+     "waga_startowa": 48
+    },
+    {
+     "nazwa": "Szakal złocisty",
+     "aliasy": [
+      "Szakal"
+     ],
+     "waga_startowa": 45
+    },
+    {
+     "nazwa": "Tchórz",
+     "aliasy": [
+      "Tchórz zwyczajny",
+      "Tchórz stepowy"
+     ],
+     "waga_startowa": 40
+    },
+    {
+     "nazwa": "Kret",
+     "aliasy": [
+      "Kret europejski"
+     ],
+     "waga_startowa": 38
+    },
+    {
+     "nazwa": "Gronostaj",
+     "aliasy": [],
+     "waga_startowa": 36
+    },
+    {
+     "nazwa": "Sarna",
+     "aliasy": [
+      "Sarna europejska"
+     ],
+     "waga_startowa": 29
+    },
+    {
+     "nazwa": "Jeż",
+     "aliasy": [
+      "Jeż wschodni",
+      "Jeż zachodni",
+      "Jeż europejski"
+     ],
+     "waga_startowa": 25
+    },
+    {
+     "nazwa": "Niedźwiedź",
+     "aliasy": [
+      "Niedźwiedź brunatny"
+     ],
+     "waga_startowa": 24
+    },
+    {
+     "nazwa": "Wydra",
+     "aliasy": [
+      "Wydra europejska"
+     ],
+     "waga_startowa": 24
+    },
+    {
+     "nazwa": "Jenot",
+     "aliasy": [
+      "Jenot azjatycki"
+     ],
+     "waga_startowa": 18
+    },
+    {
+     "nazwa": "Norka amerykańska",
+     "aliasy": [
+      "Norka"
+     ],
+     "waga_startowa": 13
+    },
+    {
+     "nazwa": "Ryjówka",
+     "aliasy": [
+      "Ryjówka aksamitna",
+      "Ryjówka malutka"
+     ],
+     "waga_startowa": 13
+    },
+    {
+     "nazwa": "Karczownik",
+     "aliasy": [
+      "Karczownik ziemnowodny",
+      "Szczur wodny"
+     ],
+     "waga_startowa": 12
+    },
+    {
+     "nazwa": "Orzesznica",
+     "aliasy": [
+      "Orzesznica leszczynowa"
+     ],
+     "waga_startowa": 10
+    },
+    {
+     "nazwa": "Zając",
+     "aliasy": [
+      "Zając szarak",
+      "Szarak"
+     ],
+     "waga_startowa": 10
+    },
+    {
+     "nazwa": "Piżmak",
+     "aliasy": [
+      "Piżmak amerykański"
+     ],
+     "waga_startowa": 5
+    },
+    {
+     "nazwa": "Rzęsorek",
+     "aliasy": [
+      "Rzęsorek rzeczek",
+      "Rzęsorek mniejszy"
+     ],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Koszatka",
+     "aliasy": [
+      "Koszatka leśna"
+     ],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Mroczek",
+     "aliasy": [
+      "Mroczek późny",
+      "Mroczek posrebrzany",
+      "Mroczek pozłocisty"
+     ],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Nocek",
+     "aliasy": [
+      "Nocek duży",
+      "Nocek rudy",
+      "Nocek Natterera",
+      "Nocek łydkowłosy",
+      "Nocek wąsatek",
+      "Nocek Brandta"
+     ],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Suseł perełkowany",
+     "aliasy": [
+      "Suseł",
+      "Suseł perełkowy"
+     ],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Badylarka",
+     "aliasy": [
+      "Badylarka pospolita"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Borowiec",
+     "aliasy": [
+      "Borowiec wielki",
+      "Borowiaczek"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Gacek",
+     "aliasy": [
+      "Gacek brunatny",
+      "Gacek szary",
+      "Gacek wielkouch"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Karlik",
+     "aliasy": [
+      "Karlik malutki",
+      "Karlik większy",
+      "Karlik drobny"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Mopek",
+     "aliasy": [
+      "Mopek zachodni"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Nornica ruda",
+     "aliasy": [
+      "Nornica"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Nornik",
+     "aliasy": [
+      "Nornik zwyczajny",
+      "Nornik północny",
+      "Nornik polny",
+      "Nornik bury",
+      "Nornik podziemny"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Smużka",
+     "aliasy": [
+      "Smużka leśna",
+      "Smużka stepowa"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Zębiełek",
+     "aliasy": [
+      "Zębiełek karliczek",
+      "Zębiełek białawy"
+     ],
+     "waga_startowa": 1
+    }
+   ]
+  },
+  {
+   "etykieta": "Drzewo",
+   "tresc": "Podaj gatunek drzewa rosnący w lasach Lubelszczyzny.",
+   "status": "gotowe",
+   "zestawy": [
+    "Region na co dzień"
+   ],
+   "zrodlo": "GUS, Bank Danych Lokalnych: lasy według składu gatunkowego drzewostanów, województwo lubelskie, 2025 r. Wagi: udział gatunku w lasach i wyświetlenia artykułów.",
+   "odpowiedzi": [
+    {
+     "nazwa": "Sosna",
+     "aliasy": [
+      "Sosna zwyczajna"
+     ],
+     "waga_startowa": 500
+    },
+    {
+     "nazwa": "Dąb",
+     "aliasy": [
+      "Dąb szypułkowy",
+      "Dąb bezszypułkowy",
+      "Dąb czerwony"
+     ],
+     "waga_startowa": 247
+    },
+    {
+     "nazwa": "Brzoza",
+     "aliasy": [
+      "Brzoza brodawkowata",
+      "Brzoza omszona"
+     ],
+     "waga_startowa": 76
+    },
+    {
+     "nazwa": "Grab",
+     "aliasy": [
+      "Grab pospolity"
+     ],
+     "waga_startowa": 49
+    },
+    {
+     "nazwa": "Buk",
+     "aliasy": [
+      "Buk zwyczajny"
+     ],
+     "waga_startowa": 48
+    },
+    {
+     "nazwa": "Olcha",
+     "aliasy": [
+      "Olsza",
+      "Olcha czarna",
+      "Olsza czarna"
+     ],
+     "waga_startowa": 46
+    },
+    {
+     "nazwa": "Osika",
+     "aliasy": [
+      "Topola osika"
+     ],
+     "waga_startowa": 27
+    },
+    {
+     "nazwa": "Świerk",
+     "aliasy": [
+      "Świerk pospolity"
+     ],
+     "waga_startowa": 8
+    },
+    {
+     "nazwa": "Jodła",
+     "aliasy": [
+      "Jodła pospolita"
+     ],
+     "waga_startowa": 7
+    },
+    {
+     "nazwa": "Jarząb pospolity",
+     "aliasy": [
+      "Jarzębina",
+      "Jarząb"
+     ],
+     "waga_startowa": 5
+    },
+    {
+     "nazwa": "Klon",
+     "aliasy": [
+      "Klon zwyczajny"
+     ],
+     "waga_startowa": 5
+    },
+    {
+     "nazwa": "Robinia akacjowa",
+     "aliasy": [
+      "Akacja",
+      "Robinia"
+     ],
+     "waga_startowa": 5
+    },
+    {
+     "nazwa": "Jawor",
+     "aliasy": [
+      "Klon jawor"
+     ],
+     "waga_startowa": 4
+    },
+    {
+     "nazwa": "Cis",
+     "aliasy": [
+      "Cis pospolity"
+     ],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Jesion",
+     "aliasy": [
+      "Jesion wyniosły"
+     ],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Lipa",
+     "aliasy": [
+      "Lipa drobnolistna",
+      "Lipa szerokolistna"
+     ],
+     "waga_startowa": 3
+    },
+    {
+     "nazwa": "Czereśnia ptasia",
+     "aliasy": [
+      "Czereśnia",
+      "Trześnia",
+      "Wiśnia ptasia"
+     ],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Daglezja",
+     "aliasy": [
+      "Daglezja zielona"
+     ],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Jałowiec",
+     "aliasy": [
+      "Jałowiec pospolity"
+     ],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Wierzba",
+     "aliasy": [
+      "Wierzba biała"
+     ],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Grusza",
+     "aliasy": [
+      "Grusza pospolita",
+      "Dzika grusza"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Modrzew",
+     "aliasy": [
+      "Modrzew europejski",
+      "Modrzew polski"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Sosna wejmutka",
+     "aliasy": [
+      "Wejmutka"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Topola",
+     "aliasy": [
+      "Topola czarna",
+      "Topola biała"
+     ],
+     "waga_startowa": 1
+    },
+    {
+     "nazwa": "Wiąz",
+     "aliasy": [
+      "Wiąz pospolity",
+      "Wiąz szypułkowy"
+     ],
+     "waga_startowa": 1
+    }
+   ]
+  },
+  {
+   "etykieta": "Przejście graniczne",
+   "tresc": "Podaj przejście graniczne w województwie lubelskim (miejscowość po polskiej stronie).",
+   "status": "gotowe",
+   "zestawy": [
+    "Region na co dzień"
+   ],
+   "zrodlo": "Wikipedia: polskie przejścia graniczne z Ukrainą i z Białorusią (drogowe, kolejowe i rzeczne) leżące w województwie lubelskim. Wagi: wyświetlenia artykułów.",
+   "odpowiedzi": [
+    {
+     "nazwa": "Terespol",
+     "aliasy": [
+      "Terespol-Brześć",
+      "Brześć"
+     ],
+     "waga_startowa": 500
+    },
+    {
+     "nazwa": "Dorohusk",
+     "aliasy": [
+      "Dorohusk-Jagodzin",
+      "Jagodzin"
+     ],
+     "waga_startowa": 427
+    },
+    {
+     "nazwa": "Hrebenne",
+     "aliasy": [
+      "Hrebenne-Rawa Ruska",
+      "Rawa Ruska"
+     ],
+     "waga_startowa": 123
+    },
+    {
+     "nazwa": "Kukuryki",
+     "aliasy": [
+      "Kukuryki-Kozłowiczy",
+      "Kukuryki – Kozłowicze",
+      "Koroszczyn"
+     ],
+     "waga_startowa": 55
+    },
+    {
+     "nazwa": "Zosin",
+     "aliasy": [
+      "Zosin-Uściług",
+      "Uściług"
+     ],
+     "waga_startowa": 52
+    },
+    {
+     "nazwa": "Hrubieszów",
+     "aliasy": [
+      "Hrubieszów-Włodzimierz",
+      "Hrubieszów – Włodzimierz Wołyński",
+      "Włodzimierz Wołyński"
+     ],
+     "waga_startowa": 48
+    },
+    {
+     "nazwa": "Dołhobyczów",
+     "aliasy": [
+      "Dołhobyczów-Uhrynów",
+      "Uhrynów"
+     ],
+     "waga_startowa": 38
+    },
+    {
+     "nazwa": "Sławatycze",
+     "aliasy": [
+      "Sławatycze-Domaczewo",
+      "Domaczewo"
+     ],
+     "waga_startowa": 6
+    },
+    {
+     "nazwa": "Werchrata",
+     "aliasy": [
+      "Werchrata-Rawa Ruska"
+     ],
+     "waga_startowa": 2
+    },
+    {
+     "nazwa": "Zbereże",
+     "aliasy": [
+      "Zbereże-Adamczuki",
+      "Adamczuki"
+     ],
+     "waga_startowa": 1
+    }
+   ]
   },
   {
    "etykieta": "Gmina wiejska",
    "tresc": "Podaj gminę wiejską z województwa lubelskiego.",
    "status": "ankieta",
-   "zestawy": [],
-   "odpowiedzi": []
+   "zestawy": []
   },
   {
    "etykieta": "Osiedle",
    "tresc": "Podaj osiedle lub dzielnicę Lublina.",
    "status": "ankieta",
-   "zestawy": [],
-   "odpowiedzi": []
+   "zestawy": []
   },
   {
    "etykieta": "Ulica",
    "tresc": "Podaj ulicę w Lublinie.",
    "status": "ankieta",
-   "zestawy": [],
-   "odpowiedzi": []
+   "zestawy": []
   },
   {
    "etykieta": "Weekend",
    "tresc": "Podaj miejsce w województwie lubelskim, do którego warto pojechać na weekend.",
    "status": "ankieta",
-   "zestawy": [],
-   "odpowiedzi": []
+   "zestawy": []
   },
   {
    "etykieta": "Muzyka",
    "tresc": "Podaj wykonawcę lub zespół muzyczny związany z Lubelszczyzną.",
    "status": "ankieta",
-   "zestawy": [],
-   "odpowiedzi": []
+   "zestawy": []
   },
   {
    "etykieta": "Pisarz",
    "tresc": "Podaj pisarza lub poetę związanego z Lubelszczyzną.",
    "status": "ankieta",
-   "zestawy": [],
-   "odpowiedzi": []
+   "zestawy": []
   },
   {
    "etykieta": "Szlak",
    "tresc": "Podaj szlak, trasę lub ścieżkę turystyczną w województwie lubelskim.",
    "status": "ankieta",
-   "zestawy": [],
-   "odpowiedzi": []
+   "zestawy": []
   },
   {
    "etykieta": "Lokalny produkt",
    "tresc": "Podaj lokalną markę żywności z Lubelszczyzny.",
    "status": "ankieta",
+   "zestawy": []
+  },
+  {
+   "etykieta": "Miejscowość",
+   "tresc": "Podaj miejscowość w województwie lubelskim (miasto lub wieś).",
+   "status": "archiwum",
    "zestawy": [],
-   "odpowiedzi": []
+   "tylko_istniejace": true
+  },
+  {
+   "etykieta": "Zwierzę",
+   "tresc": "Podaj zwierzę żyjące w Poleskim lub Roztoczańskim Parku Narodowym.",
+   "status": "archiwum",
+   "zestawy": [],
+   "tylko_istniejace": true
+  },
+  {
+   "etykieta": "Atrakcja",
+   "tresc": "Podaj zabytek, muzeum lub miejsce warte odwiedzenia w Lublinie.",
+   "status": "archiwum",
+   "zestawy": [],
+   "tylko_istniejace": true
+  },
+  {
+   "etykieta": "Osoba",
+   "tresc": "Podaj osobę związaną z Lubelszczyzną (urodzoną tu, mieszkającą lub tworzącą).",
+   "status": "archiwum",
+   "zestawy": [],
+   "tylko_istniejace": true
+  },
+  {
+   "etykieta": "Wydarzenie",
+   "tresc": "Podaj wydarzenie z historii Lubelszczyzny.",
+   "status": "archiwum",
+   "zestawy": [],
+   "tylko_istniejace": true
+  },
+  {
+   "etykieta": "Kościół",
+   "tresc": "Podaj kościół lub sanktuarium z województwa lubelskiego.",
+   "status": "archiwum",
+   "zestawy": [],
+   "tylko_istniejace": true
+  },
+  {
+   "etykieta": "Kultura",
+   "tresc": "Podaj teatr lub instytucję kultury z Lublina.",
+   "status": "archiwum",
+   "zestawy": [],
+   "tylko_istniejace": true
+  },
+  {
+   "etykieta": "Roślina",
+   "tresc": "Podaj roślinę lub drzewo typowe dla Roztocza albo Polesia.",
+   "status": "archiwum",
+   "zestawy": [],
+   "tylko_istniejace": true
+  },
+  {
+   "etykieta": "Roztocze",
+   "tresc": "Podaj miejscowość lub miejsce na Roztoczu.",
+   "status": "archiwum",
+   "zestawy": [],
+   "tylko_istniejace": true
   }
  ]
 }

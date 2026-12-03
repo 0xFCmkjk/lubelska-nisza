@@ -65,13 +65,14 @@ Pytania do gry mają **zamknięte, sprawdzalne listy odpowiedzi**: miasta, powia
 | Powiat | 20 powiatów i 4 miasta na prawach powiatu (GUS) | wyświetlenia |
 | Rzeka, Jezioro, Park, Rezerwat | kategorie i listy Wikipedii (rzeki sprawdzone po tekście artykułu) | wyświetlenia |
 | Dzielnica | 27 dzielnic Lublina (Czechów, Czuby i Węglin, północny i południowy, jako jedna odpowiedź) | mieszkańcy i wyświetlenia |
-| Uczelnia, Zamek lub pałac, Muzeum, Scena, Festiwal, Pomnik historii, Firma, Smak, Klub sportowy, Dziki ssak, Przejście graniczne | kategorie i listy Wikipedii | wyświetlenia |
+| Uczelnia | kategorie Wikipedii | liczba studentów (GUS) i wyświetlenia |
+| Zamek lub pałac, Muzeum, Scena, Festiwal, Pomnik historii, Firma, Smak, Klub sportowy, Dziki ssak, Przejście graniczne | kategorie i listy Wikipedii | wyświetlenia |
 | Uprawa (≥ 10% krajowych zbiorów) | GUS: udział województwa w zbiorach | udział i wyświetlenia |
 | Drzewo | GUS: skład gatunkowy lasów | udział w lasach i wyświetlenia |
 
 Źródło każdego pytania jest zapisane w polu `zrodlo` w `gra/dane/baza_startowa.json`.
 
-**Skąd wagi startowe.** Miarą tego, jak znana jest odpowiedź, jest liczba wyświetleń jej artykułu w polskiej Wikipedii w ostatnich 60 dniach przed budową (bez botów, po przekierowaniach; okres jest zapisany w pliku w polu `zrodla`). Tam, gdzie jest sensowna liczba z GUS (mieszkańcy, udział w zbiorach), wskaźnik to średnia geometryczna obu. Najbardziej znana odpowiedź dostaje wagę 500, a pozostałe proporcjonalnie do wskaźnika podniesionego do potęgi dobranej tak, żeby najmniej znana jedna czwarta odpowiedzi była warta pełne 100 pkt. Kilka odpowiedzi ma ręczną poprawkę (np. artykuł o mieście dla miasta na prawach powiatu w pytaniu o powiat), opisaną w komentarzu przy definicji.
+**Skąd wagi startowe.** Miarą tego, jak znana jest odpowiedź, jest liczba wyświetleń jej artykułu w polskiej Wikipedii w ostatnich 60 dniach przed budową (bez botów, po przekierowaniach; okres jest zapisany w pliku w polu `zrodla`). Jednodniowe skoki, np. gdy artykuł trafi na stronę główną, są przycięte: żaden dzień nie liczy się więcej niż trzykrotność mediany dziennych wyświetleń. Tam, gdzie jest sensowna liczba z GUS (mieszkańcy, udział w zbiorach, liczba studentów), wskaźnik to średnia geometryczna obu. Najbardziej znana odpowiedź dostaje wagę 500, a pozostałe proporcjonalnie do wskaźnika podniesionego do potęgi dobranej tak, żeby najmniej znana jedna czwarta odpowiedzi była warta pełne 100 pkt (w krótkich listach znanych podobnie, jak powiaty czy Pomniki Historii, najrzadsze odpowiedzi startują od 60–70 pkt). Kilka odpowiedzi ma ręczną poprawkę (np. artykuł o mieście dla miasta na prawach powiatu w pytaniu o powiat), opisaną w komentarzu przy definicji.
 
 **Jak przebudować bazę.** Definicje pytań są w `narzedzia/pytania.py`, a plik buduje:
 

@@ -293,37 +293,45 @@ pytanie(
 )
 
 # ================================================================== Historia i kultura
+# `dane`: liczba studentów według GUS (Szkolnictwo wyższe w roku akademickim 2023/2024, dla kilku uczelni
+# starsze roczniki), za infoboksami artykułów. O uczelniach czyta się głównie na ich własnych stronach,
+# więc same wyświetlenia w Wikipedii zaniżają duże uczelnie (np. Politechnikę Lubelską).
+# Dla dwóch uczelni z Zamościa Wikipedia nie podaje liczby: przyjmujemy najmniejszą znaną.
+_BEZ_LICZBY = 1119
+
 pytanie(
     "Uczelnia", "Podaj uczelnię wyższą z województwa lubelskiego.", "Historia i kultura", [
-        o("Uniwersytet Marii Curie-Skłodowskiej", None, "UMCS", "Uniwersytet Marii Curie"),
+        o("Uniwersytet Marii Curie-Skłodowskiej", None, "UMCS", "Uniwersytet Marii Curie", dane=15632),
         o("Katolicki Uniwersytet Lubelski", "Katolicki Uniwersytet Lubelski Jana Pawła II", "KUL",
-          "Katolicki Uniwersytet Lubelski Jana Pawła II"),
-        o("Politechnika Lubelska", None, "Politechnika"),
-        o("Uniwersytet Medyczny w Lublinie", None, "Uniwersytet Medyczny", "UML", "Akademia Medyczna w Lublinie"),
-        o("Uniwersytet Przyrodniczy w Lublinie", None, "Uniwersytet Przyrodniczy", "UPL", "Akademia Rolnicza w Lublinie"),
+          "Katolicki Uniwersytet Lubelski Jana Pawła II", dane=8052),
+        o("Politechnika Lubelska", None, "Politechnika", dane=6764),
+        o("Uniwersytet Medyczny w Lublinie", None, "Uniwersytet Medyczny", "UML", "Akademia Medyczna w Lublinie", dane=6912),
+        o("Uniwersytet Przyrodniczy w Lublinie", None, "Uniwersytet Przyrodniczy", "UPL", "Akademia Rolnicza w Lublinie", dane=6383),
         o("Uniwersytet WSEI", "Uniwersytet WSEI w Lublinie", "WSEI", "Wyższa Szkoła Ekonomii i Innowacji",
-          "Uniwersytet WSEI w Lublinie", dawniej="Wyższa Szkoła Ekonomii i Innowacji"),
-        o("Wyższa Szkoła Przedsiębiorczości i Administracji", "Wyższa Szkoła Przedsiębiorczości i Administracji w Lublinie", "WSPA"),
+          "Uniwersytet WSEI w Lublinie", dawniej="Wyższa Szkoła Ekonomii i Innowacji", dane=10500),
+        o("Wyższa Szkoła Przedsiębiorczości i Administracji", "Wyższa Szkoła Przedsiębiorczości i Administracji w Lublinie", "WSPA", dane=2372),
         o("Akademia Nauk Społecznych i Medycznych w Lublinie",
           "Akademia Nauk Społecznych i Medycznych w Lublinie – Akademia Nauk Stosowanych", "ANSiM",
-          "Wyższa Szkoła Nauk Społecznych w Lublinie"),
+          "Wyższa Szkoła Nauk Społecznych w Lublinie", dane=1119),
         o("Akademia Nauk Stosowanych Wincentego Pola", "Akademia Nauk Stosowanych Wincentego Pola w Lublinie",
-          "Wyższa Szkoła Społeczno-Przyrodnicza", "WSSP"),
+          "Wyższa Szkoła Społeczno-Przyrodnicza", "WSSP", dane=2981),
         o("Akademia Zamojska", "Akademia Zamojska (uczelnia publiczna)", "PWSZ Zamość",
-          "Państwowa Wyższa Szkoła Zawodowa w Zamościu"),
-        o("Wyższa Szkoła Zarządzania i Administracji w Zamościu", None, "WSZiA"),
+          "Państwowa Wyższa Szkoła Zawodowa w Zamościu", dane=_BEZ_LICZBY),
+        o("Wyższa Szkoła Zarządzania i Administracji w Zamościu", None, "WSZiA", dane=_BEZ_LICZBY),
         o("Państwowa Akademia Nauk Stosowanych w Chełmie", None, "PANS Chełm", "Akademia Nauk Stosowanych w Chełmie",
-          "PWSZ Chełm", dawniej="Akademia Nauk Stosowanych w Chełmie"),
+          "PWSZ Chełm", dawniej="Akademia Nauk Stosowanych w Chełmie", dane=1915),
         o("Akademia Bialska im. Jana Pawła II", None, "Akademia Bialska", "PSW Biała Podlaska",
-          "Państwowa Szkoła Wyższa w Białej Podlaskiej"),
+          "Państwowa Szkoła Wyższa w Białej Podlaskiej", dane=1911),
         o("AWF w Białej Podlaskiej",
           "Wydział Wychowania Fizycznego i Zdrowia w Białej Podlaskiej Akademii Wychowania Fizycznego Józefa Piłsudskiego w Warszawie",
-          "AWF Biała Podlaska", "Akademia Wychowania Fizycznego w Białej Podlaskiej"),
+          "AWF Biała Podlaska", "Akademia Wychowania Fizycznego w Białej Podlaskiej", dane=2354),
         o("Lotnicza Akademia Wojskowa", None, "LAW", "Szkoła Orląt", "Wyższa Szkoła Oficerska Sił Powietrznych",
-          "WSOSP", "Szkoła Orląt w Dęblinie"),
+          "WSOSP", "Szkoła Orląt w Dęblinie", dane=1418),
     ],
+    wagi="mieszane",
     zrodlo="Kategorie Wikipedii: uczelnie w Lublinie i w województwie lubelskim, uzupełnione o Lotniczą "
-           "Akademię Wojskową w Dęblinie. Wagi: wyświetlenia artykułów.",
+           "Akademię Wojskową w Dęblinie. Wagi: liczba studentów (GUS, Szkolnictwo wyższe, za infoboksami "
+           "Wikipedii) i wyświetlenia artykułów.",
 )
 
 pytanie(
@@ -538,9 +546,11 @@ pytanie(
 pytanie(
     "Pomnik historii",
     "Podaj miejsce z Lubelszczyzny wpisane na listę Pomników Historii.", "Historia i kultura", [
-        o("Stare Miasto w Lublinie", None, "Lublin", "Stare Miasto", "Lubelskie Stare Miasto"),
-        o("Zamość", "Stare Miasto (Zamość)", "Stare Miasto w Zamościu", "Zespół staromiejski Zamościa"),
-        o("Kazimierz Dolny", "Zespół staromiejski Kazimierza Dolnego", "Kazimierz"),
+        # Pomnikiem historii jest zespół staromiejski, ale o starym mieście czyta się w artykule o mieście
+        # (Kazimierz Dolny nie ma nawet osobnego). Bierzemy dziesiątą część wyświetleń artykułu o mieście.
+        o("Stare Miasto w Lublinie", "Lublin", "Lublin", "Stare Miasto", "Lubelskie Stare Miasto", x=0.1),
+        o("Zamość", None, "Stare Miasto w Zamościu", "Zespół staromiejski Zamościa", x=0.1),
+        o("Kazimierz Dolny", None, "Kazimierz", x=0.1),
         o("Pałac w Kozłówce", None, "Kozłówka", "Zespół pałacowo-parkowy w Kozłówce"),
         o("Pałac Czartoryskich w Puławach", None, "Puławy", "Zespół pałacowo-parkowy w Puławach"),
         o("Stadnina Koni Janów Podlaski", None, "Janów Podlaski", "Stadnina w Janowie Podlaskim", "Wygoda"),
@@ -565,8 +575,9 @@ pytanie(
         o("Fabryka Łożysk Tocznych w Kraśniku", "Fabryka Łożysk Tocznych – Kraśnik", "FŁT Kraśnik", "FŁT"),
         o("Drukarnia Dako", "", "Dako", "Dako Lubartów"),
         o("Black Red White", None, "BRW"),
-        o("Herbapol Lublin", None, "Herbapol"),
-        o("Nałęczów Zdrój", None, "Nałęczowianka"),
+        # Ludzie czytają o marce (Herbapol, Nałęczowianka), a nie o spółce, która ją produkuje: liczymy oba artykuły.
+        o("Herbapol Lublin", ("Herbapol Lublin", "Herbapol"), "Herbapol"),
+        o("Nałęczów Zdrój", ("Nałęczów Zdrój", "Nałęczowianka"), "Nałęczowianka"),
         o("Solidarność", "Solidarność (przedsiębiorstwo)", "Cukiernia Solidarność", "Śliwka Nałęczowska"),
         o("OSM Krasnystaw", "Okręgowa Spółdzielnia Mleczarska Krasnystaw", "Mleczarnia Krasnystaw"),
         o("OSM Bychawa", "Okręgowa Spółdzielnia Mleczarska w Bychawie", "Mleczarnia Bychawa"),
@@ -670,7 +681,7 @@ pytanie(
         o("Warzywa gruntowe", "Warzywa", "Warzywa", dane=16.1),
         o("Borówki", "Borówka wysoka", "Borówka", "Borówka amerykańska", dane=12.8),
         o("Buraki cukrowe", "Burak cukrowy", "Burak cukrowy", "Buraki", dane=12.0),
-        o("Czereśnie", "Czereśnia", "Czereśnia", dane=10.8),
+        o("Czereśnie", None, "Czereśnia", dane=10.8),
     ],
     wagi="mieszane",
     dawniej="Podaj uprawę, z której słynie Lubelszczyzna.",
@@ -713,7 +724,7 @@ pytanie(
         o("Strzelec Łuków"),
         o("Świdniczanka Świdnik", None, "Świdniczanka"),
         o("Włodawianka Włodawa", None, "Włodawianka"),
-        o("Podziemia Kredowe ChKS Chełm", None, "ChKS Chełm"),
+        o("ChKS Chełm", "Podziemia Kredowe ChKS Chełm", "Podziemia Kredowe ChKS Chełm"),
         o("Szóstka Biłgoraj"),
         o("WKS 34 pp Biała Podlaska"),
         o("WKS 47 pp Biała Podlaska"),
@@ -869,7 +880,7 @@ pytanie(
         o("Wiąz", "Wiąz pospolity", "Wiąz pospolity", "Wiąz szypułkowy", dane=_LISC),
         o("Wierzba", "Wierzba biała", "Wierzba biała", dane=_LISC),
         o("Robinia akacjowa", None, "Akacja", "Robinia", dane=_LISC),
-        o("Czereśnia ptasia", "Czereśnia", "Czereśnia", "Trześnia", dane=_LISC),
+        o("Czereśnia ptasia", "Wiśnia ptasia", "Czereśnia", "Trześnia", "Wiśnia ptasia", dane=_LISC),
         o("Jarząb pospolity", None, "Jarzębina", "Jarząb", dane=_LISC),
         o("Grusza", "Grusza pospolita", "Grusza pospolita", "Dzika grusza", dane=_LISC),
         o("Modrzew", "Modrzew europejski", "Modrzew europejski", "Modrzew polski", dane=_IGL),

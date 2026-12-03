@@ -5,9 +5,10 @@
 
 Skąd biorą się wagi startowe (szacunkowa popularność odpowiedzi, zanim zagrają pierwsi gracze):
 1. Dla każdej odpowiedzi liczymy wskaźnik znajomości: liczbę wyświetleń jej artykułu w polskiej
-   Wikipedii w ostatnich 60 dniach (po przekierowaniach; tyle daje API Wikipedii przy pytaniu hurtem).
+   Wikipedii w ostatnich 60 dniach (po przekierowaniach; tyle daje API Wikipedii przy pytaniu hurtem),
+   z przyciętymi jednodniowymi skokami (zob. zrodla.bez_skokow).
    W pytaniach "mieszanych" to średnia geometryczna wyświetleń i liczby ze statystyki
-   (mieszkańcy według GUS, udział w zbiorach albo w lasach według GUS).
+   (mieszkańcy, udział w zbiorach albo w lasach, liczba studentów; wszystko według GUS).
 2. Najbardziej znana odpowiedź dostaje wagę 500, pozostałe proporcjonalnie do wskaźnika
    podniesionego do potęgi gamma. Gamma (od 1 do 3) jest dobrana dla każdego pytania tak, żeby
    najmniej znana jedna czwarta odpowiedzi była warta pełne 100 punktów. Potęga większa od 1

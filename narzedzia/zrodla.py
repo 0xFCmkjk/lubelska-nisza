@@ -56,44 +56,75 @@ def _pobierz(url, pauza=1.0):
 
 API_WIKIPEDII = "https://pl.wikipedia.org/w/api.php?"
 PARTIA = 50  # tyle tytułów API przyjmuje w jednym zapytaniu
+SKOK = 3  # dzień liczy się najwyżej jako tyle median dziennych wyświetleń artykułu
+
+
+def bez_skokow(dzienne):
+    """Suma dziennych wyświetleń, w której żaden dzień nie liczy się więcej niż SKOK median.
+    Jednodniowe skoki (artykuł na stronie głównej, wzmianka w mediach) nie zmieniają wtedy tego,
+    jak znana jest odpowiedź na co dzień."""
+    wartosci = sorted(v or 0 for v in dzienne.values())
+    if not wartosci:
+        return 0
+    limit = SKOK * max(1, wartosci[len(wartosci) // 2])
+    return sum(min(v, limit) for v in wartosci)
 
 
 def wyswietlenia(tytuly, dni=60):
-    """Wyświetlenia artykułów przez ludzi w ostatnich `dni` dniach: ({tytuł: liczba albo None}, (od, do)).
-    Przekierowania prowadzą do artykułu docelowego. None oznacza, że artykułu nie ma albo że to
-    strona ujednoznaczniająca (jej wyświetlenia nic nie mówią: trzeba podać właściwy tytuł)."""
+    """Wyświetlenia artykułów przez ludzi w ostatnich `dni` dniach, bez jednodniowych skoków:
+    ({tytuł: liczba albo None}, (od, do)). Przekierowania prowadzą do artykułu docelowego.
+    None oznacza, że artykułu nie ma albo że to strona ujednoznaczniająca (jej wyświetlenia
+    nic nie mówią: trzeba podać właściwy tytuł).
+
+    Wynik dla każdego tytułu trafia do .cache/wyswietlenia-{dni}.json, więc po dodaniu odpowiedzi
+    pobieramy tylko nowe tytuły."""
+    tytuly = set(tytuly)
+    plik = CACHE / f"wyswietlenia-{dni}.json"
+    znane = json.loads(plik.read_text(encoding="utf-8")) if plik.exists() else {}
+    brakujace = sorted(tytuly - set(znane))
+    for i in range(0, len(brakujace), PARTIA):
+        partia = brakujace[i:i + PARTIA]
+        komunikat(f"  wyświetlenia: {i + len(partia)}/{len(brakujace)} nowych artykułów")
+        znane |= _partia_wyswietlen(partia, dni)
+        plik.write_text(json.dumps(znane, ensure_ascii=False, sort_keys=True), encoding="utf-8")
     wynik, daty = {}, set()
-    tytuly = sorted(set(tytuly))
-    for i in range(0, len(tytuly), PARTIA):
-        partia = tytuly[i:i + PARTIA]
-        komunikat(f"  wyświetlenia: {i + len(partia)}/{len(tytuly)} artykułów")
-        parametry = {
-            "action": "query", "format": "json", "formatversion": "2", "redirects": "1",
-            "prop": "pageviews|pageprops", "ppprop": "disambiguation", "pvipdays": str(dni),
-            "titles": "|".join(partia),
-        }
-        strony, cel, dalej = {}, {}, {}
-        while True:
-            odp = json.loads(_pobierz(API_WIKIPEDII + urllib.parse.urlencode(parametry | dalej)))
-            q = odp.get("query", {})
-            for zmiana in q.get("normalized", []) + q.get("redirects", []):
-                cel[zmiana["from"]] = zmiana["to"]
-            for strona in q.get("pages", []):
-                brak = strona.get("missing") or strona.get("invalid") or "disambiguation" in strona.get("pageprops", {})
-                wpis = strony.setdefault(strona["title"], {"brak": bool(brak), "liczba": 0})
-                if "pageviews" in strona:  # przy kontynuacji dane strony przychodzą w jednej z odpowiedzi
-                    wpis["liczba"] = sum(v or 0 for v in strona["pageviews"].values())
-                    daty.update(strona["pageviews"])
-            if "continue" not in odp:
-                break
-            dalej = odp["continue"]
-        for t in partia:
-            docelowy = t
-            for _ in range(3):  # normalizacja, potem przekierowanie
-                docelowy = cel.get(docelowy, docelowy)
-            strona = strony.get(docelowy)
-            wynik[t] = None if strona is None or strona["brak"] else strona["liczba"]
+    for t in tytuly:
+        dzienne = znane[t]
+        wynik[t] = None if dzienne is None else bez_skokow(dzienne)
+        daty.update(dzienne or {})
     return wynik, (min(daty), max(daty)) if daty else (None, None)
+
+
+def _partia_wyswietlen(partia, dni):
+    """{tytuł: {dzień: wyświetlenia} albo None} dla najwyżej PARTIA tytułów, jednym zapytaniem
+    (z kontynuacjami, gdy API dzieli odpowiedź)."""
+    parametry = {
+        "action": "query", "format": "json", "formatversion": "2", "redirects": "1",
+        "prop": "pageviews|pageprops", "ppprop": "disambiguation", "pvipdays": str(dni),
+        "titles": "|".join(partia),
+    }
+    strony, cel, dalej = {}, {}, {}
+    while True:
+        odp = json.loads(_pobierz(API_WIKIPEDII + urllib.parse.urlencode(parametry | dalej)))
+        q = odp.get("query", {})
+        for zmiana in q.get("normalized", []) + q.get("redirects", []):
+            cel[zmiana["from"]] = zmiana["to"]
+        for strona in q.get("pages", []):
+            brak = strona.get("missing") or strona.get("invalid") or "disambiguation" in strona.get("pageprops", {})
+            wpis = strony.setdefault(strona["title"], {"brak": bool(brak), "dzienne": {}})
+            if "pageviews" in strona:  # przy kontynuacji dane strony przychodzą w jednej z odpowiedzi
+                wpis["dzienne"] = strona["pageviews"]
+        if "continue" not in odp:
+            break
+        dalej = odp["continue"]
+    wynik = {}
+    for t in partia:
+        docelowy = t
+        for _ in range(3):  # normalizacja, potem przekierowanie
+            docelowy = cel.get(docelowy, docelowy)
+        strona = strony.get(docelowy)
+        wynik[t] = None if strona is None or strona["brak"] else strona["dzienne"]
+    return wynik
 
 
 def bdl(sciezka, **parametry):
