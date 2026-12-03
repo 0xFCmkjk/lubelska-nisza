@@ -4,3 +4,6 @@ __pycache__/
 staticfiles/
 data/*
 !data/.gitkeep
+
+# pamięć podręczna narzędzi do budowania bazy
+narzedzia/.cache/

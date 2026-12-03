@@ -14,7 +14,7 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
 python manage.py migrate
-python manage.py import_baza       # dane startowe: 3 zestawy, 22 pytania do gry, 9 do ankiety
+python manage.py import_baza       # dane startowe: 3 zestawy, 21 pytań do gry, 8 do ankiety
 python manage.py createsuperuser   # konto moderatora
 python manage.py runserver
 ```
@@ -39,7 +39,7 @@ Odpowiedzi graczy z gry też trafiają do panelu (z oznaczeniem „gra”), wię
 
 Popularność odpowiedzi łączy trzy źródła:
 
-* **dane startowe** (`waga startowa`, wpisana ręcznie): działają jak 50 „wirtualnych ankietowanych” rozdzielonych proporcjonalnie do wag, więc nowe pytania działają od razu,
+* **dane startowe** (`waga startowa`, policzona z danych GUS i Wikipedii, zob. niżej): działają jak 50 „wirtualnych ankietowanych” rozdzielonych proporcjonalnie do wag, więc nowe pytania działają od razu,
 * **ankietę**: każdy ankietowany liczy się raz,
 * **grę**: każda rozpoznana odpowiedź gracza zmienia popularność, więc punktacja żyje razem z grą.
 
@@ -55,6 +55,34 @@ Zasady dla odpowiedzi z gry (ustawienia w `config/settings.py`):
 
 Punkty zależą od tego, ile razy odpowiedź jest rzadsza od najpopularniejszej: skala logarytmiczna, od 5 pkt (najpopularniejsza) do 100 pkt (co najmniej 300 razy rzadsza lub nikt jej jeszcze nie podał). Odpowiedź spoza bazy daje 0 pkt. Wszystkie progi są w `config/settings.py`, w sekcji *Ustawienia gry*.
 
+## Baza odpowiedzi
+
+Pytania do gry mają **zamknięte, sprawdzalne listy odpowiedzi**: miasta, powiaty i dzielnice Lublina, a nie dowolne miejscowości, zabytki czy osoby. Takich list nie da się wyczerpać jednym ruchem, a każda poprawna odpowiedź jest w bazie, więc gracz szukający niszy nie trafia na „0 pkt” za coś, czego po prostu nikt nie dopisał. Pytania z niemal nieskończoną liczbą poprawnych odpowiedzi (miejscowość, osoba, wydarzenie, atrakcja Lublina, kościół) zostały wycofane do archiwum. Ich zgłoszenia zostają w bazie i w eksporcie.
+
+| Pytanie | Lista odpowiedzi | Waga startowa |
+|---|---|---|
+| Miasto, Małe miasto (< 10 000 mieszkańców) | 58 miast z GUS (Bank Danych Lokalnych) | mieszkańcy i wyświetlenia artykułu |
+| Powiat | 20 powiatów i 4 miasta na prawach powiatu (GUS) | wyświetlenia |
+| Rzeka, Jezioro, Park, Rezerwat | kategorie i listy Wikipedii (rzeki sprawdzone po tekście artykułu) | wyświetlenia |
+| Dzielnica | 27 dzielnic Lublina (Czechów, Czuby i Węglin, północny i południowy, jako jedna odpowiedź) | mieszkańcy i wyświetlenia |
+| Uczelnia, Zamek lub pałac, Muzeum, Scena, Festiwal, Pomnik historii, Firma, Smak, Klub sportowy, Dziki ssak, Przejście graniczne | kategorie i listy Wikipedii | wyświetlenia |
+| Uprawa (≥ 10% krajowych zbiorów) | GUS: udział województwa w zbiorach | udział i wyświetlenia |
+| Drzewo | GUS: skład gatunkowy lasów | udział w lasach i wyświetlenia |
+
+Źródło każdego pytania jest zapisane w polu `zrodlo` w `gra/dane/baza_startowa.json`.
+
+**Skąd wagi startowe.** Miarą tego, jak znana jest odpowiedź, jest roczna liczba wyświetleń jej artykułu w polskiej Wikipedii (2025, bez botów, po przekierowaniach). Tam, gdzie jest sensowna liczba z GUS (mieszkańcy, udział w zbiorach), wskaźnik to średnia geometryczna obu. Najbardziej znana odpowiedź dostaje wagę 500, a pozostałe proporcjonalnie do wskaźnika podniesionego do potęgi dobranej tak, żeby najmniej znana jedna czwarta odpowiedzi była warta pełne 100 pkt. Kilka odpowiedzi ma ręczną poprawkę (np. artykuł o mieście dla miasta na prawach powiatu w pytaniu o powiat), opisaną w komentarzu przy definicji.
+
+**Jak przebudować bazę.** Definicje pytań są w `narzedzia/pytania.py`, a plik buduje:
+
+```bash
+python narzedzia/buduj_baze.py            # zapisuje gra/dane/baza_startowa.json i wypisuje raport
+python narzedzia/buduj_baze.py --raport   # dodatkowo wszystkie odpowiedzi z wagą i punktami
+python manage.py import_baza              # wczytuje nową wersję do bazy
+```
+
+Skrypt potrzebuje dostępu do `bdl.stat.gov.pl`, `pl.wikipedia.org` i `wikimedia.org`. Odpowiedzi serwerów zapisuje w `narzedzia/.cache`, więc kolejne uruchomienia są szybkie i dają ten sam wynik. Świeże dane: usuń ten katalog. Skrypt przerywa pracę, gdy jeden zapis (np. alias) pasowałby do dwóch różnych odpowiedzi.
+
 ## Wygląd i pikselowe ilustracje
 
 Strona jest minimalistyczna: biała plansza z kafelkami (jeden kafelek na pytanie, w kolorze rzadkości odpowiedzi), przyciski w stylu klawiszy i pikselowy krój Jersey 10 do liczb i etykiet. Kolory rzadkości są jak rzadkość przedmiotów w grach: szary (oczywista), zielony, niebieski, fioletowy i złoty (perełka). Strona ma tryb ciemny (nocą słońce w panoramie zmienia się w księżyc).
@@ -67,10 +95,16 @@ Pikselowe ilustracje (Brama Krakowska, Zamek Lubelski, ratusz w Zamościu, Kozł
 * `data/eksport/baza.json`: czytelny zapis całej bazy z popularnością, punktami i trendem. Odświeża się po każdej decyzji moderatora, po imporcie oraz po zgłoszeniu z ankiety lub rozpoznanej odpowiedzi z gry (nie częściej niż co 30 s).
 * Panel: *Pobierz całą bazę (JSON)* i *Pobierz zgłoszenia (CSV)*. CSV używa średnika i otwiera się w polskim Excelu.
 * `python manage.py export_baza` zapisuje JSON i CSV do `data/eksport/` (albo wskazanego `--katalog`).
-* `python manage.py import_baza plik.json` wczytuje taki plik z powrotem. Rekordy są aktualizowane, niczego nie usuwamy, więc można go uruchamiać wielokrotnie.
+* `python manage.py import_baza plik.json` wczytuje taki plik z powrotem (bez argumentu: dane startowe). Rekordy są aktualizowane, a zgłoszenia uczestników zostają, więc można go uruchamiać wielokrotnie. Po imporcie wszystkie zgłoszenia są dopasowywane od nowa.
 * `python manage.py przelicz` dopasowuje wszystkie zgłoszenia od nowa (po ręcznych zmianach w bazie).
 
 Format odpowiedzi w JSON: `{"nazwa": "Kurów", "aliasy": ["Kurow"], "waga_startowa": 2}`. Pola `zgloszenia`, `z_ankiety`, `z_gry`, `udzial`, `punkty` i `trend` w eksporcie są informacyjne i przy imporcie pomijane.
+
+Pola, dzięki którym nowa wersja danych aktualizuje działającą bazę zamiast tworzyć kopie:
+
+* `dawniej` (przy zestawie, pytaniu lub odpowiedzi): poprzednia nazwa albo treść. Rekord zmienia nazwę i zachowuje zgłoszenia.
+* `usun` (przy pytaniu): nazwy odpowiedzi do usunięcia (duplikaty z poprzednich wersji). Ich zgłoszenia są dopasowywane od nowa, zwykle do odpowiedzi, która przejęła ich alias.
+* `tylko_istniejace` (przy pytaniu): pytanie jest aktualizowane (np. przeniesione do archiwum), ale do nowej bazy nie jest dodawane.
 
 ## Testy
 

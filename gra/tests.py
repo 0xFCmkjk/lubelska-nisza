@@ -65,6 +65,9 @@ class TekstTests(TestCase):
         self.assertEqual(normalizuj("  Łuków! "), "lukow")
         self.assertEqual(normalizuj("Miasto Kurów"), "kurow")
         self.assertEqual(normalizuj("Powiat lubelski"), "lubelski")
+        self.assertEqual(normalizuj("Rezerwat przyrody Szum"), "szum")
+        self.assertEqual(normalizuj("rezerwat Jezioro Moszne"), "moszne")  # prefiksy po kolei
+        self.assertEqual(normalizuj("Jezioro"), "jezioro")  # nigdy do pustego tekstu
         self.assertEqual(normalizuj("???"), "")
 
     def test_dopasowanie_bez_polskich_znakow_i_wielkosci_liter(self):
@@ -525,13 +528,26 @@ class PikseleTests(TestCase):
         self.assertContains(r, 'id="jak"')  # okno z zasadami
 
 
+def dane_startowe():
+    return json.loads(DOMYSLNY_PLIK.read_text(encoding="utf-8"))
+
+
 class DaneTests(BazaTestCase):
+    def setUp(self):
+        super().setUp()
+        dane = dane_startowe()
+        do_bazy = [p for p in dane["pytania"] if not p.get("tylko_istniejace")]
+        self.liczba_pytan = len(do_bazy)
+        self.liczba_gotowych = sum(p["status"] == "gotowe" for p in do_bazy)
+        self.liczba_odpowiedzi = sum(len(p.get("odpowiedzi", [])) for p in do_bazy)
+        self.liczba_zestawow = len(dane["zestawy"])
+
     def test_import_danych_startowych_i_eksport_okrezny(self):
         call_command("import_baza", stdout=io.StringIO())
-        self.assertEqual(Zestaw.objects.count(), 3)
-        self.assertEqual(Pytanie.objects.filter(status=GOTOWE).count(), 22)
+        self.assertEqual(Zestaw.objects.count(), self.liczba_zestawow)
+        self.assertEqual(Pytanie.objects.filter(status=GOTOWE).count(), self.liczba_gotowych)
         self.assertGreaterEqual(Pytanie.objects.filter(status=ANKIETA).count(), 5)
-        self.assertEqual(Odpowiedz.objects.count(), 322)
+        self.assertEqual(Odpowiedz.objects.count(), self.liczba_odpowiedzi)
         self.assertTrue((self.eksport / "baza.json").exists())
 
         przed = punkty(Pytanie.objects.get(etykieta="Miasto"))
@@ -543,14 +559,56 @@ class DaneTests(BazaTestCase):
         Pytanie.objects.all().delete()
         self.assertEqual(Odpowiedz.objects.count(), 0)
         call_command("import_baza", str(plik), stdout=io.StringIO())
-        self.assertEqual(Odpowiedz.objects.count(), 322)
+        self.assertEqual(Odpowiedz.objects.count(), self.liczba_odpowiedzi)
         self.assertEqual(punkty(Pytanie.objects.get(etykieta="Miasto")), przed)
 
     def test_import_jest_idempotentny(self):
         call_command("import_baza", stdout=io.StringIO())
         call_command("import_baza", stdout=io.StringIO())
-        self.assertEqual(Odpowiedz.objects.count(), 322)
-        self.assertEqual(Pytanie.objects.count(), 31)
+        self.assertEqual(Odpowiedz.objects.count(), self.liczba_odpowiedzi)
+        self.assertEqual(Pytanie.objects.count(), self.liczba_pytan)
+
+    def test_import_przemianowuje_zamiast_kopiowac(self):
+        """Stara wersja danych (zestaw, pytanie i odpowiedź pod dawnymi nazwami) przechodzi w nową
+        razem ze zgłoszeniami graczy."""
+        z = Zestaw.objects.create(nazwa="Stary zestaw")
+        p = pytanie("Stara treść", odp=[("Stara nazwa", 10), ("Bez zmian", 5)], zestaw=z)
+        uslugi.zapisz_zgloszenie(p, "Stara nazwa", "gra", "s1", odpowiedz=p.odpowiedzi.get(nazwa="Stara nazwa"))
+        uslugi.importuj({
+            "zestawy": [{"nazwa": "Nowy zestaw", "dawniej": "Stary zestaw"}],
+            "pytania": [{
+                "etykieta": "Miasto", "tresc": "Nowa treść", "dawniej": "Stara treść", "status": "gotowe",
+                "zestawy": ["Nowy zestaw"],
+                "odpowiedzi": [
+                    {"nazwa": "Nowa nazwa", "dawniej": "Stara nazwa", "aliasy": ["Stara nazwa"], "waga_startowa": 10},
+                    {"nazwa": "Bez zmian", "waga_startowa": 5},
+                ],
+            }],
+        })
+        self.assertEqual(Zestaw.objects.get().nazwa, "Nowy zestaw")
+        p = Pytanie.objects.get()
+        self.assertEqual(p.tresc, "Nowa treść")
+        self.assertEqual(list(p.zestawy.values_list("nazwa", flat=True)), ["Nowy zestaw"])
+        self.assertEqual(sorted(p.odpowiedzi.values_list("nazwa", flat=True)), ["Bez zmian", "Nowa nazwa"])
+        self.assertEqual(Zgloszenie.objects.get().odpowiedz.nazwa, "Nowa nazwa")
+
+    def test_import_usuwa_wskazane_duplikaty_i_dopasowuje_ich_zgloszenia(self):
+        p = pytanie(odp=[("Muzeum Narodowe", 10), ("Muzeum Lubelskie", 5)])
+        uslugi.zapisz_zgloszenie(p, "Muzeum Lubelskie", "gra", "s1", odpowiedz=p.odpowiedzi.get(nazwa="Muzeum Lubelskie"))
+        uslugi.importuj({"pytania": [{
+            "etykieta": "Miasto", "tresc": p.tresc, "status": "gotowe", "usun": ["Muzeum Lubelskie"],
+            "odpowiedzi": [{"nazwa": "Muzeum Narodowe", "aliasy": ["Muzeum Lubelskie"], "waga_startowa": 10}],
+        }]})
+        self.assertEqual(list(p.odpowiedzi.values_list("nazwa", flat=True)), ["Muzeum Narodowe"])
+        self.assertEqual(Zgloszenie.objects.get().odpowiedz.nazwa, "Muzeum Narodowe")
+
+    def test_wycofane_pytania_tylko_archiwizujemy(self):
+        wycofane = {"etykieta": "Osoba", "tresc": "Podaj osobę.", "status": "archiwum", "tylko_istniejace": True}
+        uslugi.importuj({"pytania": [wycofane]})
+        self.assertFalse(Pytanie.objects.exists())  # w nowej bazie go nie ma
+        pytanie("Podaj osobę.", etykieta="Osoba")
+        uslugi.importuj({"pytania": [wycofane]})
+        self.assertEqual(Pytanie.objects.get().status, Pytanie.Status.ARCHIWUM)
 
     def test_import_odrzuca_zle_dane(self):
         with self.assertRaises(ValueError):
@@ -576,7 +634,56 @@ class DaneTests(BazaTestCase):
         call_command("import_baza", stdout=io.StringIO())
         out = io.StringIO()
         call_command("przelicz", stdout=out)
-        self.assertIn("Przeliczono pytań: 31", out.getvalue())
+        self.assertIn(f"Przeliczono pytań: {self.liczba_pytan}", out.getvalue())
 
     def test_plik_startowy_istnieje(self):
         self.assertTrue(DOMYSLNY_PLIK.exists())
+
+
+class JakoscDanychTests(TestCase):
+    """Sprawdza plik z danymi startowymi bez bazy: każde pytanie ma zamkniętą listę odpowiedzi,
+    a każdy zapis prowadzi do dokładnie jednej odpowiedzi."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.dane = dane_startowe()
+        cls.gotowe = [p for p in cls.dane["pytania"] if p["status"] == "gotowe"]
+
+    def test_zestawy_maja_pelna_gre(self):
+        for z in self.dane["zestawy"]:
+            w_zestawie = [p for p in self.gotowe if z["nazwa"] in p["zestawy"]]
+            self.assertGreaterEqual(len(w_zestawie), 7, z["nazwa"])
+
+    def test_pytania_maja_zrodlo_i_odpowiedzi(self):
+        for p in self.gotowe:
+            self.assertTrue(p.get("zrodlo"), p["etykieta"])
+            self.assertGreaterEqual(len(p["odpowiedzi"]), 7, p["etykieta"])
+            self.assertTrue(all(o["waga_startowa"] >= 1 for o in p["odpowiedzi"]), p["etykieta"])
+
+    def test_kazdy_zapis_prowadzi_do_jednej_odpowiedzi(self):
+        class O:
+            def __init__(self, d):
+                self.nazwa, self.aliasy = d["nazwa"], d["aliasy"]
+
+            def nazwy(self):
+                return [self.nazwa, *self.aliasy]
+
+        for p in self.gotowe:
+            odpowiedzi = [O(o) for o in p["odpowiedzi"]]
+            widziane = {}
+            for o in odpowiedzi:
+                for zapis in o.nazwy():
+                    n = normalizuj(zapis)
+                    self.assertEqual(widziane.setdefault(n, o.nazwa), o.nazwa, f"{p['etykieta']}: „{zapis}”")
+                    # Gracz, który wpisze dokładnie nazwę albo alias, trafia w tę odpowiedź.
+                    self.assertIs(dopasuj(zapis, odpowiedzi), o, f"{p['etykieta']}: „{zapis}”")
+
+    def test_miasta_zgodne_z_gus(self):
+        miasta = next(p for p in self.gotowe if p["etykieta"] == "Miasto")
+        nazwy = {o["nazwa"] for o in miasta["odpowiedzi"]}
+        self.assertEqual(len(nazwy), 58)  # stan na 1 stycznia 2026 r.
+        self.assertIn("Janów Podlaski", nazwy)  # prawa miejskie od 2026 r.
+        male = next(p for p in self.gotowe if p["etykieta"] == "Małe miasto")
+        self.assertTrue({o["nazwa"] for o in male["odpowiedzi"]} < nazwy)
+        self.assertNotIn("Lublin", {o["nazwa"] for o in male["odpowiedzi"]})

@@ -12,7 +12,7 @@ class Command(BaseCommand):
     help = (
         "Wczytuje zestawy, pytania i odpowiedzi z pliku JSON (ten sam format zapisuje export_baza). "
         "Bez argumentu wczytuje dane startowe dołączone do projektu. Istniejące rekordy są aktualizowane, "
-        "niczego nie usuwamy."
+        "zgłoszenia graczy zostają; usuwane są tylko odpowiedzi jawnie wskazane w pliku (pole usun)."
     )
 
     def add_arguments(self, parser):
