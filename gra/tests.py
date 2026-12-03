@@ -513,6 +513,11 @@ class PikseleTests(TestCase):
             self.assertLessEqual(x + w, piksele.PANORAMA_SZER, nazwa)
             self.assertLessEqual(y + h, piksele.PANORAMA_WYS, nazwa)
         self.assertIn("Ratusz w Zamościu", panorama)
+        # każdy zabytek ma własną grupę z nazwą do etykietki po najechaniu
+        for podpis in piksele.PODPISY.values():
+            self.assertIn(f'data-nazwa="{podpis}"', panorama)
+        self.assertIn('data-nazwa="Brama Krakowska w Lublinie"', svg)
+        self.assertNotIn("data-nazwa", piksele.obrazek("drzewo"))
 
     def test_strona_startowa_ma_panorame(self):
         r = Client().get(reverse("gra:start"))

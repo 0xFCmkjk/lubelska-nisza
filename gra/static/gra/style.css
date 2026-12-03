@@ -155,6 +155,11 @@ input::placeholder{color:var(--mute);opacity:.6;font-weight:600}
 .rec .k{display:block;font:400 16px var(--pix);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .rec .a{display:block;font-weight:700;overflow-wrap:anywhere;line-height:1.3}
 .rec .a.x{color:var(--mute);font-weight:600;font-style:italic}
+.etykietka{position:absolute;z-index:30;left:0;top:0;transform:translate(-50%,calc(-100% - 8px));padding:3px 9px 4px;border-radius:4px;background:var(--ink);color:var(--bg);font:400 18px/1 var(--pix);letter-spacing:.02em;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s}
+.etykietka.on{opacity:1}
+.etykietka::after{content:"";position:absolute;left:calc(50% + var(--strzalka,0px));top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:var(--ink)}
+.pano .zabytek{transition:filter .12s}
+.pano .zabytek:hover{filter:brightness(1.08)}
 .toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:20;padding:10px 16px;border-radius:6px;background:var(--ink);color:var(--bg);font:400 20px var(--pix);box-shadow:0 4px 0 rgba(0,0,0,.25);animation:wejscie .2s steps(3)}
 
 /* ---------------------------------------------------------------- okno z zasadami */

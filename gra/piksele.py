@@ -382,14 +382,20 @@ def _sciezki(warstwy):
 
 
 def _svg(warstwy, szer, wys, klasa, tytul):
-    sciezki = "".join(
-        f'<path class="px-{znak}" fill="{PALETA[znak]}" d="{d}"/>' for znak, d in sorted(_sciezki(warstwy).items())
-    )
+    """Warstwy rysujemy po kolei (późniejsze przykrywają wcześniejsze). Zabytek z PODPISY trafia
+    do własnej grupy z atrybutem data-nazwa, po najechaniu na którą ui.js pokazuje etykietkę."""
+    czesci = []
+    for warstwa in warstwy:
+        sciezki = "".join(
+            f'<path class="px-{znak}" fill="{PALETA[znak]}" d="{d}"/>' for znak, d in sorted(_sciezki([warstwa]).items())
+        )
+        podpis = PODPISY.get(warstwa[0])
+        czesci.append(f'<g class="zabytek" data-nazwa="{podpis}">{sciezki}</g>' if podpis else sciezki)
     dostepnosc = f'role="img" aria-label="{tytul}"' if tytul else 'aria-hidden="true"'
     klasy = f"px {klasa}".strip()
     return (
         f'<svg class="{klasy}" viewBox="0 0 {szer} {wys}" width="{szer}" height="{wys}" '
-        f'shape-rendering="crispEdges" {dostepnosc}>{sciezki}</svg>'
+        f'shape-rendering="crispEdges" {dostepnosc}>{"".join(czesci)}</svg>'
     )
 
 
