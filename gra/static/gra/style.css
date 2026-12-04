@@ -167,7 +167,7 @@ input::placeholder{color:var(--mute);opacity:.6;font-weight:600}
 .etykietka.on{opacity:1}
 .etykietka::after{content:"";position:absolute;left:calc(50% + var(--strzalka,0px));top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:var(--ink)}
 .pano .zabytek{transition:filter .12s}
-.pano .zabytek:hover{filter:brightness(1.08)}
+.pano .zabytek:hover{filter:brightness(1.12)} /* Jasność zabytków po najechaniu na nie */
 .toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:20;padding:10px 16px;border-radius:6px;background:var(--ink);color:var(--bg);font:400 20px var(--pix);box-shadow:0 4px 0 rgba(0,0,0,.25);animation:wejscie .2s steps(3)}
 
 /* ---------------------------------------------------------------- okno z zasadami */
