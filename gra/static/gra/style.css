@@ -62,8 +62,16 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 /* ---------------------------------------------------------------- strona startowa */
 .pano{display:flex;justify-content:center;margin:0 calc(50% - 50vw) 26px;overflow:hidden}
-.pano-svg{flex:none;width:min(100vw,920px);height:auto;animation:wjazd .7s steps(7) both}
-@keyframes wjazd{from{opacity:0;transform:translateY(16px)}}
+.pano-svg{flex:none;width:min(100vw,920px);height:auto;animation:wjazd .9s cubic-bezier(.22,1,.36,1) both}
+@keyframes wjazd{from{opacity:0;transform:translateY(10px)}}
+/* Zabytki wyrastają z ziemi jeden po drugim, płynnie (bez skoków klatek). */
+.pano .zabytek{transform-box:fill-box;transform-origin:50% 100%;animation:wyrasta .8s cubic-bezier(.22,1,.36,1) both}
+.pano .zabytek:nth-of-type(2){animation-delay:.07s}
+.pano .zabytek:nth-of-type(3){animation-delay:.14s}
+.pano .zabytek:nth-of-type(4){animation-delay:.21s}
+.pano .zabytek:nth-of-type(5){animation-delay:.28s}
+.pano .zabytek:nth-of-type(6){animation-delay:.35s}
+@keyframes wyrasta{from{opacity:0;transform:translateY(8%) scaleY(.94)}}
 .tytul{font:800 clamp(27px,6.4vw,34px)/1.12 var(--sans);letter-spacing:-.025em;text-align:center;margin:0 0 12px}
 .podtytul{text-align:center;color:var(--mute);margin:0 auto 16px;max-width:30em;font-size:15.5px}
 .live{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 0 34px;font-size:13.5px;color:var(--mute);text-align:center}
